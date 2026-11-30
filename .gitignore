@@ -50,3 +50,7 @@ graphify-out/
 # Odoo intake test invoices (real customer data)
 .scratch/20261105 - odooInvoiceEmailToCase/pdf/
 .scratch/20261105 - odooInvoiceEmailToCase/fx/
+
+# price increase: customer lists stay local
+.scratch/20261127 - priceIncreaseSegments/*.csv
+.scratch/20261127 - priceIncreaseSegments/*.txt
