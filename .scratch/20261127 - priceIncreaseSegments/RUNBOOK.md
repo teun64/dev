@@ -299,3 +299,31 @@ File: `price_increase_contracts.sql` (one row per contract, tested read-only wit
 - Base line must use the **product** flag (`ssot__Product__dlm.Base_Service__c`), not the line flag `Contract_Product.Is_Base_Service__c`: the "Upgrade ... -> Alles-in-een" lines have the line flag true but the product flag false (otherwise 717 extra dissolution rows).
 - Result (live, 30 Nov): 103,536 rows, 62,930 accounts (B2B 27,519, B2C 35,411), 26 dissolution rows; Salesforce-side reconciliation was 103,450 / 62,881 / 26. Remaining gap (86 contracts) comes from agreements linked through `Contract.Product_Discount__c` whose record is not Activated/active (the DMO has no lookup field; key match only) plus data drift since the morning. Closing it: map `Product_Discount_c` from Contract_Home to a custom DMO field and use lookup first, key second.
 - A Calculated Insight cannot return one row per contract (insights aggregate). Use a **Batch Data Transform** (SQL) that writes a data lake object, map it to a custom DMO `Price_Increase_Contract`, and base the segments on that.
+
+## 23. Segments instead of a row-level table (2026-11-30)
+**Why:** the Batch Data Transform could not be created (no SQL option in the UI, API field name for the SQL unknown, docs not reachable). Fallback: NL segments per product group, split into Standard and Agreement. The agreement block in the mail is shown for the Agreement version only.
+
+### 23.1 Root cause of the failing discount match
+- `Product_Discount.Compound_Key__c` is 18+18 characters; `Contract.ProductDiscountKey__c` was 15+15 (`AccountId + Base_Product__c`). Earlier "keys match" was an unverified assumption.
+- Fix: formula is now `CASESAFEID(AccountId) + CASESAFEID(Base_Product__c)` (36 chars) in prod (user), dev and acc (field-only deploy, `-m CustomField:Contract.ProductDiscountKey__c`). Contract_Home full refresh in prod afterwards: all 395,360 DMO rows are 36 chars, 54,834 contracts match a discount directly. Do not commit or deploy the untracked `Contract.object-meta.xml` that `sf retrieve` creates (a partial CustomObject deploy resets the top level).
+- The SQL file can now join `c.ProductDiscountKey__c = d.Compound_Key__c` without SUBSTR (not yet edited).
+- Formula changes do not touch LastModifiedDate, so only a full refresh re-reads them. Full refresh: `POST /ssot/data-streams/<name>/actions/run {"runMode":"FULL"}` (Contract_Home, Product_Discount_c_Home). The `DataStream` SOQL object shows the real status (the API lags).
+
+### 23.2 Segment design
+- Segments: `Contract_NL_Price_Increase_<group>` (Standard) and `..._<group>_Agreement`. Groups: MiWhite, MiBlack, MiBlackR, MiGreen, MiOrange, MiOrangeR, MiYellow, All_in_one, Live_volgen, Rapportage_Fiscaal, Rapportages_uitgebreid (+ Fleet, not checked).
+- Agreement: non-fixed active agreement, From_Discount_1 > 0. Discount conditions must sit in the SAME container as the Contract status and product conditions (separate containers are evaluated independently).
+- Standard: no active fixed-price agreement and no active discount > 0, both on the segment's own product group. 0% discounts count as Standard. Fixed price = no increase, in neither segment.
+- No "Basic: Product Updates Opted-in" condition (contractual notice; legal sign-off pending).
+- Rules work per person over all contracts. An exclusion without the product-group condition removes the person if any other product has a fixed price (example: VMS Machines, Wolfshaar, Van Es are missing from MiYellow Agreement because of fixed MiWhite/MiBlack).
+- Publish: `POST /ssot/segments/<marketSegmentId>/actions/publish` body `{}` (the apiName path returns NOT_FOUND). Compare `lastModifiedDate` with `lastPublishedEndDateTime`; counts can be previews before a publish.
+
+### 23.3 Status 2026-11-30 (members vs SQL)
+- Agreement: 0 = 0 for All-in-one, Live volgen, Rapportage Fiscaal, Rapportages uitgebreid (correct, no non-fixed agreements there). MiYellow Agreement 1 vs 4 expected.
+- Standard (all groups): exclusion is only `IsActive__c = true`. All-in-one 1,713 vs 1,719; Live volgen 175 vs 176; Rapportage Fiscaal 737 vs 739; Rapportages uitgebreid 196 vs 199; MiWhite 22,126 vs 21,915 expected.
+- Remaining small gaps (1-6) are probably the include rule: it still has Active_Contract_Products >= 1 and no Price > 0 / base-service condition.
+
+### 23.4 To do
+1. Agreement exclusion: add `Product.Base_Product_Reporting__c = <group>` to the fixed-price exclusion in every Agreement segment; republish; MiYellow Agreement should reach 4.
+2. Standard exclusion: two OR rules, each with the product-group condition: (A) IsActive and isFixedPrice, (B) IsActive and From_Discount_1 > 0; republish; recheck against the SQL.
+3. Legal sign-off; Support URL for non-NL entities; draft the NL agreement-block text.
+4. The row-level Batch Data Transform stays open (needed for per-row agreement blocks in one mail).
