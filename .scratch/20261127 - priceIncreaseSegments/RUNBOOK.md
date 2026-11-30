@@ -217,3 +217,85 @@ The 332 base lines with Subscription25__Price__c = 0 get no increase. Audience: 
 - 103,450 contracts get an increase, on **62,881 accounts (35,384 B2C, 27,497 B2B)**.
 - Mailable Main (active ACR with Main role, not anonymized, email filled, not bounced): 62,574 accounts, **62,575 ACRs**, 62,456 distinct email addresses (dedupe on email + entity in the send).
 - Same method on the old rule gives 62,899 accounts / 62,592 ACRs (earlier figures 62,985 / 62,681 included ~176 contracts that are not in today's export), so the differences are small. About 307 accounts have no mailable Main (after-sales list needs a refresh with the corrected audience).
+
+## 21. Build: data streams, permission set, extension, segments, test (2026-11-30)
+
+### 21.1 What I could and could not do
+- Data Cloud object/stream creation is UI-only for me: the Data Stream Connect API is read-only usable in prod (GET works) and not enabled in acc ("FUNCTIONALITY_NOT_ENABLED", memory note), so **the stream, DMO and segment steps are done in prod by you** (steps below). Nothing in prod was changed by me for this section.
+- Prepared and validated (dry run in acc + prod, no deploy): the permission set (21.3).
+
+### 21.2 Check of the prod streams (sync user = "Platform Integration User", cloud@...)
+All CRM streams are ACTIVE with import SUCCESS: Account_Home, Contact_Home, AccountContactRelation_Home, Contract_Home, Product2_Home, Product_Discount__c_Home, Asset_Home. Contract_Home errors on other streams (VoiceCall, VideoCall...) are the old UPDATE_FAILED ones and not relevant.
+
+| Needed for the mailing | In prod stream today | Action |
+|---|---|---|
+| Contract: Id, AccountId, Status, Base_Product__c, Reseller__c, Subscription25__Administration__c, ProductDiscountKey__c, Product_Discount__c, hasPriceAgreement__c, System_Platform__c, ContractNumber, StartDate, ContractTerm | all present in Contract_Home | none |
+| Contract.Base_Product_Reporting__c (new, prod 2026-11-27) | NOT in Contract_Home | add field to stream |
+| Product2: Base_Product_Reporting__c, isBaseService__c, Name | present in Product2_Home | none |
+| Product_Discount__c: Account__c, Product__c, Compound_Key__c, isFixedPrice__c, From_Discount_1__c, PriceAgreementType__c, IsActive__c, Status__c | stream has only 15 system fields (Id, Name, audit) | add the 8 fields (FLS now in ps_miDataCloudIntegration, 21.3) |
+| Line price: Subscription25__Contract_Product__c (Contract, Product, Price, Price_Percentage, Parent__c, Is_Base_Service__c, Status) | NO stream | **new stream** |
+| VAT: Subscription25__Administration__c (Reseller__c, Business_Entity__c, VAT_Rate_Default__c) and Subscription25__VATRate__c (Subscription25__VAT_Percentage__c) | NO stream (Contract_Home only has the Administration id) | **new streams** |
+| Business_Entities__c (Reseller__c, Business_Name__c, Support_URL__c, Terms/Privacy URL, Language_Default__c) | NO stream | **new stream** |
+| ACR.Roles (Main role) | ACR_Home has only AccountId, ContactId, IsActive, MarketingAccountEligible__c (no Roles) | add Roles to ACR_Home, or segment on MarketingAccountEligible__c if it is the Main/Marketing flag (check formula; it was changed in the working tree) |
+| Contact: Email, IsEmailBounced, HasOptedOutOfEmail, Language__c, Name | present | none |
+| Contact.Anonymized__c, Do_Anonymize__c | not in Contact_Home | add (FLS in 21.3) |
+| Account: Name, RecordType (B2C/B2B), isBusiness__c | present | none |
+
+Keep-list (§3 of the 20261125 runbook) stays: do not trim the fields listed there.
+
+### 21.3 Permission set `ps_miDataCloudIntegration` (assigned to Platform Integration User) — prepared, not deployed
+The sync user already has object read (View All) on Account, Contact, Contract, Product2, Contract_Product, Administration, VATRate and Business_Entities via `sfdc_a360_sfcrm_data_extract`; so only field grants were missing. The repo copy now adds read-only FLS for: Contract.Base_Product_Reporting__c; Contract_Product (Product, Parent__c, Status, Is_Base_Service__c, End_Date__c); VATRate.Active; Business_Entities (Business_Name, Support_URL, Terms_Conditions_URL, Privacy_Policy_URL, Language_Default, VAT_Rate_Default); Contact.Anonymized__c and Do_Anonymize__c. Required fields (Price, Price_Percentage, Quantity, Start_Date, VAT_Percentage, Business_Entities.Reseller__c, Administration.Reseller__c) cannot get FLS and are readable anyway. Dry run: acc and prod Succeeded (dev fails on a missing Product_Discount__c.FixedPrice_5__c, older drift). Deploy to prod only on your command; the Product_Discount__c grants were already there.
+
+### 21.4 Steps in prod (Data Cloud setup, you check each)
+1. Deploy the permission set first (otherwise new fields stay empty).
+2. Contract_Home: add `Base_Product_Reporting__c`. Product_Discount__c_Home: add the 8 fields (21.2). Contact_Home: add `Anonymized__c`. ACR_Home: add `Roles` (if selectable).
+3. New CRM streams (Salesforce CRM connector `SalesforceDotCom_Home`, category Other, upsert): `Subscription25__Contract_Product__c` (fields in 21.2), `Subscription25__Administration__c`, `Subscription25__VATRate__c`, `Business_Entities__c`.
+4. DMO mapping: use custom DMOs (mapping to standard Contract/Product is not needed). Relationships: Contract.Id -> ContractProduct.Contract; ContractProduct.Product -> Product2.Id; Contract.Administration -> Administration.Id -> BusinessEntity.Id and VATRate.Id; Contract.AccountId -> Account.Id; ACR.AccountId/ContactId.
+5. Wait for the first full refresh, then reconcile counts with the SOQL figures (21.7). Do not build segments before they match.
+
+### 21.5 Contract-level data extension (Calculated Insight, one row per contract) — SQL draft, untested
+Grain: one row per Contract with a base-service line. Needs DMO names from step 4 (replace the `__dlm` names). Reseller '1' = NL; the entity key stays `Reseller__c` so other entities reuse the same insight.
+```sql
+SELECT c.Id__c            AS contract_id,
+       c.AccountId__c     AS account_id,
+       a.Reseller_c__c    AS reseller,
+       p.Base_Product_Reporting_c__c AS product_group,
+       c.System_Platform_c__c        AS platform,
+       cp.Subscription25_Price_c__c  AS price_old,
+       CASE WHEN d.isFixedPrice_c__c = true THEN 0
+            ELSE 0.50 * (1 - COALESCE(d.From_Discount_1_c__c,0)/100) END AS increase,
+       CASE WHEN d.Id__c IS NULL THEN 'none' WHEN d.isFixedPrice_c__c THEN 'fixed' ELSE 'discount' END AS agreement,
+       v.Subscription25_VAT_Percentage_c__c AS vat_pct
+FROM Contract_Home__dlm c
+JOIN Administration__dlm a ON a.Id__c = c.Subscription25_Administration_c__c
+JOIN VATRate__dlm v        ON v.Id__c = a.VAT_Rate_Default_c__c
+JOIN Product2_Home__dlm p  ON p.Id__c = c.Base_Product_c__c
+JOIN ContractProduct__dlm cp ON cp.Contract__c = c.Id__c AND cp.Is_Base_Service_c__c = true
+LEFT JOIN Product_Discount__dlm d
+  ON LEFT(d.Compound_Key_c__c,15) || SUBSTR(d.Compound_Key_c__c,19,15) = c.ProductDiscountKey_c__c
+ AND d.PriceAgreementType_c__c = 'Subscriptions' AND d.IsActive_c__c = true AND d.Status_c__c = 'Activated'
+WHERE c.Status__c IN ('Activated','Closed')
+  AND p.Base_Product_Reporting_c__c IN (<Yes groups of section 7>)
+  AND cp.Subscription25_Price_c__c > 0
+```
+Derived in the segment/mail: price_new = price_old + increase; show_dissolution = increase / price_old > 0.10; B2C display price = price x (1 + vat_pct/100). Fixed price rows have increase 0 and are filtered out of the audience (`increase > 0`). Use the lookup `Product_Discount__c` first, the key second (section 19); in the SQL a COALESCE of both joins is needed if the lookup is filled and the key is not.
+
+### 21.6 Segments (UnifiedIndividual -> contact per account, role as parameter)
+Layers as in the artifact: (1) eligible Main contact via ACR (Main role, active, not anonymized, email, not bounced), (2) entity (Reseller), (3) audience via Account type: B2C, B2B standard (agreement = none), B2B price agreement (agreement = discount). Send grain = contact + entity; the mail merges the rows of the insight (one row per product group, per month and per year, B2B excl. VAT, B2C incl. VAT), block D shown per row with show_dissolution.
+
+### 21.7 Reconciliation numbers (live data, recheck on the day)
+103,450 contracts with an increase; 62,881 accounts (35,384 B2C, 27,497 B2B); 62,575 mailable Main ACRs (62,456 distinct emails); 26 rows with block D (8 accounts, B2B); 307 accounts without mailable Main (after-sales list).
+
+### 21.8 Test send
+Mail blocks and the NL example are in the artifact (Mail blocks + Example mail). Build the NL mail in Marketing Cloud Growth in prod (the acc org has no Data Cloud streams, so segments cannot be built there). Test sends go only to internal addresses via the builder's test-send; no segment publish, no journey, no activation until you give an explicit send command.
+
+### 21.9 Done 2026-11-30
+- `ps_miDataCloudIntegration` deployed to prod (deploy 0AfTx0000016lbZKAQ): field read for the new Contract field, Contract_Product, VATRate, Business_Entities and Contact anonymization fields.
+- Subscription25 package license: the "Platform Integration User" (the Data Cloud CRM sync user) already holds it (UserPackageLicense). The pool is 31 of 31 used, so a new or different sync user could not get one without freeing a license. Contract_Home already streams Subscription25__ fields, which fits.
+
+## 22. Contract-level SQL on the real DMOs (2026-11-30)
+File: `price_increase_contracts.sql` (one row per contract, tested read-only with the Data Cloud SQL API in prod).
+- DMOs used: `ssot__Contract__dlm` (Administration__c, Base_Product_Reporting__c, ProductDiscountKey__c, Status__c, System_Platform__c, Account_ID__c), `Administration__dlm`, `Business_Entities__dlm`, `VATRate__dlm`, `Contract_Product__dlm`, `ssot__Product__dlm` (`Base_Service__c` = Product2.isBaseService__c), `ssot__Account__dlm` (IsBusiness__c), `Product_Discount_Home__dlm`.
+- Base line must use the **product** flag (`ssot__Product__dlm.Base_Service__c`), not the line flag `Contract_Product.Is_Base_Service__c`: the "Upgrade ... -> Alles-in-een" lines have the line flag true but the product flag false (otherwise 717 extra dissolution rows).
+- Result (live, 30 Nov): 103,536 rows, 62,930 accounts (B2B 27,519, B2C 35,411), 26 dissolution rows; Salesforce-side reconciliation was 103,450 / 62,881 / 26. Remaining gap (86 contracts) comes from agreements linked through `Contract.Product_Discount__c` whose record is not Activated/active (the DMO has no lookup field; key match only) plus data drift since the morning. Closing it: map `Product_Discount_c` from Contract_Home to a custom DMO field and use lookup first, key second.
+- A Calculated Insight cannot return one row per contract (insights aggregate). Use a **Batch Data Transform** (SQL) that writes a data lake object, map it to a custom DMO `Price_Increase_Contract`, and base the segments on that.
