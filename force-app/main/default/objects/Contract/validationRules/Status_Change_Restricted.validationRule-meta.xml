@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status_Change_Restricted</fullName>
+    <active>true</active>
+    <description>Only users with custom permission cp_miContractStatusChange or cp_ContractUndoTermination, integration users and system administrators may change the Contract Status.</description>
+    <errorConditionFormula>AND(
+    NOT(ISNEW()),
+    ISCHANGED(Status),
+    NOT($Permission.cp_miContractStatusChange),
+    NOT($Permission.cp_ContractUndoTermination),
+    NOT($User.Integration_User__c),
+    NOT($User.isSysAdmin__c)
+)</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage>You are not allowed to change the Status of a Contract.</errorMessage>
+</ValidationRule>

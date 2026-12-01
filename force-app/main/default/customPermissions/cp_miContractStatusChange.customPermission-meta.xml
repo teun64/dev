@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Allows changing the Status of a Contract by a user. Checked by validation rule Contract.Status_Change_Restricted. Integration users and system administrators are always allowed. Granted by ps_miContract_Admin.</description>
+    <isLicensed>false</isLicensed>
+    <label>miContract Status Change (cp)</label>
+</CustomPermission>
