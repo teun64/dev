@@ -327,3 +327,11 @@ File: `price_increase_contracts.sql` (one row per contract, tested read-only wit
 2. Standard exclusion: two OR rules, each with the product-group condition: (A) IsActive and isFixedPrice, (B) IsActive and From_Discount_1 > 0; republish; recheck against the SQL.
 3. Legal sign-off; Support URL for non-NL entities; draft the NL agreement-block text.
 4. The row-level Batch Data Transform stays open (needed for per-row agreement blocks in one mail).
+
+## 24. LATER (not now): price book and fixed-price agreements (2026-12-01)
+Parked for after the mailing; nothing is built or changed for this.
+1. **Price book:** adjust the price component on the Price Book Entry (PricebookEntry) of the in-scope products so that new contracts and orders use the price from 2027-01-01 (+0.50 per month excl. VAT).
+2. **Fixed-price agreements:** check which Product Discounts have `isFixedPrice__c` = true (mostly subscriptions) together with a discount percentage (`From_Discount_1__c`) of 0. These customers get no increase through the mailing, so their agreement no longer matches the new list price.
+3. **Compensation:** for those agreements, once the list price increases, set a discount percentage that compensates the increase, so the customer keeps the agreed fixed price. Decide the formula first (for example discount = increase / new price, rounded), whether it applies to all fixed-price agreements or only those on in-scope product groups, and how it is applied (data change on Product_Discount__c or a rule in the pricing).
+4. **Check before doing it:** list the affected agreements per product group (count, accounts, current price vs new price), confirm with Sales and Finance, test in acc first, and only change prod on an explicit command.
+5. **Link with the mailing:** the segments treat fixed price as no increase and no mail. If these agreements get a discount percentage later, they would qualify for the Agreement segment, so remove or flag the fixed-price flag logic in the same change, or the mailing audience changes.
