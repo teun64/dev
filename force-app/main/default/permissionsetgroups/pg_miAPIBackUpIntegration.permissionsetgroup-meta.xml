@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Integration Own Data (Backup)</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>miAPI BackUp Integration (pg)</label>
+    <permissionSets>ps_miAPEXOperationalClasses</permissionSets>
+    <permissionSets>ps_miAPIBackupIntegration</permissionSets>
+    <permissionSets>ps_miAPIBackupIntegrationAdditional</permissionSets>
+    <permissionSets>ps_miWMFA</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

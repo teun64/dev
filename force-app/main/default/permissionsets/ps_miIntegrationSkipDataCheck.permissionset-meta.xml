@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>cp_miIntegrationSkipDataCheck</name>
+    </customPermissions>
+    <description>Skip Data Check on integration</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>miIntegrationSkipDataCheck (ps)</label>
+</PermissionSet>

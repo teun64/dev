@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Enables Single Sign-On on (Indivudual base)</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>miSingle Sign-On Enabled (ps)</label>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>IsSsoEnabled</name>
+    </userPermissions>
+</PermissionSet>

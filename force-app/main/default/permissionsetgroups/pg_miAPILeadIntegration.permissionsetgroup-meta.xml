@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Lead Integration (current apps 123FormBuilder Lead Forensics)</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>miAPI Lead Integration (pg)</label>
+    <permissionSets>ps_miAPEXOperationalClasses</permissionSets>
+    <permissionSets>ps_miAPILeadIntegration</permissionSets>
+    <permissionSets>ps_miAPILeadIntegration1</permissionSets>
+    <permissionSets>ps_miAccountContactRelationSF</permissionSets>
+    <permissionSets>ps_miWMFA</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

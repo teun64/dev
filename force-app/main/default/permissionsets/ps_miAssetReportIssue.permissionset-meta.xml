@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>cp_miAssetReportIssue</name>
+    </customPermissions>
+    <description>Allows the user report issues (cases) on devices (assets)</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>miAssetReportIssue</label>
+    <license>Salesforce</license>
+</PermissionSet>

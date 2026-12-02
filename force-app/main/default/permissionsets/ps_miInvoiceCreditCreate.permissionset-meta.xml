@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>cp_miInvoiceCreditCreate</name>
+    </customPermissions>
+    <description>Access, needed, to create credit invoices (mi way). Is basic access, to create invoices only as a draft version. Finalising and create orders only is ommited</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>miInvoiceCreditCreate (ps)</label>
+</PermissionSet>

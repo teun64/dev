@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>cp_miOpportunityAllowClosedStageChange</name>
+    </customPermissions>
+    <description>Allows opportunity stagename change, when synced to exact</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>miOportunityAllowClosedStageChangeAfterSync (ps)</label>
+    <license>Salesforce</license>
+</PermissionSet>

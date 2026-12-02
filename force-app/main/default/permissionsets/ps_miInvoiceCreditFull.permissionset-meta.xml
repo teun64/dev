@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>cp_miInvoiceCreditCreate</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>cp_miInvoiceCreditFull</name>
+    </customPermissions>
+    <description>Gives full access to credit invoices, (ps_miInvoiceCreditCreate is included)</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>miInvoiceCreditFull (ps)</label>
+</PermissionSet>

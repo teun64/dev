@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Account - RelationType (pg)</label>
+    <permissionSets>ps_miAccountRelationTypeDistributor</permissionSets>
+    <permissionSets>ps_miAccountRelationTypeFleetEndUser</permissionSets>
+    <permissionSets>ps_miAccountRelationTypeInterCompany</permissionSets>
+    <permissionSets>ps_miAccountRelationTypeLeasing</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>The PowerBA read only integration</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>miAPI Business Analytics Integration (pg)</label>
+    <permissionSets>ps_miAPEXOperationalClasses</permissionSets>
+    <permissionSets>ps_miAPIBusinessAnalyticsIntegration</permissionSets>
+    <permissionSets>ps_miWMFA</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

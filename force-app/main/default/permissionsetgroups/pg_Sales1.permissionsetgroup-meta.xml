@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Sales (NL)</label>
+    <permissionSets>ps_miLeadIntegrationUser</permissionSets>
+    <permissionSets>ps_miPlatform_1_Sync</permissionSets>
+    <permissionSets>trailheadapp__Th_Badge_User</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

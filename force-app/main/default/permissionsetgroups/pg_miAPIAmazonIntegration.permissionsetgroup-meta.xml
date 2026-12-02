@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Amazon Connect Integration</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>miAPI Amazon Integration (pg)</label>
+    <permissionSets>ps_miAPEXOperationalClasses</permissionSets>
+    <permissionSets>ps_miAPIAmazonIntegration</permissionSets>
+    <permissionSets>ps_miAccountContactRelationFull</permissionSets>
+    <permissionSets>ps_miConnectedAppAmazon</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

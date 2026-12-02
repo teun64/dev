@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>cp_miView_Login_As</name>
+    </customPermissions>
+    <description>View the platform (1) login as Link</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Platform 1 - View Login As</label>
+</PermissionSet>

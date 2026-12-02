@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>All permisions sets for full access to DevOps Center</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>miDevOps Center (Full - pg)</label>
+    <permissionSets>sf_devops_InitializeEnvironments</permissionSets>
+    <permissionSets>sf_devops_NamedCredentials</permissionSets>
+    <permissionSets>sf_devops__DevOps_Center</permissionSets>
+    <permissionSets>sf_devops__DevOps_CenterManager</permissionSets>
+    <permissionSets>sf_devops__DevOps_CenterRelease</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>Ctrl_Incident</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>cp_miView_Incidents</name>
+    </customPermissions>
+    <description>Enables the view Incidents button</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Platform 1 - View Incidents</label>
+    <pageAccesses>
+        <apexPage>Incident</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
+</PermissionSet>
