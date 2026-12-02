@@ -10,6 +10,7 @@ const CAR_IMAGE_PATH = 'Branding/2024/img/car-silhouette-dark.png';
 
 const LABELS = {
     nl: {
+        rights: 'Alle rechten voorbehouden.',
         privacy: 'Privacybeleid',
         terms: 'Algemene voorwaarden',
         contact: 'Contact',
@@ -26,6 +27,7 @@ const LABELS = {
         close: 'Sluiten'
     },
     en: {
+        rights: 'All rights reserved.',
         privacy: 'Privacy Policy',
         terms: 'Terms & Conditions',
         contact: 'Contact',
@@ -42,6 +44,7 @@ const LABELS = {
         close: 'Close'
     },
     de: {
+        rights: 'Alle Rechte vorbehalten.',
         privacy: 'Datenschutz',
         terms: 'Allgemeine Geschäftsbedingungen',
         contact: 'Kontakt',
@@ -58,6 +61,7 @@ const LABELS = {
         close: 'Schließen'
     },
     fr: {
+        rights: 'Tous droits réservés.',
         privacy: 'Politique de confidentialité',
         terms: 'Conditions générales',
         contact: 'Contact',

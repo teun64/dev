@@ -54,3 +54,6 @@ graphify-out/
 # price increase: customer lists stay local
 .scratch/20261127 - priceIncreaseSegments/*.csv
 .scratch/20261127 - priceIncreaseSegments/*.txt
+
+# playwright cli logs
+.playwright-cli/
