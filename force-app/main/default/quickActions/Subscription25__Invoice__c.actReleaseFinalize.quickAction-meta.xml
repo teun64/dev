@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Release the invoice from the finalize retry back-off (only visible while stuck)</description>
+    <flowDefinition>scr_Invoice_Release_Finalize</flowDefinition>
+    <label>Release finalize</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

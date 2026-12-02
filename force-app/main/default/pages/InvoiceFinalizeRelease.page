@@ -1,0 +1,13 @@
+<apex:page standardController="Subscription25__Invoice__c" recordSetVar="invoices" extensions="Ctrl_InvoiceFinalizeRelease" lightningStylesheets="true">
+	<apex:form>
+		<apex:pageMessages />
+		<apex:pageBlock title="Release finalize">
+			<apex:outputText rendered="{!selectedCount = 0}" value="Select one or more invoices in the list view first." />
+			<apex:outputText rendered="{!selectedCount > 0}" value="{!selectedCount} invoice(s) selected, {!stuckCount} stuck in the finalize retry. Releasing them lets the next Minut run try again; it does not fix the cause." />
+			<apex:pageBlockButtons location="bottom">
+				<apex:commandButton value="Release" action="{!release}" rendered="{!stuckCount > 0}" />
+				<apex:commandButton value="Back" action="{!back}" immediate="true" />
+			</apex:pageBlockButtons>
+		</apex:pageBlock>
+	</apex:form>
+</apex:page>

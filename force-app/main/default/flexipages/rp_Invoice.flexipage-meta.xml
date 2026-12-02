@@ -982,6 +982,22 @@
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
+                            <value>Subscription25__Invoice__c.actReleaseFinalize</value>
+                            <visibilityRule>
+                                <booleanFilter>1 AND 2</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!Record.FinSysFinalizeAttempts__c}</leftValue>
+                                    <operator>GT</operator>
+                                    <rightValue>0</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Subscription25__Sync_State__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>COMPLETE</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
                             <value>Subscription25__Invoice__c.actCreateCredit</value>
                             <visibilityRule>
                                 <booleanFilter>1 OR 2</booleanFilter>
