@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Method__c</fullName>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <label>Method</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>sepa_debit</fullName>
+                <default>true</default>
+                <label>SEPA (Europe)</label>
+            </value>
+            <value>
+                <fullName>bacs_debit</fullName>
+                <default>false</default>
+                <label>BACS (United Kingdom)</label>
+            </value>
+            <value>
+                <fullName>ach_debit</fullName>
+                <default>false</default>
+                <label>ACH (United States)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
