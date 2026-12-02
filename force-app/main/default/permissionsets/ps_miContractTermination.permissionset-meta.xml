@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>cp_ContractTermination</name>
+    </customPermissions>
+    <description>Allows terminating a Contract with the Terminate button: shows the button (cp_ContractTermination) and gives edit access on Termination Method (field set Termination Fields). The record page keeps the field read-only.</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Contract.Termination_Method__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>miContractTermination (ps)</label>
+</PermissionSet>

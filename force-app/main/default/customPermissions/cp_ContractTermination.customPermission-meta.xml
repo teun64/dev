@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Allows terminating a Contract with the Terminate button (Visualforce page TerminateContract). Gives the button on the Contract page and edit access on Termination Method. System Administrators are always allowed.</description>
+    <isLicensed>false</isLicensed>
+    <label>ContractTermination (cp)</label>
+</CustomPermission>
