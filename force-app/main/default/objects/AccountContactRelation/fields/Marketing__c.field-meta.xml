@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Marketing__c</fullName>
-    <description>True when this relationship is a legitimate marketing/communication target: the Role(s) are not limited to Invoice and/or Digital (pure-invoicing contacts are excluded), and the Contact has at least one of Email, Phone, or Mobile Phone populated.</description>
-    <externalId>false</externalId>
+    <description>Whether this Account-Contact relationship is suitable for marketing purposes. Used to prefill the Preference Center (a Contact defaults to opted-in only where at least one of their relations is marketable) and to exclude invoice/digital-invoice-only contacts from marketing activities — true unless every Role on this relationship is limited to Invoice and/or Digital (pure billing/e-invoicing contacts), and the Contact has at least one of Email, Phone, or Mobile Phone populated.</description>
     <formula>AND(
     NOT(
         AND(
@@ -22,7 +21,8 @@
         NOT(ISBLANK(Contact.MobilePhone))
     )
 )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>True unless this relationship&apos;s roles are limited to Invoice/Digital (billing-only) — used to prefill the Preference Center and exclude invoice-only contacts from marketing.</inlineHelpText>
     <label>Marketing</label>
-    <required>false</required>
     <type>Checkbox</type>
 </CustomField>

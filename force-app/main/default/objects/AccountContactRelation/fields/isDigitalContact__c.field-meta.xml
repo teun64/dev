@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>isDigitalContact__c</fullName>
+    <description>Checks if the Account Contact Relation has a Digital role for sending UBL/Digital invoices
+INCLUDES(Roles, &apos;Digital&apos;)</description>
+    <formula>INCLUDES(Roles, &apos;Digital&apos;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Checks if the Account Contact Relation has a Digital role for sending UBL/Digital invoices</inlineHelpText>
+    <label>Digital / UBL (Billing - Contact)</label>
+    <type>Checkbox</type>
+</CustomField>
