@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types><members>Inv_FinancialSystemFinalizeRelease</members><members>Ctrl_InvoiceFinalizeRelease</members><members>Test_Inv_FinancialSystemFinalizeRelease</members><name>ApexClass</name></types>
+    <types><members>InvoiceFinalizeRelease</members><name>ApexPage</name></types>
+    <types><members>scr_Invoice_Release_Finalize</members><name>Flow</name></types>
+    <types><members>Subscription25__Invoice__c.actReleaseFinalize</members><name>QuickAction</name></types>
+    <types><members>Subscription25__Invoice__c.btnReleaseFinalize</members><name>WebLink</name></types>
+    <types><members>rp_Invoice</members><name>FlexiPage</name></types>
+    <version>68.0</version>
+</Package>
