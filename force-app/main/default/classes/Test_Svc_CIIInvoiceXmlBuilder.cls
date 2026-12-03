@@ -104,15 +104,13 @@ private class Test_Svc_CIIInvoiceXmlBuilder {
     }
 
     @IsTest
-    private static void test_unitCodeFallsBackOnCostType(){
+    private static void test_unitCodeFromQuantityUnitOfMeasure(){
         Map<String, String> m = new Map<String, String>{ 'Month(s)' => 'MON', 'Piece(s)' => 'C62', 'Hour(s)' => 'HUR' };
-        System.assertEquals('HUR', Svc_CIIInvoiceXmlBuilder.resolveUneceUnitCode('Hour(s)', 'RECURRING', m), 'an explicit unit wins');
-        System.assertEquals('MON', Svc_CIIInvoiceXmlBuilder.resolveUneceUnitCode('Month(s)', 'NON_RECURRING', m), 'explicit Month(s) on a prepaid product stays');
-        System.assertEquals('C62', Svc_CIIInvoiceXmlBuilder.resolveUneceUnitCode(null, 'NON_RECURRING', m), 'activation fee without unit = piece');
-        System.assertEquals('C62', Svc_CIIInvoiceXmlBuilder.resolveUneceUnitCode(null, null, m), 'nothing known = piece');
-        System.assertEquals('MON', Svc_CIIInvoiceXmlBuilder.resolveUneceUnitCode(null, 'RECURRING', m), 'recurring without unit = month');
-        System.assertEquals('MON', Svc_CIIInvoiceXmlBuilder.resolveUneceUnitCode('12', 'RECURRING', m), 'junk unit value falls back on the cost type');
-        System.assertEquals('DAY', Svc_CIIInvoiceXmlBuilder.resolveUneceUnitCode('', 'RECURRING_DAILY', m), 'daily price = day');
+        System.assertEquals('HUR', Svc_CIIInvoiceXmlBuilder.resolveUneceUnitCode('Hour(s)', m));
+        System.assertEquals('MON', Svc_CIIInvoiceXmlBuilder.resolveUneceUnitCode('Month(s)', m));
+        System.assertEquals('C62', Svc_CIIInvoiceXmlBuilder.resolveUneceUnitCode('Piece(s)', m));
+        System.assertEquals('C62', Svc_CIIInvoiceXmlBuilder.resolveUneceUnitCode(null, m), 'no unit = piece, XML stays valid');
+        System.assertEquals('C62', Svc_CIIInvoiceXmlBuilder.resolveUneceUnitCode('12', m), 'unmapped value = piece');
     }
 
     // every payment method that is live on invoices must map to a UNCL4461 code (E8 = direct debit 8 days, NL, was missing)
