@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email_Error_Date__c</fullName>
+    <description>When the first email to Email_Error_Address__c failed. Cleared when the email address is changed.</description>
+    <externalId>false</externalId>
+    <label>Email Error Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

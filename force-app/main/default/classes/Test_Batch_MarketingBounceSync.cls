@@ -18,7 +18,7 @@ private class Test_Batch_MarketingBounceSync {
 	}
 
 	private static Contact reload(Id id) {
-		return [SELECT Id, Email, Marketing_Bounce_Type__c, Marketing_Bounce_Date__c, Marketing_Bounce_Address__c FROM Contact WHERE Id = :id];
+		return [SELECT Id, Email, Email_Error_Source__c, Email_Error_Type__c, Email_Error_Date__c, Email_Error_Address__c FROM Contact WHERE Id = :id];
 	}
 
 	private static void run() {
@@ -33,9 +33,37 @@ private class Test_Batch_MarketingBounceSync {
 		Svc_MarketingBounce.testRows = new List<Map<String, Object>>{ row(c.Id, 'HARD', 'Bounce.Hard@example.com') };
 		run();
 		Contact r = reload(c.Id);
-		System.assertEquals('HARD', r.Marketing_Bounce_Type__c);
-		System.assertNotEquals(null, r.Marketing_Bounce_Date__c);
-		System.assertEquals('Bounce.Hard@example.com', r.Marketing_Bounce_Address__c);
+		System.assertEquals('HARD', r.Email_Error_Type__c);
+		System.assertNotEquals(null, r.Email_Error_Date__c);
+		System.assertEquals('Bounce.Hard@example.com', r.Email_Error_Address__c);
+	}
+
+	@IsTest
+	static void test_marketingBounceStampsSourceAndCampaign() {
+		Contact c = makeContact('Source', 'bounce.source@example.com');
+		Campaign camp = new Campaign(Name = 'Bounce campaign');
+		insert camp;
+		Map<String, Object> r = row(c.Id, 'HARD', 'bounce.source@example.com');
+		r.put('messageId', 'MSG1');
+		Svc_MarketingBounce.testMessages = new List<Map<String, String>>{ new Map<String, String>{ 'id' => 'MSG1', 'campaignId' => String.valueOf(camp.Id), 'name' => 'Message name' } };
+		Svc_MarketingBounce.testRows = new List<Map<String, Object>>{ r };
+		run();
+		Contact res = [SELECT Email_Error_Source__c, Email_Error_Reference__c, Email_Error_Campaign__c FROM Contact WHERE Id = :c.Id];
+		System.assertEquals('Marketing', res.Email_Error_Source__c);
+		System.assertEquals('Bounce campaign', res.Email_Error_Reference__c);
+		System.assertEquals(camp.Id, res.Email_Error_Campaign__c);
+	}
+
+	@IsTest
+	static void test_otherSourceOnTheSameAddressStays() {
+		Contact c = makeContact('Other', 'bounce.invoice@example.com');
+		update new Contact(Id = c.Id, Email_Error_Source__c = 'Invoice', Email_Error_Date__c = Datetime.now().addDays(-1), Email_Error_Address__c = 'bounce.invoice@example.com', Email_Error_Reference__c = 'NL26900001');
+		Svc_MarketingBounce.testRows = new List<Map<String, Object>>{ row(c.Id, 'HARD', 'bounce.invoice@example.com') };
+		run();
+		Contact res = [SELECT Email_Error_Source__c, Email_Error_Type__c, Email_Error_Reference__c FROM Contact WHERE Id = :c.Id];
+		System.assertEquals('Invoice', res.Email_Error_Source__c, 'the first source stays');
+		System.assertEquals('NL26900001', res.Email_Error_Reference__c);
+		System.assertEquals('HARD', res.Email_Error_Type__c, 'the type is added');
 	}
 
 	@IsTest
@@ -44,7 +72,7 @@ private class Test_Batch_MarketingBounceSync {
 		Svc_MarketingBounce.testRows = new List<Map<String, Object>>{ row(c.Id, 'SOFT', 'bounce.worst@example.com'), row(c.Id, 'HARD', 'bounce.worst@example.com') };
 		run();
 		Contact r = reload(c.Id);
-		System.assertEquals('HARD', r.Marketing_Bounce_Type__c, 'worst of the two');
+		System.assertEquals('HARD', r.Email_Error_Type__c, 'worst of the two');
 		Svc_MarketingBounce.Bounce soft = new Svc_MarketingBounce.Bounce();
 		soft.contactId = c.Id; soft.bounceType = 'SOFT'; soft.address = 'bounce.worst@example.com'; soft.bounceTime = Datetime.now();
 		System.assertEquals(null, Svc_MarketingBounce.apply(r, soft), 'a later soft bounce does not downgrade a hard one');
@@ -55,29 +83,29 @@ private class Test_Batch_MarketingBounceSync {
 		Contact c = makeContact('Moved', 'bounce.new@example.com');
 		Svc_MarketingBounce.testRows = new List<Map<String, Object>>{ row(c.Id, 'HARD', 'bounce.old@example.com') };
 		run();
-		System.assertEquals(null, reload(c.Id).Marketing_Bounce_Type__c, 'the address was changed after the bounce');
+		System.assertEquals(null, reload(c.Id).Email_Error_Type__c, 'the address was changed after the bounce');
 	}
 
 	@IsTest
 	static void test_bounceIsClearedWhenTheAddressIsFixed() {
 		Contact c = makeContact('Fixed', 'bounce.typo@example.com');
-		update new Contact(Id = c.Id, Marketing_Bounce_Type__c = 'HARD', Marketing_Bounce_Date__c = Datetime.now().addDays(-1), Marketing_Bounce_Address__c = 'bounce.typo@example.com');
+		update new Contact(Id = c.Id, Email_Error_Type__c = 'HARD', Email_Error_Date__c = Datetime.now().addDays(-1), Email_Error_Address__c = 'bounce.typo@example.com');
 		update new Contact(Id = c.Id, Email = 'bounce.fixed@example.com');
 		Svc_MarketingBounce.testRows = new List<Map<String, Object>>();
 		run();
 		Contact r = reload(c.Id);
-		System.assertEquals(null, r.Marketing_Bounce_Type__c);
-		System.assertEquals(null, r.Marketing_Bounce_Date__c);
-		System.assertEquals(null, r.Marketing_Bounce_Address__c);
+		System.assertEquals(null, r.Email_Error_Type__c);
+		System.assertEquals(null, r.Email_Error_Date__c);
+		System.assertEquals(null, r.Email_Error_Address__c);
 	}
 
 	@IsTest
 	static void test_unchangedAddressKeepsTheBounce() {
 		Contact c = makeContact('Kept', 'bounce.kept@example.com');
-		update new Contact(Id = c.Id, Marketing_Bounce_Type__c = 'HARD', Marketing_Bounce_Date__c = Datetime.now().addDays(-1), Marketing_Bounce_Address__c = 'Bounce.Kept@example.com');
+		update new Contact(Id = c.Id, Email_Error_Type__c = 'HARD', Email_Error_Date__c = Datetime.now().addDays(-1), Email_Error_Address__c = 'Bounce.Kept@example.com');
 		Svc_MarketingBounce.testRows = new List<Map<String, Object>>();
 		run();
-		System.assertEquals('HARD', reload(c.Id).Marketing_Bounce_Type__c, 'same address (case-insensitive): still bounced');
+		System.assertEquals('HARD', reload(c.Id).Email_Error_Type__c, 'same address (case-insensitive): still bounced');
 	}
 
 	@IsTest

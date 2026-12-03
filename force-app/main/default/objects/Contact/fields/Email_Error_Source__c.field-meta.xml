@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email_Error_Source__c</fullName>
+    <description>Where the email error of Email_Error_Address__c was found first: Marketing (Marketing Cloud / Data Cloud bounce), Invoice (invoice mail), Service (mail from a Case), Manual. Set by Batch_MarketingBounceSync and the EmailMessage trigger; the first source for the same address stays.</description>
+    <externalId>false</externalId>
+    <label>Email Error Source</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Marketing</fullName><default>false</default><label>Marketing</label></value>
+            <value><fullName>Invoice</fullName><default>false</default><label>Invoice</label></value>
+            <value><fullName>Service</fullName><default>false</default><label>Service</label></value>
+            <value><fullName>Manual</fullName><default>false</default><label>Manual</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

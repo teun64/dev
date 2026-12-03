@@ -13,10 +13,14 @@ public with sharing class Svc_MarketingBounce {
 		public String bounceType;
 		public Datetime bounceTime;
 		public String address;
+		public Id campaignId;
+		public String reference;
 	}
 
-	// tests: rows with the keys individualId, bounceType, address, time (Datetime)
+	// tests: rows with the keys individualId, bounceType, address, time (Datetime), optional campaignId, reference
 	@TestVisible private static List<Map<String, Object>> testRows;
+	// tests: BulkEmailMessage rows with the keys id, campaignId, name
+	@TestVisible private static List<Map<String, String>> testMessages;
 
 	public static Integer rank(String bounceType) {
 		Integer i = TYPES_WORST_FIRST.indexOf(bounceType);
@@ -25,6 +29,7 @@ public with sharing class Svc_MarketingBounce {
 
 	public static Map<Id, Bounce> fetchBounces(Datetime since) {
 		List<Map<String, Object>> rows = testRows != null ? testRows : queryDataCloud(since);
+		addCampaigns(rows);
 		Set<Id> leadIds = new Set<Id>();
 		for (Map<String, Object> r : rows) {
 			String ind = (String) r.get('individualId');
@@ -54,6 +59,8 @@ public with sharing class Svc_MarketingBounce {
 			b.bounceType = type;
 			b.bounceTime = (Datetime) r.get('time');
 			b.address = (String) r.get('address');
+			b.campaignId = (Id) r.get('campaignId');
+			b.reference = (String) r.get('reference');
 			Bounce old = result.get(contactId);
 			if (old == null || rank(b.bounceType) < rank(old.bounceType)
 				|| (rank(b.bounceType) == rank(old.bounceType) && b.bounceTime > old.bounceTime)) {
@@ -65,7 +72,7 @@ public with sharing class Svc_MarketingBounce {
 
 	private static List<Map<String, Object>> queryDataCloud(Datetime since) {
 		List<Map<String, Object>> rows = new List<Map<String, Object>>();
-		String soql = 'SELECT ssot__IndividualId__c, ssot__EmailBounceType__c, ssot__SendtimeEmailAddress__c, ssot__EngagementDateTm__c '
+		String soql = 'SELECT ssot__IndividualId__c, ssot__BulkEmailMessageId__c, ssot__EmailBounceType__c, ssot__SendtimeEmailAddress__c, ssot__EngagementDateTm__c '
 			+ 'FROM ssot__EmailEngagement__dlm WHERE ssot__EmailBounceType__c IN (\'HARD\',\'BLOCK\',\'TECHNICAL\',\'SOFT\') '
 			+ 'AND ssot__EngagementDateTm__c >= ' + since.formatGmt('yyyy-MM-dd\'T\'HH:mm:ss.SSS\'Z\'') + ' LIMIT 20000';
 		try {
@@ -74,7 +81,8 @@ public with sharing class Svc_MarketingBounce {
 					'individualId' => o.get('ssot__IndividualId__c'),
 					'bounceType' => o.get('ssot__EmailBounceType__c'),
 					'address' => o.get('ssot__SendtimeEmailAddress__c'),
-					'time' => (Datetime) o.get('ssot__EngagementDateTm__c')
+					'time' => (Datetime) o.get('ssot__EngagementDateTm__c'),
+					'messageId' => o.get('ssot__BulkEmailMessageId__c')
 				});
 			}
 		} catch (QueryException e) {
@@ -84,17 +92,73 @@ public with sharing class Svc_MarketingBounce {
 		return rows;
 	}
 
+	// Resolves the campaign of each bounced mail: engagement -> BulkEmailMessage (CampaignId, Name) -> Campaign name.
+	// The campaign is optional: when a step is not possible the row keeps the message name or nothing.
+	private static void addCampaigns(List<Map<String, Object>> rows) {
+		Set<String> messageIds = new Set<String>();
+		for (Map<String, Object> r : rows) {
+			if (r.get('messageId') != null) {
+				messageIds.add((String) r.get('messageId'));
+			}
+		}
+		if (messageIds.isEmpty()) {
+			return;
+		}
+		Map<String, String> campaignOf = new Map<String, String>();
+		Map<String, String> nameOf = new Map<String, String>();
+		if (testMessages != null) {
+			for (Map<String, String> m : testMessages) {
+				campaignOf.put(m.get('id'), m.get('campaignId'));
+				nameOf.put(m.get('id'), m.get('name'));
+			}
+		} else {
+			try {
+				for (SObject m : Database.queryWithBinds('SELECT ssot__Id__c, ssot__CampaignId__c, ssot__Name__c FROM ssot__BulkEmailMessage__dlm WHERE ssot__Id__c IN :ids',
+						new Map<String, Object>{ 'ids' => messageIds }, AccessLevel.SYSTEM_MODE)) {
+					campaignOf.put((String) m.get('ssot__Id__c'), (String) m.get('ssot__CampaignId__c'));
+					nameOf.put((String) m.get('ssot__Id__c'), (String) m.get('ssot__Name__c'));
+				}
+			} catch (QueryException e) {
+				System.debug(LoggingLevel.WARN, 'Svc_MarketingBounce: BulkEmailMessage not available: ' + e.getMessage());
+				return;
+			}
+		}
+		Set<Id> campaignIds = new Set<Id>();
+		for (String c : campaignOf.values()) {
+			if (String.isNotBlank(c) && c.startsWith('701')) {
+				campaignIds.add((Id) c);
+			}
+		}
+		Map<Id, Campaign> campaigns = new Map<Id, Campaign>([SELECT Id, Name FROM Campaign WHERE Id IN :campaignIds WITH SYSTEM_MODE]);
+		for (Map<String, Object> r : rows) {
+			String mid = (String) r.get('messageId');
+			String c = campaignOf.get(mid);
+			if (String.isNotBlank(c) && c.startsWith('701') && campaigns.containsKey((Id) c)) {
+				r.put('campaignId', (Id) c);
+				r.put('reference', campaigns.get((Id) c).Name);
+			} else {
+				r.put('reference', nameOf.get(mid));
+			}
+		}
+	}
+
 	// What the contact should look like after this bounce; null = nothing to change.
 	public static Contact apply(Contact c, Bounce b) {
 		// the address was changed after the bounce: nothing to flag
 		if (String.isBlank(c.Email) || String.isBlank(b.address) || c.Email.toLowerCase() != b.address.toLowerCase()) {
 			return null;
 		}
-		// same address already flagged: never downgrade (a later SOFT must not hide an earlier HARD)
-		if (String.isNotBlank(c.Marketing_Bounce_Address__c) && c.Marketing_Bounce_Address__c.toLowerCase() == b.address.toLowerCase()
-			&& rank(c.Marketing_Bounce_Type__c) <= rank(b.bounceType)) {
+		Boolean sameAddress = String.isNotBlank(c.Email_Error_Address__c) && c.Email_Error_Address__c.toLowerCase() == b.address.toLowerCase();
+		// same address already flagged by another source (Invoice, Service): the first source and reference stay, only the type is added
+		if (sameAddress && c.Email_Error_Source__c != 'Marketing') {
+			return String.isBlank(c.Email_Error_Type__c) ? new Contact(Id = c.Id, Email_Error_Type__c = b.bounceType) : null;
+		}
+		// same address already flagged by marketing: never downgrade (a later SOFT must not hide an earlier HARD)
+		if (sameAddress && rank(c.Email_Error_Type__c) <= rank(b.bounceType)) {
 			return null;
 		}
-		return new Contact(Id = c.Id, Marketing_Bounce_Type__c = b.bounceType, Marketing_Bounce_Date__c = b.bounceTime, Marketing_Bounce_Address__c = b.address);
+		return new Contact(Id = c.Id, Email_Error_Source__c = 'Marketing', Email_Error_Type__c = b.bounceType, Email_Error_Date__c = b.bounceTime,
+			Email_Error_Address__c = b.address, Email_Error_Reference__c = b.reference, Email_Error_Campaign__c = b.campaignId,
+			Email_Error_Invoice__c = null, Email_Error_Case__c = null);
 	}
 }

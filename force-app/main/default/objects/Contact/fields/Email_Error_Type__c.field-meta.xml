@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>Marketing_Bounce_Type__c</fullName>
-    <description>Worst bounce type of the marketing mail to Marketing_Bounce_Address__c: HARD (address does not exist), BLOCK (refused by the receiving server), TECHNICAL (delivery problem), SOFT (temporary). Set by Batch_MarketingBounceSync.</description>
+    <fullName>Email_Error_Type__c</fullName>
+    <description>Marketing bounces only: worst bounce type of the mail to Email_Error_Address__c: HARD (address does not exist), BLOCK (refused by the receiving server), TECHNICAL (delivery problem), SOFT (temporary).</description>
     <externalId>false</externalId>
-    <label>Marketing Bounce Type</label>
+    <label>Email Error Type</label>
     <required>false</required>
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>

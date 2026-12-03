@@ -1,6 +1,6 @@
-// Copies marketing bounces (Data Cloud, see Svc_MarketingBounce) to the Contact: Marketing_Bounce_Type__c / _Date__c / _Address__c.
+// Copies marketing bounces (Data Cloud, see Svc_MarketingBounce) to the Contact: Email_Error_Source__c (Marketing) / _Type__c / _Date__c / _Address__c / _Reference__c / _Campaign__c.
 // Looks back LOOKBACK_DAYS (3) so a missed day is caught; the run is idempotent. In finish, contacts whose email address was changed
-// since the bounce are cleared (the address is fixed). Segments exclude a contact while Marketing_Bounce_Date__c is filled.
+// since the bounce are cleared (the address is fixed). Segments exclude a contact while Email_Error_Date__c is filled (any source). An error of another source (Invoice, Service) on the same address keeps its source.
 // Runs daily as a step of the Day job dispatcher (JobDispatcherStep Day_MarketingBounceSync).
 // Needs a Subscription25__Schedulable_Class__c record (Name + Unique_Name__c = class name).
 // Manual run:  Database.executeBatch(new Batch_MarketingBounceSync(), 100);
@@ -34,7 +34,7 @@ global class Batch_MarketingBounceSync extends Subscription25.Job_AbstractBatch2
 		bounces = Svc_MarketingBounce.fetchBounces(Datetime.now().addDays(-Svc_MarketingBounce.LOOKBACK_DAYS));
 		Set<Id> ids = bounces.keySet();
 		return Database.getQueryLocatorWithBinds(
-			'SELECT Id, Email, Marketing_Bounce_Type__c, Marketing_Bounce_Address__c, Email_Encrypted__c, Unique_Key__c FROM Contact WHERE Id IN :ids',
+			'SELECT Id, Email, Email_Error_Source__c, Email_Error_Type__c, Email_Error_Address__c, Email_Encrypted__c, Unique_Key__c FROM Contact WHERE Id IN :ids',
 			new Map<String, Object>{ 'ids' => ids }, RUNNING_MODE);
 	}
 
@@ -77,13 +77,13 @@ global class Batch_MarketingBounceSync extends Subscription25.Job_AbstractBatch2
 
 	public override void finishBatch(Database.BatchableContext bc) {
 		// clear the bounces of contacts whose address was fixed
-		for (Contact c : [SELECT Id, Email, Marketing_Bounce_Address__c, Email_Encrypted__c, Unique_Key__c FROM Contact
-				WHERE Marketing_Bounce_Date__c != null WITH SYSTEM_MODE LIMIT 2000]) {
-			if (String.isNotBlank(c.Email) && String.isNotBlank(c.Marketing_Bounce_Address__c)
-				&& c.Email.toLowerCase() == c.Marketing_Bounce_Address__c.toLowerCase()) {
+		for (Contact c : [SELECT Id, Email, Email_Error_Address__c, Email_Encrypted__c, Unique_Key__c FROM Contact
+				WHERE Email_Error_Date__c != null WITH SYSTEM_MODE LIMIT 2000]) {
+			if (String.isNotBlank(c.Email) && String.isNotBlank(c.Email_Error_Address__c)
+				&& c.Email.toLowerCase() == c.Email_Error_Address__c.toLowerCase()) {
 				continue;
 			}
-			save(new List<Contact>{ new Contact(Id = c.Id, Marketing_Bounce_Type__c = null, Marketing_Bounce_Date__c = null, Marketing_Bounce_Address__c = null) }, false);
+			save(new List<Contact>{ new Contact(Id = c.Id, Email_Error_Source__c = null, Email_Error_Type__c = null, Email_Error_Date__c = null, Email_Error_Address__c = null, Email_Error_Reference__c = null, Email_Error_Campaign__c = null, Email_Error_Invoice__c = null, Email_Error_Case__c = null) }, false);
 		}
 		System.debug(LoggingLevel.INFO, 'Batch_MarketingBounceSync: flagged ' + flagged + ', cleared ' + cleared + ', failed ' + failed + ' ' + errors);
 		Util_JobDispatcher.startNext(this.dispatcher, 'Batch_MarketingBounceSync');
