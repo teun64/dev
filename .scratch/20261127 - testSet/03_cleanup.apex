@@ -11,6 +11,12 @@ delete [SELECT Id FROM Contract WHERE AccountId IN :acc];
 delete [SELECT Id FROM Asset WHERE AccountId IN :acc AND RecordType.DeveloperName = 'Entity'];
 delete [SELECT Id FROM Asset WHERE AccountId IN :acc];
 delete [SELECT Id FROM Subscription25__Debtor_Number__c WHERE Subscription25__Account__c IN :acc];
+// the account contact lookups (set by the role flows) block deleting the contacts and the account: clear them first, then the account delete removes its contacts
+List<Account> accs = [SELECT Id FROM Account WHERE Id IN :acc];
+for (Account a : accs) { a.Contact_person__c = null; a.Contact_Billing__c = null; a.Contact_Shipping__c = null; a.MI_Administrator__c = null; a.Subscription25__Billing_Attendant_To__c = null; a.Subscription25__Reminder_Contact__c = null; a.Subscription25__UBL_Billing_Attendant_To__c = null; a.Confirmation_Contact__c = null; a.Subscription25__Digital_Invoicing__c = false; }
+update accs;
+Set<Id> cons = new Map<Id, Contact>([SELECT Id FROM Contact WHERE AccountId IN :acc]).keySet();
+delete [SELECT Id FROM Case WHERE AccountId IN :acc OR ContactId IN :cons];
 delete [SELECT Id FROM Contact WHERE AccountId IN :acc];
 delete [SELECT Id FROM Account WHERE Id IN :acc];
 System.debug('TS_RESULT=CLEANED');
