@@ -7,7 +7,7 @@ public with sharing class Svc_EmailBounce {
 
 	private static final AccessLevel RUNNING_MODE = AccessLevel.SYSTEM_MODE;
 	// DML limit guard: each contact is updated on its own (the "rab - Contact" flow faults on multi-row updates with a blank Email_Encrypted__c / Unique_Key__c)
-	private static final Integer MAX_CONTACTS = 100;
+	private static final Integer MAX_CONTACTS = 30;
 
 	public class Source {
 		public String name;
@@ -50,11 +50,13 @@ public with sharing class Svc_EmailBounce {
 				if (c == null || done.contains(cid) || done.size() >= MAX_CONTACTS) {
 					continue;
 				}
+				done.add(cid);
 				Contact upd = stamp(c, src);
 				if (upd != null) {
-					done.add(cid);
 					Database.update(new List<Contact>{ upd }, false, RUNNING_MODE);
 				}
+				// one follow-up case per contact: new, the open one, or reopened when the same address fails again
+				Svc_EmailErrorCase.ensureCase(cid, src.reference, null, null);
 			}
 		}
 		List<EmailMessage> release = new List<EmailMessage>();

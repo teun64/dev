@@ -2,8 +2,8 @@
 // stamps the contact (Email_Error_Source__c Invoice or Service, address, reference, invoice / case) and sets the flag back to false (Svc_EmailBounce.process).
 // Marketing Cloud bounces come from Batch_MarketingBounceSync. Runs daily as a step of the Day job dispatcher (JobDispatcherStep Day_EmailBounceSync).
 // Needs a Subscription25__Schedulable_Class__c record (Name + Unique_Name__c = class name).
-// Manual run:  Database.executeBatch(new Batch_EmailBounceSync(), 50);
-// Batch size <= 50: every contact is updated on its own (the "rab - Contact" flow faults on multi-row updates with a blank Email_Encrypted__c / Unique_Key__c).
+// Manual run:  Database.executeBatch(new Batch_EmailBounceSync(), 20);
+// Batch size 20 (each contact: stamp + follow-up case, SOQL/DML limits): every contact is updated on its own (the "rab - Contact" flow faults on multi-row updates with a blank Email_Encrypted__c / Unique_Key__c).
 global class Batch_EmailBounceSync extends Subscription25.Job_AbstractBatch2 implements Util_JobDispatcher.Step {
 
 	private String dispatcher;
@@ -17,7 +17,7 @@ global class Batch_EmailBounceSync extends Subscription25.Job_AbstractBatch2 imp
 	}
 
 	public override Integer getBatchSize() {
-		return 50;
+		return 20;
 	}
 
 	public override Database.QueryLocator startBatch(Database.BatchableContext bc) {

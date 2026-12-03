@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email_Error_Followup_Case__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The one Case that follows up the email error of this contact (one open case per contact and address, set by Svc_EmailErrorCase). Different from Email_Error_Case__c, which is the Service case whose mail bounced.</description>
+    <externalId>false</externalId>
+    <label>Email Error Follow-up Case</label>
+    <referenceTo>Case</referenceTo>
+    <relationshipLabel>Contacts (email error follow-up)</relationshipLabel>
+    <relationshipName>Contacts_Email_Error_Followup</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -26,7 +26,7 @@ private class Test_Svc_EmailBounce {
 
 	private static void runBatch() {
 		Test.startTest();
-		Database.executeBatch(new Batch_EmailBounceSync(), 50);
+		Database.executeBatch(new Batch_EmailBounceSync(), 20);
 		Test.stopTest();
 	}
 
@@ -124,6 +124,6 @@ private class Test_Svc_EmailBounce {
 	static void test_batchIsADispatcherStepWithASmallScope() {
 		Batch_EmailBounceSync b = new Batch_EmailBounceSync();
 		b.setDispatcher('Day');
-		System.assertEquals(50, b.getBatchSize());
+		System.assertEquals(20, b.getBatchSize());
 	}
 }

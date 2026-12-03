@@ -76,15 +76,18 @@ global class Batch_MarketingBounceSync extends Subscription25.Job_AbstractBatch2
 	}
 
 	public override void finishBatch(Database.BatchableContext bc) {
-		// clear the bounces of contacts whose address was fixed
+		// clear the bounces of contacts whose address was fixed; their open follow-up case is closed
+		Set<Id> clearedIds = new Set<Id>();
 		for (Contact c : [SELECT Id, Email, Email_Error_Address__c, Email_Encrypted__c, Unique_Key__c FROM Contact
-				WHERE Email_Error_Date__c != null WITH SYSTEM_MODE LIMIT 2000]) {
+				WHERE Email_Error_Date__c != null WITH SYSTEM_MODE LIMIT 100]) {
 			if (String.isNotBlank(c.Email) && String.isNotBlank(c.Email_Error_Address__c)
 				&& c.Email.toLowerCase() == c.Email_Error_Address__c.toLowerCase()) {
 				continue;
 			}
+			clearedIds.add(c.Id);
 			save(new List<Contact>{ new Contact(Id = c.Id, Email_Error_Source__c = null, Email_Error_Type__c = null, Email_Error_Date__c = null, Email_Error_Address__c = null, Email_Error_Reference__c = null, Email_Error_Campaign__c = null, Email_Error_Invoice__c = null, Email_Error_Case__c = null) }, false);
 		}
+		Svc_EmailErrorCase.closeFor(clearedIds);
 		System.debug(LoggingLevel.INFO, 'Batch_MarketingBounceSync: flagged ' + flagged + ', cleared ' + cleared + ', failed ' + failed + ' ' + errors);
 		Util_JobDispatcher.startNext(this.dispatcher, 'Batch_MarketingBounceSync');
 	}
