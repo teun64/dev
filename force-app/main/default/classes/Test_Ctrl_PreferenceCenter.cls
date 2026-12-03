@@ -128,7 +128,7 @@ private class Test_Ctrl_PreferenceCenter {
 
         Test.startTest();
         Integer auditCount = Ctrl_PreferenceCenter.savePreferences(
-            c.Id, toSave, 'sess_001', 'req_001'
+            c.Id, toSave, 'sess_001', 'req_001', 'Customer asked by phone'
         );
         Test.stopTest();
 
@@ -163,7 +163,7 @@ private class Test_Ctrl_PreferenceCenter {
 
         Test.startTest();
         Integer auditCount = Ctrl_PreferenceCenter.savePreferences(
-            c.Id, new List<CommunicationPreference__c>{ pref }, null, null
+            c.Id, new List<CommunicationPreference__c>{ pref }, null, null, 'Customer asked by phone'
         );
         Test.stopTest();
 
@@ -189,7 +189,7 @@ private class Test_Ctrl_PreferenceCenter {
 
         Test.startTest();
         Integer auditCount = Ctrl_PreferenceCenter.savePreferences(
-            c.Id, new List<CommunicationPreference__c>{ newPref }, null, null
+            c.Id, new List<CommunicationPreference__c>{ newPref }, null, null, 'Customer asked by phone'
         );
         Test.stopTest();
 
@@ -208,7 +208,7 @@ private class Test_Ctrl_PreferenceCenter {
     static void testSavePreferences_nullContactId() {
         Test.startTest();
         try {
-            Ctrl_PreferenceCenter.savePreferences(null, new List<CommunicationPreference__c>(), null, null);
+            Ctrl_PreferenceCenter.savePreferences(null, new List<CommunicationPreference__c>(), null, null, null);
             System.assert(false, 'Expected exception');
         } catch (AuraHandledException e) {
             System.assert(true);
@@ -242,7 +242,7 @@ private class Test_Ctrl_PreferenceCenter {
         ];
         pref.IsEnabled__c = true;
         Ctrl_PreferenceCenter.savePreferences(
-            c.Id, new List<CommunicationPreference__c>{ pref }, null, null
+            c.Id, new List<CommunicationPreference__c>{ pref }, null, null, 'Customer asked by phone'
         );
 
         Test.startTest();
@@ -252,5 +252,104 @@ private class Test_Ctrl_PreferenceCenter {
 
         System.assertEquals(1, history.size(), 'One audit record expected');
         System.assertNotEquals(null, history[0].EventTimestamp__c, 'Timestamp should be set');
+    }
+
+    // ── opt-in reason for agents ──────────────────────────────────────────────
+
+    private static CommunicationPreference__c loadPref(String type) {
+        return [
+            SELECT Id, IsEnabled__c, Config__c, CompositeKey__c, BusinessLine__c,
+                   Google_Ads_Eligible__c, Channel_Detail__c
+            FROM CommunicationPreference__c
+            WHERE Config__r.CommunicationType__c = :type
+            LIMIT 1
+        ];
+    }
+
+    @IsTest
+    static void testSave_agentOptInWithoutReason_isRejected() {
+        Contact c = [SELECT Id FROM Contact LIMIT 1];
+        CommunicationPreference__c pref = loadPref('NEWSLETTER');   // seeded as disabled
+        pref.IsEnabled__c = true;
+
+        Test.startTest();
+        Boolean thrown = false;
+        try {
+            Ctrl_PreferenceCenter.savePreferences(
+                c.Id, new List<CommunicationPreference__c>{ pref }, null, null, '  '
+            );
+        } catch (AuraHandledException e) {
+            thrown = true;
+        }
+        Test.stopTest();
+
+        System.assert(thrown, 'An agent opt-in without a reason must be rejected');
+        System.assertEquals(false, loadPref('NEWSLETTER').IsEnabled__c, 'The preference must stay opted out');
+    }
+
+    @IsTest
+    static void testSave_agentOptOut_needsNoReason() {
+        Contact c = [SELECT Id FROM Contact LIMIT 1];
+        CommunicationPreference__c pref = loadPref('PROMOTIONS');   // seeded as enabled
+        pref.IsEnabled__c = false;
+
+        Test.startTest();
+        Integer auditCount = Ctrl_PreferenceCenter.savePreferences(
+            c.Id, new List<CommunicationPreference__c>{ pref }, null, null, null
+        );
+        Test.stopTest();
+
+        System.assertEquals(1, auditCount, 'An opt-out is saved and audited without a reason');
+        System.assertEquals(false, loadPref('PROMOTIONS').IsEnabled__c);
+        CommunicationPreferenceAudit__c audit = [
+            SELECT Consent_Reason__c FROM CommunicationPreferenceAudit__c WHERE Contact__c = :c.Id LIMIT 1
+        ];
+        System.assertEquals(null, audit.Consent_Reason__c, 'No reason is stored for an opt-out');
+    }
+
+    @IsTest
+    static void testSave_agentOptIn_reasonStoredOnAudit() {
+        Contact c = [SELECT Id FROM Contact LIMIT 1];
+        CommunicationPreference__c pref = loadPref('NEWSLETTER');
+        pref.IsEnabled__c = true;
+
+        Test.startTest();
+        Ctrl_PreferenceCenter.savePreferences(
+            c.Id, new List<CommunicationPreference__c>{ pref }, null, null, ' Asked by phone, case 123 '
+        );
+        Test.stopTest();
+
+        CommunicationPreferenceAudit__c audit = [
+            SELECT Consent_Reason__c, New_Value__c, Change_Source__c
+            FROM CommunicationPreferenceAudit__c WHERE Contact__c = :c.Id LIMIT 1
+        ];
+        System.assertEquals('Asked by phone, case 123', audit.Consent_Reason__c, 'Reason is trimmed and stored');
+        System.assertEquals(true, audit.New_Value__c);
+        System.assertEquals('SUPPORT_CONSOLE', audit.Change_Source__c);
+    }
+
+    // ── default brand tab ─────────────────────────────────────────────────────
+
+    @IsTest
+    static void testGetPreferences_defaultBrandFallsBackToM() {
+        Contact c = [SELECT Id FROM Contact LIMIT 1];
+        Test.startTest();
+        Ctrl_PreferenceCenter.PreferencePageData page = Ctrl_PreferenceCenter.getPreferences(c.Id);
+        Test.stopTest();
+        System.assertEquals('M', page.defaultBrand, 'Without a primary brand the Moving Intelligence tab opens first');
+    }
+
+    @IsTest
+    static void testGetPreferences_defaultBrandFollowsAccountPrimaryBrand() {
+        Account a = new Account(Name = 'Brand Default Test BV', PrimaryBrand__c = 'E');
+        insert a;
+        Contact c = [SELECT Id FROM Contact LIMIT 1];
+        c.AccountId = a.Id;
+        update c;
+
+        Test.startTest();
+        Ctrl_PreferenceCenter.PreferencePageData page = Ctrl_PreferenceCenter.getPreferences(c.Id);
+        Test.stopTest();
+        System.assertEquals('E', page.defaultBrand, 'The primary brand of the account decides the first tab');
     }
 }

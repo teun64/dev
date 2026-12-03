@@ -35,6 +35,7 @@ public without sharing class Ctrl_PreferenceCenter {
         if (contextId == null) throw new AuraHandledException('A Contact or Case Id is required.');
 
         Id      contactId;
+        Id      caseAccountId;
         Boolean showPartnerCategory = false;
 
         if (contextId.getSObjectType() == Contact.SObjectType) {
@@ -45,13 +46,14 @@ public without sharing class Ctrl_PreferenceCenter {
         } else if (contextId.getSObjectType() == Case.SObjectType) {
             // ── Case page — resolve Contact from Case ──────────────────────────
             Case c = [
-                SELECT ContactId
+                SELECT ContactId, AccountId
                 FROM   Case
                 WHERE  Id = :contextId
                 WITH   SYSTEM_MODE
                 LIMIT  1
             ];
             contactId = c.ContactId;
+            caseAccountId = c.AccountId;
             if (contactId != null) {
                 showPartnerCategory = resolveShowPartnerCategory(contactId, null);
             }
@@ -133,6 +135,7 @@ public without sharing class Ctrl_PreferenceCenter {
         page.lastAudit           = lastAudit;
         page.showPartnerCategory = showPartnerCategory;
         page.language            = resolveLanguage(con.Language__c);
+        page.defaultBrand        = resolveDefaultBrand(contactId, caseAccountId);
 
         Boolean isExperienceCloud = String.isNotBlank(Site.getBaseUrl());
         Map<String, Map<String, String>> displayLabels = resolveDisplayLabels(isExperienceCloud, page.language);
@@ -158,7 +161,27 @@ public without sharing class Ctrl_PreferenceCenter {
         Id contactId,
         List<CommunicationPreference__c> incoming,
         String sessionId,
-        String requestId
+        String requestId,
+        String consentReason
+    ) {
+        // Internal users (no Experience Cloud site) must give a reason for every opt-in;
+        // opt-outs never need one. Customers on the Hub change their own preferences.
+        return persist(contactId, incoming, sessionId, requestId, consentReason,
+                       String.isBlank(Site.getBaseUrl()));
+    }
+
+    /**
+     * Core save. requireOptInReason = true for internal (agent) saves: any row that goes from
+     * off (or does not exist yet) to on needs a consentReason, which is stored on the audit record.
+     * Called directly (false) by Ctrl_PreferenceCenterGuest, where the customer is the actor.
+     */
+    public static Integer persist(
+        Id contactId,
+        List<CommunicationPreference__c> incoming,
+        String sessionId,
+        String requestId,
+        String consentReason,
+        Boolean requireOptInReason
     ) {
         validateContactId(contactId);
         if (incoming == null || incoming.isEmpty()) {
@@ -195,6 +218,18 @@ public without sharing class Ctrl_PreferenceCenter {
         // Load current state to detect changes (only for records being persisted)
         Map<Id, Boolean> previousValues = getPreviousValues(toUpsert);
 
+        // Opt-in rule: an agent must say why (how the customer gave consent) when switching on.
+        String reason = String.isBlank(consentReason) ? null : consentReason.trim();
+        Boolean hasOptIn = false;
+        for (CommunicationPreference__c p : toUpsert) {
+            Boolean wasOn = p.Id != null && previousValues.get(p.Id) == true;
+            if (p.IsEnabled__c == true && !wasOn) { hasOptIn = true; break; }
+        }
+        if (requireOptInReason == true && hasOptIn && (reason == null || reason.length() < 5)) {
+            throw new AuraHandledException(
+                'A reason is required when you opt a customer in (how did the customer give consent?).');
+        }
+
         // Upsert on CompositeKey__c external id
         if (!toUpsert.isEmpty()) {
             try {
@@ -206,7 +241,7 @@ public without sharing class Ctrl_PreferenceCenter {
 
         // Write audit records for changed rows
         List<CommunicationPreferenceAudit__c> audits =
-            buildAuditRecords(contactId, toUpsert, previousValues, sessionId, requestId, configById);
+            buildAuditRecords(contactId, toUpsert, previousValues, sessionId, requestId, configById, reason);
 
         if (!audits.isEmpty()) {
             try {
@@ -291,7 +326,7 @@ public without sharing class Ctrl_PreferenceCenter {
             SELECT Id, CommunicationPreference__c, Brand__c, Category__c,
                    CommunicationType__c, Channel__c, Old_Value__c, New_Value__c,
                    Changed_By__c, Changed_By__r.Name, Change_Source__c,
-                   Change_Reason__c, IsAdminOverride__c, OverrideReason__c,
+                   Change_Reason__c, IsAdminOverride__c, OverrideReason__c, Consent_Reason__c,
                    EventTimestamp__c, Session_Id__c, Request_Id__c
             FROM CommunicationPreferenceAudit__c
             WHERE Contact__c = :contactId
@@ -306,6 +341,32 @@ public without sharing class Ctrl_PreferenceCenter {
     // ─────────────────────────────────────────────────────────────────────────
 
     /** Returns 'Self-Service' on Customer Hub (Experience Cloud), 'Support' on internal pages. */
+    /**
+     * Brand tab to open first: the primary brand of the Case account, else the Contact's
+     * account, else the newest related account. Falls back to M (Moving Intelligence).
+     */
+    private static String resolveDefaultBrand(Id contactId, Id caseAccountId) {
+        List<String> candidates = new List<String>();
+        if (caseAccountId != null) {
+            for (Account a : [SELECT PrimaryBrand__c FROM Account WHERE Id = :caseAccountId WITH SYSTEM_MODE LIMIT 1]) {
+                candidates.add(a.PrimaryBrand__c);
+            }
+        }
+        for (Contact c : [SELECT Account.PrimaryBrand__c FROM Contact WHERE Id = :contactId WITH SYSTEM_MODE LIMIT 1]) {
+            candidates.add(c.Account?.PrimaryBrand__c);
+        }
+        for (AccountContactRelation r : [
+            SELECT Account.PrimaryBrand__c FROM AccountContactRelation
+            WHERE ContactId = :contactId WITH SYSTEM_MODE ORDER BY CreatedDate DESC LIMIT 1
+        ]) {
+            candidates.add(r.Account?.PrimaryBrand__c);
+        }
+        for (String b : candidates) {
+            if (String.isNotBlank(b)) return b;
+        }
+        return 'M';
+    }
+
     private static String resolveSource() {
         return String.isNotBlank(Site.getBaseUrl()) ? 'Preference Center' : 'Support';
     }
@@ -469,7 +530,8 @@ public without sharing class Ctrl_PreferenceCenter {
         Map<Id, Boolean> previousValues,
         String sessionId,
         String requestId,
-        Map<Id, CommunicationPreferenceConfig__c> configById
+        Map<Id, CommunicationPreferenceConfig__c> configById,
+        String consentReason
     ) {
         List<CommunicationPreferenceAudit__c> audits = new List<CommunicationPreferenceAudit__c>();
         Datetime now = Datetime.now();
@@ -501,6 +563,7 @@ public without sharing class Ctrl_PreferenceCenter {
                 Changed_By__c              = UserInfo.getUserId(),
                 Change_Source__c           = changeSource,
                 Change_Reason__c           = CHANGE_REASON,
+                Consent_Reason__c          = (p.IsEnabled__c == true && !changeSource.equals('CUSTOMER_PORTAL')) ? consentReason : null,
                 IsAdminOverride__c         = false,
                 EventTimestamp__c          = now,
                 CompositeKey__c            = p.CompositeKey__c,
@@ -588,6 +651,7 @@ public without sharing class Ctrl_PreferenceCenter {
         @AuraEnabled public Map<String, String>              typeLabels;
         @AuraEnabled public Map<String, String>              channelLabels;
         @AuraEnabled public Boolean                          staleToken; // guest opened an older (rotated) link
+        @AuraEnabled public String                           defaultBrand; // tab to open first: Account.PrimaryBrand__c, else M
     }
 
     public class DisplayLabels {

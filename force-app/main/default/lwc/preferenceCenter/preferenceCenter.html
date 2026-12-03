@@ -146,12 +146,25 @@
                     </c-preference-section>
                 </template>
 
+                <!-- Reason for an agent opt-in (internal users only) -->
+                <template if:true={requiresOptInReason}>
+                    <div class="slds-var-p-top_medium">
+                        <lightning-textarea
+                            label="Reason for opt-in (required)"
+                            placeholder="How did the customer give consent? For example: asked by phone on 2 Dec, case 123"
+                            value={optInReason}
+                            maxlength="1000"
+                            onchange={handleReasonChange}>
+                        </lightning-textarea>
+                    </div>
+                </template>
+
                 <!-- Save -->
                 <div class="slds-var-p-top_medium">
                     <button class="pc-save-btn"
                             type="button"
                             onclick={handleSave}
-                            disabled={isSaving}>
+                            disabled={saveDisabled}>
                         {saveLabel}
                     </button>
                 </div>
@@ -172,8 +185,8 @@
                 <!-- Audit trail panel -->
                 <template if:true={showAudit}>
                     <div class="audit-panel slds-var-m-top_small slds-var-p-around_small">
-                        <p class="slds-text-title_caps slds-var-m-bottom_x-small">Audit trail (last 50)</p>
-                        <template if:true={auditRows.length}>
+                        <p class="slds-text-title_caps slds-var-m-bottom_x-small">{auditTitle}</p>
+                        <template if:true={visibleAuditRows.length}>
                             <table class="slds-table slds-table_cell-buffer slds-table_bordered
                                           slds-table_striped audit-table">
                                 <thead>
@@ -186,10 +199,11 @@
                                         <th scope="col">New</th>
                                         <th scope="col">Changed by</th>
                                         <th scope="col">Source</th>
+                                        <th scope="col">Reason</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <template for:each={auditRows} for:item="row">
+                                    <template for:each={visibleAuditRows} for:item="row">
                                         <tr key={row.id}>
                                             <td>{row.timestamp}</td>
                                             <td>{row.type}</td>
@@ -199,12 +213,13 @@
                                             <td class={row.newVal}>{row.newVal}</td>
                                             <td>{row.changed}</td>
                                             <td>{row.source}</td>
+                                            <td>{row.consent}</td>
                                         </tr>
                                     </template>
                                 </tbody>
                             </table>
                         </template>
-                        <template if:false={auditRows.length}>
+                        <template if:false={visibleAuditRows.length}>
                             <p class="slds-text-color_weak slds-text-body_small">No audit records found.</p>
                         </template>
                     </div>

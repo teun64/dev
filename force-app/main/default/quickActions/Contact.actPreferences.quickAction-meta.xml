@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Opens the Preference Center for this contact (screen flow scr - Marketing - Preferences). Internal users manage opt in/out here, not with the Email Opt Out checkbox.</description>
+    <flowDefinition>SCR_Marketing_Preferences</flowDefinition>
+    <label>Preferences</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

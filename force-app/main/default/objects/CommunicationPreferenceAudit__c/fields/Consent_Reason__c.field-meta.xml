@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Consent_Reason__c</fullName>
+    <description>Why an internal user opted a customer in: how and when the customer gave consent (for example "asked by phone, case 123"). Required for internal opt-ins, empty for opt-outs and customer changes.</description>
+    <externalId>false</externalId>
+    <label>Consent Reason</label>
+    <length>1024</length>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

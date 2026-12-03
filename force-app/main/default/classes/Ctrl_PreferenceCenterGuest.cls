@@ -49,8 +49,8 @@ public without sharing class Ctrl_PreferenceCenterGuest {
         String sessionId,
         String requestId
     ) {
-        return Ctrl_PreferenceCenter.savePreferences(
-            resolve(token).contactId, incoming, sessionId, requestId
+        return Ctrl_PreferenceCenter.persist(
+            resolve(token).contactId, incoming, sessionId, requestId, null, false
         );
     }
 

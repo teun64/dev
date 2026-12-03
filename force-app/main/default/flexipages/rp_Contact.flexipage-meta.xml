@@ -13,6 +13,9 @@
                             <value>Contact.act_Confirm_Email_Address</value>
                         </valueListItems>
                         <valueListItems>
+                            <value>Contact.actPreferences</value>
+                        </valueListItems>
+                        <valueListItems>
                             <value>Contact.Get_Emails</value>
                             <visibilityRule>
                                 <booleanFilter>1 AND (2  OR 3)</booleanFilter>
@@ -309,7 +312,7 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.HasOptedOutOfEmail</fieldItem>
                 <identifier>RecordHasOptedOutOfEmailField2</identifier>
@@ -415,7 +418,7 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.HasOptedOutOfEmail</fieldItem>
                 <identifier>RecordHasOptedOutOfEmailField</identifier>

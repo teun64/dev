@@ -246,6 +246,8 @@ export default class PreferenceCenter extends LightningElement {
     @track _pageRef     = null;
     @track lastAuditLabel = '';
     @track auditRows    = [];
+    @track optInReason  = '';     // agent's reason for an opt-in (internal users only)
+    _origEnabled        = {};     // CompositeKey -> IsEnabled__c as loaded, to detect pending opt-ins
     @track _brandTheme  = null;   // from BrandThemeConfig__mdt (+ optional MC override)
 
     _loadedFor           = null;   // last _contextId value actually loaded — guards duplicate loads
@@ -456,10 +458,12 @@ export default class PreferenceCenter extends LightningElement {
         // Existing saved settings are already merged by Apex into the catalog
         this._buildPrefsMap(data.preferences);
         this._buildSections();
-        // Default active tab: URL param → first brand in catalog
-        // Skip when an explicit brand is already fixed (prop or URL)
+        // Default active tab: fixed brand (prop / URL) → account's primary brand (server) →
+        // Moving Intelligence (M) → first brand in the catalog. Skipped when a brand is already fixed.
         if (!this._activeBrand && !this.brand && !this._urlBrand) {
-            this._activeBrand = (this.sections.length > 0 ? this.sections[0].brand : '') || 'M';
+            const present = this.sections.map(sec => sec.brand);
+            const wanted  = [data.defaultBrand, 'M'].find(b => b && present.includes(b));
+            this._activeBrand = wanted || (present.length > 0 ? present[0] : '') || 'M';
         }
         this._setLastAuditLabel(data.lastAudit);
         this.isLoading = false;
@@ -467,7 +471,7 @@ export default class PreferenceCenter extends LightningElement {
         // Load brand theme once the effective brand is known (covers internal console
         // where brand is resolved from a URL param or @api prop).
         if (!this._brandTheme) {
-            const resolved = this.brand || this._urlBrand
+            const resolved = this.brand || this._urlBrand || this._activeBrand
                 || (this.sections.length > 0 ? this.sections[0].brand : null)
                 || 'M';
             this._fetchBrandTheme(resolved);
@@ -612,6 +616,27 @@ export default class PreferenceCenter extends LightningElement {
 
     get isReady()      { return !this.isLoading && !this.hasError; }
     get saveLabel()    { return this.isSaving ? this._t.saving : this._t.save; }
+
+    /** Number of preferences switched from off to on since the page was loaded. */
+    get pendingOptInCount() {
+        return Object.values(this._prefsMap)
+            .filter(p => p.IsEnabled__c === true && this._origEnabled[p.CompositeKey__c] !== true)
+            .length;
+    }
+
+    /** Agents (internal users) must say how the customer gave consent before an opt-in is saved. */
+    get requiresOptInReason() {
+        return !isGuestUser && !this.isExperienceCloud && this.pendingOptInCount > 0;
+    }
+    get optInReasonMissing() { return this.requiresOptInReason && (this.optInReason || '').trim().length < 5; }
+    get saveDisabled()       { return this.isSaving || this.optInReasonMissing; }
+
+    /** Audit trail of the brand tab that is open — other brands' changes are not shown. */
+    get visibleAuditRows() {
+        const b = this.effectiveBrand;
+        return (b ? this.auditRows.filter(r => r.brand === b) : this.auditRows).slice(0, 50);
+    }
+    get auditTitle() { return `Audit trail — ${this.activeBrandLabel} (last 50)`; }
     get auditToggleLabel() { return this.showAudit ? this._t.hideAudit : this._t.showAudit; }
     get privacyNote()      { return this._t.privacyNote; }
     get selectAllSectionLabel()   { return this._t.selectAllSection; }
@@ -648,6 +673,8 @@ export default class PreferenceCenter extends LightningElement {
         }
     }
 
+    handleReasonChange(event) { this.optInReason = event.target.value; }
+
     handleSelectAll()   { this._setAllEnabled(true);  }
     handleDeselectAll() { this._setAllEnabled(false); }
 
@@ -676,10 +703,12 @@ export default class PreferenceCenter extends LightningElement {
                         contactId: this._resolvedContactId,
                         incoming:  records,
                         sessionId: this._sessionId,
-                        requestId: this._requestId
+                        requestId: this._requestId,
+                        consentReason: this.requiresOptInReason ? this.optInReason : null
                     })
             );
 
+            this.optInReason = '';
             await this._loadPreferences();
 
             this.showToast = true;
@@ -754,8 +783,13 @@ export default class PreferenceCenter extends LightningElement {
 
     _buildPrefsMap(prefs) {
         const map = {};
-        (prefs || []).forEach(p => { map[p.CompositeKey__c] = { ...p }; });
-        this._prefsMap = map;
+        const orig = {};
+        (prefs || []).forEach(p => {
+            map[p.CompositeKey__c]  = { ...p };
+            orig[p.CompositeKey__c] = p.IsEnabled__c === true;
+        });
+        this._prefsMap    = map;
+        this._origEnabled = orig;
     }
 
     _buildSections() {
@@ -826,7 +860,7 @@ export default class PreferenceCenter extends LightningElement {
 
     async _loadAuditHistory() {
         try {
-            const rows = await getAuditHistory({ contactId: this._resolvedContactId, limitRows: 50 });
+            const rows = await getAuditHistory({ contactId: this._resolvedContactId, limitRows: 300 });
             this.auditRows = (rows || []).map(r => ({
                 id:           r.Id,
                 timestamp:    r.EventTimestamp__c
@@ -841,7 +875,8 @@ export default class PreferenceCenter extends LightningElement {
                 source:       r.Change_Source__c,
                 reason:       r.Change_Reason__c,
                 isOverride:   r.IsAdminOverride__c,
-                overrideNote: r.OverrideReason__c
+                overrideNote: r.OverrideReason__c,
+                consent:      r.Consent_Reason__c || ''
             }));
         } catch (e) {
             console.error('Audit load failed', e);

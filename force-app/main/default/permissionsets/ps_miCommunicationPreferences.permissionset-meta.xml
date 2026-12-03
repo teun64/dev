@@ -105,6 +105,11 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
+        <editable>false</editable>
+        <field>CommunicationPreferenceAudit__c.Consent_Reason__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>true</editable>
         <field>CommunicationPreferenceAudit__c.OverrideReason__c</field>
         <readable>true</readable>
