@@ -7,6 +7,7 @@
     <permissionSets>ps_View_Current_Location</permissionSets>
     <permissionSets>ps_View_Incidents</permissionSets>
     <permissionSets>ps_View_Login_As</permissionSets>
+    <permissionSets>ps_miCommunicationPreferences</permissionSets>
     <permissionSets>ps_miPlatform1ContactViewEmail</permissionSets>
     <status>Updated</status>
 </PermissionSetGroup>
