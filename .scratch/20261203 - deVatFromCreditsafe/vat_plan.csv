@@ -1,0 +1,355 @@
+Id,Name,Sheet_VAT,Prod_VAT,Status
+001AO000004DxsOYAS,Akar NRW GmbH,n/a,,skip_invalid
+0013W00000OXA63QAH,FUTAL Aluminiumbau GmbH,DE237707860,DE237707860,same
+0013W00000OXAFuQAP,Rechner Bau GmbH,DE264109893,DE264109893,same
+0013W00000OXAFfQAP,Strabag Rail Fahrleitungen GmbH,DE811854556,DE250263495,conflict
+0013W00000OXAEOQA5,3D Express24 SFZ UG,n/a,,skip_invalid
+001bR00000ULJsqQAH,5C-Tech GmbH,DE363030472,DE363030472,same
+001bR00000qATcJQAW,Abschleppdienst Arne Willmann,DE282087988,DE282087988,same
+001bR000008qPgsQAE,Abschleppdienst Kunze GmbH,DE256122143,DE256122143,same
+001bR00000BdwaUQAR,Abschleppdienst Sperhake GmbH,DE313678464,DE313678464,same
+0013W00000OXAAnQAP,Achim Hambücken Bad Heizung Sanitär,DE215505614,DE215505614,same
+001AO000002zCyaYAE,Adalat GbR,DE334442918,DE334442918,same
+001bR000003cL8GQAU,Aftab Ahmad Qamar – Aftab Transport,DE536714929,DE536714929,same
+0013W00000OXABUQA5,AFTS Inh. Martin Hanning (Forstbetrieb),n/a,,skip_invalid
+001bR000005hK5SQAU,Agrargenossenschaft Neuzelle eG,DE138999645,DE138999645,same
+001bR00000UfcbCQAR,Agrarproduktion GmbH Engerda-Heilingen,DE150511962,DE150511962,same
+001AO000003qNciYAE,Ahmet Tuna Bozkurt - Drive57 - Omnibusvermietung,DE327324331,DE327324331,same
+0013W00000OXA4lQAH,AIC GmbH Tüv-Süd Auto Plus,DE238529819,DE238529819,same
+0013W00000OXAAqQAP,AiDERA Ambulanter Pflegedienst,DE270287323,DE270287323,same
+001bR00000j2B7AQAU,Akzent Regeltechnik Forst GmbH,n/a,,skip_invalid
+001bR000001mKNIQA2,"Albayrak & Ebenberger GmbH, Die Eisfabrik",DE296130195,DE296130195,same
+0013W00000OXAAmQAP,Ambulante Krankenpflege LINI,n/a,,skip_invalid
+0013W00000OXAAsQAP,Ambulanter Pflegedienst Sandra Inh. Sandra Schuler,n/a,,skip_invalid
+001AO0000043PAIYA2,An und Verkauf + Dienstleistung Transporte,n/a,,skip_invalid
+001AO000004196BYAQ,AS Aluminium Systems Süd GmbH,DE364329549,DE364329549,same
+0013W00000OXABbQAP,Asta Fliesen & Natursteine GmbH,DE811688433,DE811688433,same
+0013W00000OXAC5QAP,Auto-Union Chemnitz e.V.,n/a,,skip_invalid
+0013W00000OXAAlQAP,Autovermietung Schlobohm OHG,DE241903651,DE241903651,same
+0013W00000OXA4wQAH,Bachmann Montagen GmbH,DE194493483,,fill_empty
+001AO0000047xghYAA,BBA-ISIK,n/a,,skip_invalid
+001bR00000SzqkpQAB,BBF-Bike GmbH,DE811309641,,fill_empty
+001bR00000rNWiEQAW,B-B-Transporte GmbH,DE337337350,,fill_empty
+0013W00000OXABWQA5,BDB Bau GmbH,DE323283391,,fill_empty
+0013W00000OXAB8QAP,Behinderten- und Schülertransporte Else Mack oHG,n/a,,skip_invalid
+0013W00000OXAB7QAP,Behindertenfahrdienst Hannelore Mücke oHG,DE136662474,,fill_empty
+0013W00000OXABSQA5,Berliner Care Team Inh. Aron Wendlandt,n/a,,skip_invalid
+001bR000008MHKAQA4,Bernd Voigt Fernsehtechnik GmbH,DE305175761,,fill_empty
+0013W00000OXABcQAP,Besser Wohnen Baumanagement GmbH,DE261653041,,fill_empty
+001bR00000BQdgwQAD,Bestattungshaus Döhnert,DE316209516,,fill_empty
+0013W00000OXABJQA5,BFH Zillmer GmbH,DE326611887,DE326611887,same
+0013W00000OXA4xQAH,Bionik-Dental GmbH,DE456477548,,fill_empty
+001AO000002zDD4YAM,Birk Transporte UG,DE349204897,,fill_empty
+0013W00000OXABIQA5,BKP Inh. Guido Goldan,DE250443710,,fill_empty
+0013W00000OXABmQAP,Bley Fleisch- und Wurstwaren GmbH,DE117830313,,fill_empty
+001AO000002zBumYAE,Bortolazzi Straßenbau GmbH,DE192472655,,fill_empty
+0013W00000OXA50QAH,Böttcher Gartenbau,DE813674964,,fill_empty
+0013W00000OXA4vQAH,Brandenburger Schrott-Verwertung GmbH,DE220143715,,fill_empty
+0013W00000OXAAwQAP,BRITA Vivreau GmbH,DE133696581,DE133696581,same
+0013W00000OXA51QAH,BVLT Verkehrsleittechnik und Markierungen GmbH,DE227687824,,fill_empty
+0013W00000OXA5QQAX,Campino Express Logistik GmbH,DE320309776,,fill_empty
+001AO000002zDEOYA2,Campos Reinigungsdienste GmbH Emilio Campos,DE187879294,,fill_empty
+001AO000002zDAXYA2,CHMS GmbH & Co. KG,DE307228906,,fill_empty
+001AO000002zD0nYAE,Christian Herbrich Wohndesign mit Fliesen GmbH,n/a,,skip_invalid
+001AO000003joDyYAI,Christian Rogge - Transport & Abschleppservice 24h,DE265187018,,fill_empty
+0013W00000OXA58QAH,Clean Team Potsdam - Wolfgang Krebs,DE824196035,,fill_empty
+0013W00000OXA5GQAX,Cleanteam Berlin Textilpflege GmbH,DE136832003,,fill_empty
+001AO000003jomRYAQ,Colak Transporte GmbH,DE357824192,DE357824192,same
+0013W00000OXA5NQAX,Compasspools GmbH,DE815196160,,fill_empty
+0013W00000OXA59QAH,Confidential Express Courier GmbH,DE345235144,,fill_empty
+001bR000002442LQAQ,CTL GmbH,DE153858348,,fill_empty
+001AO000002zDJRYA2,CTS-Transporte,n/a,,skip_invalid
+001bR000004511FQAQ,Daniel Zapfe Landwirtschaftliche Dienstleistungen,n/a,,skip_invalid
+001AO000003wNevYAE,DB Blumengroßhandels GmbH & Co.KG,DE202910610,,fill_empty
+001AO000003aWqkYAE,DBL-Transporte GbR,DE344863386,,fill_empty
+001AO000003Y7pdYAC,DEGE Bau GmbH & Co. KG,DE244649588,,fill_empty
+001AO0000047vomYAA,Denny Mürmann Baumfällungen,n/a,,skip_invalid
+0013W00000OXA5UQAX,Dietrich Dienstleistungen GmbH,DE298149652,DE298149652,same
+001bR0000023HCvQAM,DINO Tours - Dirk Nordmann,DE164906963,,fill_empty
+001bR00000o2Jt2QAE,Dmitrij Trimailov Transporte,n/a,,skip_invalid
+0013W00000OXA5hQAH,domotec Dienstleistungsgesellschaft mbH,n/a,,skip_invalid
+0013W00000OXA5RQAX,Doppelpack Handels GmbH,DE812466380,,fill_empty
+001bR00000A9u5FQAR,DRK Soziale Dienste Schwerte gGmbH,n/a,,skip_invalid
+0013W00000OXAGFQA5,DSK Service GmbH Sozialkaufhaus,n/a,,skip_invalid
+001bR00000E0xZVQAZ,EAS Einhaus Anlagenservice GmbH,DE813186961,,fill_empty
+0013W00000OXA5vQAH,Eckhard Garbe GmbH,DE241829138,,fill_empty
+001bR00000pLbQcQAK,EF Transporte & Brennstoffhandel GmbH,n/a,,skip_invalid
+001bR0000095dJiQAI,Egenolf Verwaltungs GmbH,n/a,,skip_invalid
+001AO0000043M9zYAE,"Eiko-Bau, Inh. Alexander Koch",DE247291090,,fill_empty
+0013W00000OXABMQA5,Elektro Bremer,n/a,,skip_invalid
+0013W00000OXAFRQA5,Elektro-Technik Halle GmbH,DE139646617,,fill_empty
+0013W00000OXABaQAP,Elektrotechnik Müller GmbH,n/a,,skip_invalid
+001AO00000443UMYAY,Element GmbH Montagebetrieb,DE161856354,,fill_empty
+0013W00000OXA5rQAH,Entsorgung & Kanalreinigung Eberhard Granzow,DE138754853,,fill_empty
+001bR000008F1s3QAC,Ernst Brehme e.K.,DE136359692,,fill_empty
+0013W00000OXABrQAP,Erwin Ferfers GmbH Kinderbeuern,DE149921044,,fill_empty
+001AO000003Sm2hYAC,"ES Systems, Inh. Enrico Scheffler",n/a,,skip_invalid
+0013W00000OXA4QQAX,"ETRW Erdbewegung & Transporte, Reifenservice Wiedemann",n/a,,skip_invalid
+001bR00000E0dQmQAJ,European Pipeline Service GmbH,DE284097518,,fill_empty
+0013W00000OXAC7QAP,Fa. Jonas,DE278992426,,fill_empty
+001AO0000039ViIYAU,FAG-Fietz Ambulanz GmbH,n/a,,skip_invalid
+001bR000008xIFjQAM,Fahrdienst Stütze,n/a,,skip_invalid
+001AO000002zBllYAE,Felske Trans GmbH,DE455385872,,fill_empty
+001bR00000lWmo3QAC,Florian Köckritz - Berlinexx,DE292410916,,fill_empty
+0013W00000OXACEQA5,FR Dienstleistungen,n/a,,skip_invalid
+001AO000002zDBfYAM,FRAAS KurierService GmbH,DE330573608,,fill_empty
+001AO000002zDEYYA2,Freerk Abbruch Entsorgung GmbH & Co. KG,DE337649130,DE337649130,same
+001AO000003nXWaYAM,Friedrich Vorwerk SE & Co. KG,DE114962307,,fill_empty
+001bR00000E0E1JQAV,Friedrich Vorwerk SE & Co. KG - NL Halle / Saale,DE114962307,,fill_empty
+001bR00000Lg2zzQAB,FUNKE Logistik GmbH,n/a,,skip_invalid
+001bR000003JYVqQAO,Funke Niedersachsen Logistik GmbH,DE114881113,DE114881113,same
+001bR000009eFzJQAU,Funke NRW Logistik GmbH,DE119886766,DE119886766,same
+001AO0000043nL9YAI,Funke Thüringen Logistik Verbund GmbH,DE301559050,DE301559050,same
+0013W00000OXACFQA5,Fußbodenverlegung Garthof GmbH,DE264600457,,fill_empty
+001bR00000CbnNrQAJ,Galabau Königshain - Thomas Göllner,DE341186257,,fill_empty
+001AO0000037VotYAE,Garten und Landschaftspflege Martin Nillies,n/a,,skip_invalid
+001bR000009aJv0QAE,Gasthaus zum Grünen Baum,n/a,,skip_invalid
+001AO000002zDBrYAM,Gebäudereinigung Zittenzieher,DE242235046,,fill_empty
+001AO000003P4isYAC,Gerüstbau Heinz Pönisch GmbH,DE137207267,,fill_empty
+001bR00000Dmy0rQAB,Getränkevertrieb Brütsch - Maicel Brütsch,n/a,,skip_invalid
+001AO000003WdwpYAC,GE-WO Osterfelder Wohnungsgenossenschaften eG,n/a,,skip_invalid
+0013W00000OXACqQAP,Glas- & Gebäudereinigung Schenk,n/a,,skip_invalid
+001AO000002zBT3YAM,GOD - Gleis-und Oberbau-Dienstleistungen,n/a,,skip_invalid
+001bR00000jagExQAI,Grünspur Logistik UG,DE341200374,DE341200374,same
+0013W00000OXA6OQAX,GrünTechnik Frank GmbH,DE177284384,,fill_empty
+0013W00000OXAD4QAP,GTT Spedition GmbH,DE329753293,,fill_empty
+001bR00000BS9ekQAD,GTU Gebäudereinigung & Facility Service GmbH,DE426806242,,fill_empty
+0013W00000OXADJQA5,Gullivers mobil GmbH,n/a,,skip_invalid
+0013W00000OXAD2QAP,GV Home Gergo Vodli,DE275211381,,fill_empty
+001bR00000OJixHQAT,H & B Transport und Logistik GmbH,DE264286707,,fill_empty
+0013W00000OXADUQA5,H und P Pflegeteam GmbH,n/a,,skip_invalid
+0013W00000OXACtQAP,H. Wolter Grubenentleerung GmbH,DE136712611,,fill_empty
+0013W00000OXA6hQAH,Hagenower Wohnungsbaugesellschaft mbH,DE137668606,,fill_empty
+0013W00000OXACVQA5,Handelskontor Willmann für Naturprodukte GmbH,DE144999303,,fill_empty
+001AO000002zDNSYA2,Hands 4-U GmbH,DE354917533,,fill_empty
+0013W00000OXADXQA5,Hans-Helmut Röhrs und Thorben Röhrs GbR Der Heidebagger,n/a,,skip_invalid
+0013W00000OXACcQAP,Haus- und Garten-Service Stöhr,n/a,,skip_invalid
+0013W00000OXACyQAP,Hausmann Spedition GmbH,DE115408651,,fill_empty
+0013W00000OXADBQA5,Hausmeisterservice Peter Deutinger,n/a,,skip_invalid
+001AO000003bwFhYAI,HEIKO Deutschland GmbH,DE355918545,,fill_empty
+001bR00000WYSqlQAH,Heinen Transport GmbH,DE161493240,,fill_empty
+001AO000002zDOaYAM,Heinrich Klammer,DE249175582,,fill_empty
+001AO000003XGNFYA4,Hellwig GmbH,DE313894088,,fill_empty
+0013W00000OXAH6QAP,Helmut Münchehofe GmbH,DE197887225,,fill_empty
+0013W00000OXACxQAP,Hennigs Bauunternehmen GmbH & Co. KG,DE237383911,,fill_empty
+0013W00000OXAD6QAP,Hensel & Co. GmbH,DE125216456,,fill_empty
+0013W00000OXAFrQAP,Herbstwind Fahrdienst Sebastian Häuser,n/a,,skip_invalid
+0013W00000OXACfQAP,Hermann Bade Dächer GmbH & Co. KG,DE116682455,DE116682455,same
+0013W00000OXADKQA5,HG Srock GmbH,DE275045382,,fill_empty
+001AO000002zDKLYA2,HK Transport & Handling -Hasan Kayikci-,DE321831346,,fill_empty
+001bR0000023IQiQAM,"Höbel Agrardienstleistungen, Inh. Pascal Höbel",DE463860282,,fill_empty
+001AO000002zBUiYAM,Hof Weitenfeld GbR,DE813450067,,fill_empty
+001bR000007sDNdQAM,Holzbau Eberhardinger + Bosch GmbH + Co. KG,DE130837711,,fill_empty
+001bR00000P0povQAB,Holzbau Königshain - Michael Oschatz,n/a,,skip_invalid
+0013W00000OXA6fQAH,Honer Lufttechnische Anlagen GmbH & Co. KG,DE811893431,DE811893431,same
+0013W00000OXACkQAP,HSG Bauausführungen GmbH,DE298038189,,fill_empty
+001bR00000qAUoTQAW,Husein Nisane Einzelhandel - KFZ-Ersatzteile Lieferservice,DE329672508,,fill_empty
+001bR00000VzRmDQAV,Hyfagro GmbH,DE245143511,,fill_empty
+001AO000003qoVyYAI,Ihm Stahl- und Anlagenbau GmbH,DE323416280,,fill_empty
+001AO000003szIpYAI,Ihr Berlin Transfer - Dirk Hirschmüller,n/a,,skip_invalid
+0013W00000OXA75QAH,IMPACT Transport & Dienstleistungen,DE139013765,,fill_empty
+0013W00000OXA6uQAH,Inno Service Team GmbH,DE207899202,,fill_empty
+001bR00000MNeGQQA1,Jean Barthmann GmbH,DE341674067,,fill_empty
+001bR000002Ic0rQAC,Jens Elsner Kurierdienste,n/a,,skip_invalid
+001bR00000UYrOrQAL,JEP GmbH,DE456785069,,fill_empty
+001AO000003XFGkYAO,JP Montagen & Dienstleistungen,DE312552590,,fill_empty
+001bR00000JtxPYQAZ,Jungbulle Fleischmanufaktur Inh. Kadir Baran,DE323607716,DE323607716,same
+001AO000002zCpWYAU,Kahloon Transporte,DE333235932,,fill_empty
+0013W00000OXAFDQA5,Kai Vater Zimmerei & Holzbau GmbH & Co. KG,DE814585266,,fill_empty
+0013W00000OXA7QQAX,Kältetechnik Glass,DE814129920,,fill_empty
+0013W00000OXADaQAP,KANARO Tiefbau GmbH,DE189871729,,fill_empty
+001AO000002zCwLYAU,Karsten Hocke Bautechnischer Brandschutz,DE208970548,,fill_empty
+001AO000002zD2hYAE,Kiwital Krankenfahrdienst GmbH,DE327476207,,fill_empty
+0013W00000OXAIVQA5,Klaus Stegemann Milchtransporte,n/a,,skip_invalid
+001AO000002zBiYYAU,Kleintransporte Baun,n/a,,skip_invalid
+0013W00000OXA7KQAX,KMR Anlagentechnik Vertriebs GmbH,DE263164957,,fill_empty
+0013W00000OXAE5QAP,Knauer Gebäudereinigung GmbH,n/a,,skip_invalid
+0013W00000OXA7MQAX,Kneifel Haustechnik GmbH,DE331210842,,fill_empty
+001AO000002zCZwYAM,Kopier- und Druckservice  Nord GmbH & Co. KG,DE237377600,,fill_empty
+0013W00000OXADsQAP,Kranken- und Seniorenpflegeservice Steffi Stein GmbH,n/a,,skip_invalid
+001AO000002zD7dYAE,Krankenfahrten Florian Babl,n/a,,skip_invalid
+001bR00000C4RdtQAF,Krankenpflegedienst Krause - Cristina Krause-Mohr,n/a,,skip_invalid
+0013W00000OXA7GQAX,Kunkel Großküchentechnik GmbH,DE176071363,,fill_empty
+0013W00000OXA7PQAX,KVN Autokrane GmbH,DE813590856,,fill_empty
+001bR00000t8GxaQAE,LA.14 UG (haftungsbeschränkt),DE342978262,,fill_empty
+0013W00000OXAH0QAP,Labor Dr. Heidrich & Kollegen MVZ GmbH,DE262239126,,fill_empty
+001AO000002zDByYAM,Landschaftspflege Andreas Hermann,n/a,,skip_invalid
+001AO000003dz4NYAQ,Last- und Fuhrunternehmen Struckum GmbH,DE352985807,,fill_empty
+001AO000004FGUHYA4,LC Wenigenauma GmbH,DE256024821,,fill_empty
+001AO000002zBOfYAM,Leipziger Tafel e.V.,n/a,,skip_invalid
+0013W00000OXA7VQAX,Leschke Elektrotechnik,DE185537044,,fill_empty
+0013W00000OXAGoQAP,Löwen-Menü Wysozki & Sohn GmbH,DE155867870,,fill_empty
+0013W00000OXAHOQA5,Maiweg Transport GmbH,n/a,,skip_invalid
+0013W00000OXADmQAP,Marken Time Critical Express GmbH,n/a,,skip_invalid
+001bR00000D7GqxQAF,MDS PAtec Veranstaltungstechnik GmbH,DE268848474,,fill_empty
+0013W00000OXAEGQA5,Mems Elektrotechnik,n/a,,skip_invalid
+001bR000009L0KvQAK,"Meriz Transporte, Murat Öngüner",n/a,,skip_invalid
+0013W00000OXAH9QAP,Michael Schob Garten- und Landschaftsbau GmbH & Co. KG,n/a,,skip_invalid
+001AO0000049lT8YAI,Michael Szegedi Montagebau,DE237103936,,fill_empty
+001bR000007FmBaQAK,Mietpark Heczko,DE324826602,,fill_empty
+0013W00000OXAHDQA5,MJM Meatprocessing & Handels GmbH,DE182546894,,fill_empty
+0013W00000OXAHLQA5,Möbel-Damm GmbH,DE139203656,,fill_empty
+0013W00000OXADwQAP,MOHAMMAD SPEDITION e.K.,DE261198687,,fill_empty
+001bR000007tCEDQA2,"Moin Moin, Ihr Pflegedienst GbR",n/a,,skip_invalid
+0013W00000OXAHPQA5,Molitor Kleintransporte,n/a,,skip_invalid
+001bR00000iOlJ0QAK,MR Construction Roßhalm GmbH,DE302067830,,fill_empty
+001AO000002zDJPYA2,MS Dienstleistung GmbH Meisterbetrieb,DE305466987,,fill_empty
+0013W00000OXAEAQA5,MT Autoshop UG,DE317971502,,fill_empty
+001bR00000CrtylQAB,MTK-Trans Miles Kühl,n/a,,skip_invalid
+001AO000003RmWGYA0,MWM Mietwagen GmbH,DE348305987,,fill_empty
+001bR000009KEbBQAW,Navid Ahmed - Fahrdienst Herz,n/a,,skip_invalid
+001AO0000040nZWYAY,Nea Politia Griechisches Restaurant,DE277689753,,fill_empty
+001AO000002zDHSYA2,Nehlsen Gerüstbau GmbH,DE289447679,,fill_empty
+0013W00000OXAEPQA5,Neuert Transporte & Dienstleistungen e. K.,DE335402900,,fill_empty
+001AO0000038aICYAY,Nils Weis Baumpflege,DE315296864,,fill_empty
+001AO000002zCwkYAE,Noll GmbH,DE149316945,,fill_empty
+0013W00000OXAHWQA5,Nordmed Healthcare GmbH,n/a,,skip_invalid
+0013W00000OXAHaQAP,NORO Stahl- und Röhrenhandels GmbH,DE153115836,,fill_empty
+0013W00000OXAHVQA5,Nowak-Transporte,n/a,,skip_invalid
+0013W00000OXAHhQAP,Oberbayerische Fleisch & Wurst GmbH,DE290801190,,fill_empty
+0013W00000OXA67QAH,Pflastermeister Arnold Nabel,DE213718812,,fill_empty
+0013W00000OXAEgQAP,PFLEGE profis Mannheim GmbH,n/a,,skip_invalid
+001AO000002zDD3YAM,Pflegeservice Wettiner Schwestern GmbH,n/a,,skip_invalid
+0013W00000OXAEqQAP,Physiotherapie Mobili GBR,n/a,,skip_invalid
+001AO000003v3sfYAA,Pichler Biofleisch Vertriebs GmbH,DE251060601,,fill_empty
+0013W00000OXAHpQAP,Pieper Der Malermeister GmbH,DE172075173,,fill_empty
+0013W00000OXAEWQA5,Pipe Technology,DE282064683,,fill_empty
+0013W00000OXAEoQAP,Poggenburg Holzbau GmbH,n/a,,skip_invalid
+001bR00000fpIEbQAM,Pohli Transporte - Domenic Pohl,DE363751312,,fill_empty
+0013W00000OXAEkQAP,Power Clean Professional GmbH,n/a,,skip_invalid
+001AO000002zBIwYAM,Pralle Logistik GmbH,DE169522018,,fill_empty
+001bR000005bMYEQA2,PrimaFahrten GmbH,n/a,,skip_invalid
+0013W00000OXAEZQA5,QHT Quedlinburger Hoch- & Tiefbau GmbH,DE223344107,,fill_empty
+0013W00000OXAIEQA5,R & S Montagen - Frank-Jürgen Siewert,DE344967537,,fill_empty
+001bR000001L63SQAS,radarrent GmbH,DE213349038,,fill_empty
+001AO000002zBOCYA2,Rainer Thomas GmbH,DE211953015,,fill_empty
+0013W00000OXAI4QAP,Reinbeker Rohrservice - RIT GmbH,n/a,,skip_invalid
+0013W00000OXAI5QAP,Rensch - Inh. Wolfgang Surholt e. K,DE171490572,,fill_empty
+001bR000006HhQ5QAK,Repair Cafe Schopfheim,n/a,,skip_invalid
+001bR000003qtoHQAQ,Rikmani GmbH,DE319130689,,fill_empty
+001bR00000fBnvSQAS,Rimal Bau - Inh. Ibrahim Alabdulla,n/a,,skip_invalid
+001bR00000LTrbcQAD,Rimbeck Getränkeservice GmbH,DE215537092,,fill_empty
+0013W00000OXAG8QAP,RosigkeitGrün,n/a,,skip_invalid
+001bR00000yYHIRQA4,Runde Sache & Chunki Cookies UG,n/a,,skip_invalid
+001bR000002zadJQAQ,Sächsischer Landeskontrollverband e.V.,DE140811660,,fill_empty
+0013W00000OWz35QAD,Schickel GbR,n/a,,skip_invalid
+001AO000003joQ8YAI,Schuster Dachtechnik GmbH,DE229420359,,fill_empty
+0013W00000OXAIZQA5,secura Gebäudemanagement GmbH,DE201873752,,fill_empty
+001AO000002zD0WYAU,SEK Gerüstbau und Holding GmbH,DE305631782,,fill_empty
+0013W00000OXAISQA5,Siba cash & logistic AG,DE287618626,,fill_empty
+0013W00000OXAFAQA5,Siegmund Kotarski Kleintransporte,DE247723966,,fill_empty
+001AO0000037JogYAE,Sim-Transport GmbH,DE348066258,,fill_empty
+001AO000002zCfjYAE,SN- Projektentwicklungsgesellschaft mbH,n/a,,skip_invalid
+0013W00000OXAEvQAP,Sohnle Bedachungen GmbH,DE190322629,,fill_empty
+001AO000003yRkNYAU,Spargel- und Beerenanbau Winkelmann GmbH & Co. KG,DE244840504,,fill_empty
+0013W00000OXAIlQAP,SpreeTrans Rösicke GmbH,DE345141662,,fill_empty
+001AO000002zC1bYAE,Staatliches Hofbräuhaus in München,DE129523443,,fill_empty
+001bR00000saJoIQAU,STRABAG Rail Elektroanlagen GmbH,DE450826252,,fill_empty
+001bR000000XUImQAO,StraFisch DMS GmbH,DE358048153,,fill_empty
+0013W00000OXAFGQA5,Sundkurier Stralsund,n/a,,skip_invalid
+001bR00000uqtRZQAY,SV Ortungstechnik GmbH,DE460378477,,fill_empty
+001AO00000445iOYAQ,Tafel Potsdam e.V.,n/a,,skip_invalid
+0013W00000OXAIzQAP,Taxibetrieb Peter Reinke,n/a,,skip_invalid
+0013W00000OXA4nQAH,Taxi-Mietwagen Kerstin Kirchhof,n/a,,skip_invalid
+0013W00000OXAHxQAP,Teresa Prager,DE815254306,DE815254306,same
+001bR000005ieV7QAI,Therapie-Team Thüringen Reha GmbH,n/a,,skip_invalid
+0013W00000OXAIoQAP,Tiefbau Bauch,DE308695131,,fill_empty
+001AO000003QIQjYAO,TK Transporte & Service - Tatjana Hermann,DE240166142,DE240166142,same
+001bR00000CbdGTQAZ,Tom Alexander Emil Bajorat e.kfm.,n/a,,skip_invalid
+0013W00000OXAGLQA5,Tramm Technik GmbH,DE298893766,,fill_empty
+001bR000002cXgFQAU,Transport Fix GmbH,DE367182821,DE367182821,same
+001AO000002zBB6YAM,Transportunternehmen René Welzel,n/a,,skip_invalid
+001bR00000QijiSQAR,Tschirn Reinigung - Ronny Tschirn,n/a,,skip_invalid
+001bR00000nNOrpQAG,Unvar Logistics GmbH,DE341448528,,fill_empty
+001bR00000YIebMQAT,Veronika Heimbuch Transporte,n/a,,skip_invalid
+001bR000011V6knQAC,Vetaris U.G.,n/a,,skip_invalid
+001bR00000I7bbZQAR,vita.rent GmbH,DE282484538,,fill_empty
+001bR00000KCNdMQAX,voestalpine eifeler Coating GmbH,DE119425403,,fill_empty
+001bR00000KCqvNQAT,voestalpine eifeler Coating GmbH,DE119425403,,fill_empty
+001bR00000KCs2kQAD,voestalpine eifeler Coating GmbH,DE119425403,,fill_empty
+001AO000002zBHHYA2,Volkan & Hakan Ünal Transporte GbR,n/a,,skip_invalid
+001bR00000E0mXdQAJ,Vorwerk ASA GmbH,DE217945889,,fill_empty
+001bR00000OW0SNQA1,Vorwerk Stade GmbH,DE453412117,,fill_empty
+0013W00000OXAJcQAP,Wagner Tischlerei GmbH,DE161650070,,fill_empty
+0013W00000OXAJFQA5,Wahl Transport Service,DE325226655,,fill_empty
+0013W00000OXAFoQAP,Walter Ludwig Mineralölvertrieb GmbH,n/a,,skip_invalid
+0013W00000OXAFdQAP,Wärmemessdienst ABRAHAM GmbH NL Weise,DE115973830,,fill_empty
+0013W00000OXAGEQA5,WBF Ingenieurbau GmbH,DE206078975,,fill_empty
+001bR00000CTYnOQAX,Weck-Tiefbau GmbH,DE190620629,,fill_empty
+0013W00000OXAGdQAP,We-Go Telefone und Kommunikationssysteme GmbH,DE137440523,DE137440523,same
+0013W00000OXAJRQA5,Weizel GmbH,DE269162551,,fill_empty
+0013W00000OXAJXQA5,Werner Marzahn Reinigungstechnik GmbH,DE238204021,,fill_empty
+0013W00000OXAGeQAP,Willmann Gebäudeservice GmbH,DE326770002,,fill_empty
+0013W00000OXAJZQA5,Wintec Autoglas,DE319534308,,fill_empty
+001bR000007SUAQQA4,WKS GmbH & Co. KG,DE814180110,,fill_empty
+0013W00000OXAFzQAP,Yavuz Vertriebs GmbH,n/a,,skip_invalid
+0013W00000OXAJQQA5,Zimmerei Karch GmbH,DE156175667,,fill_empty
+0013W00000OXAJWQA5,Zustellgesellschaft Schleswig Holstein mbH,DE157343328,,fill_empty
+0013W00000OXA4mQAH,ADS - Asphaltierbetrieb Prenzlau Matthias Conrad,DE315338349,,fill_empty
+001AO000002xosDYAQ,BASTIAN GmbH,DE162156707,,fill_empty
+001bR00000bme5tQAA,Berge-Bau GmbH & Co. KG,DE126586340,DE126586340,same
+0013W00000OXAB6QAP,"Betreuungszentrum ""Am Merbitzer Berg""",n/a,,skip_invalid
+001AO000002xotaYAA,Boddenkurier,n/a,,skip_invalid
+001AO000002zDACYA2,DRK Kreisverband Uckermark Ost e.V.,n/a,,skip_invalid
+0013W00000OXA5tQAH,ELEKTROINSTALLATION Horst Haserück,DE265140401,,fill_empty
+001AO000004CKYOYA4,"Feld Bauplanung, Büro für Bautechnik und Sachverständigenbüro",n/a,,skip_invalid
+0013W00000OXAFMQA5,Franz Breckweg – Taxi und Mietwagen,n/a,,skip_invalid
+0013W00000OXACGQA5,GEKO Uckermärkische Fruchthandelsgesellschaft mbH,DE161121942,,fill_empty
+001AO000002zAlKYAU,Gemeinschaft Deutscher Blindenfreunde e.V.,DE239224475,,fill_empty
+0013W00000OXACmQAP,Getränkeliferservice Flinke Flasche GBR,DE195009395,DE195009395,same
+0013W00000OXA6rQAH,HBT Haßlebener Baustoffrecycling Entsorgung u. Transport GmbH,DE205290248,,fill_empty
+001bR00000Z2uWiQAJ,HD Transport Inh. Hamza Duman,n/a,,skip_invalid
+001bR00000HvNe3QAF,Henrik Schierenbeck Kurierdienste,n/a,,skip_invalid
+001AO000003knH9YAI,IBHM Verschleißschutz (IBH),DE323416280,,fill_empty
+0013W00000OXA73QAH,IHM Stahl- und Anlagenbau (IHM),DE323416280,,fill_empty
+001bR00000BZulmQAD,Karim Hichri Hausmeisterservice - Aatra Gebäudedienstleistungen,n/a,,skip_invalid
+001bR00000U9lb7QAB,Kiesberger GmbH,n/a,,skip_invalid
+001bR00000ippaFQAQ,Lechner + Hayn Büroeinrichtungen GmbH & Co.KG,DE263619051,,fill_empty
+001AO000003DGkfYAG,Lienesch Transporte,DE343218071,,fill_empty
+0013W00000OXAH8QAP,Marcel Jahnke Haustechnik GmbH,DE363602551,,fill_empty
+001bR000007R6F2QAK,Oßwald Fahrzeugteile & Technischer Handel GmbH & Co. KG,DE335984098,,fill_empty
+0013W00000OXAEfQAP,"PHTV Prüflabor für Hoch, Tief und Verkehrsbau GmbH",DE155558040,,fill_empty
+0013W00000OXAHtQAP,Prüßner GmbH,DE459407098,,fill_empty
+001AO000002zCm6YAE,St. Hildegardishaus gGmbH - St. Martin Gastronomie,DE206660795,,fill_empty
+001bR000000nzqLQAQ,Toni Hentschel co: dhh Dienstleistungen,n/a,,skip_invalid
+0013W00000OXAJDQA5,VARIO-TEC Dichtungszentrum Berlin,n/a,,skip_invalid
+001AO000002zCnWYAU,Wilhelm Banzhaf Krananlagen GmbH & Co. Logistik und Service KG,DE136661800,,fill_empty
+001bR00000MNqsUQAT,WISAG Business Catering Nord-West GmbH & Co. KG,DE356664193,DE356664193,same
+,August Dahm Bauausstattung GmbH,DE125131055,,not_in_prod
+001bR000004lGLZQA2,Auto Welt Giesbrecht,n/a,,skip_invalid
+001bR000004rsWEQAY,Autovermietung Köhler,DE370171210,,fill_empty
+001bR000013DzjRQAS,BartlingPerformance,n/a,,skip_invalid
+001bR000002QWceQAG,Baubetrieb Berndsen GmbH,DE814706803,,fill_empty
+001AO000003PF8TYAW,DACAR Sportwagenvermietung GmbH,n/a,,skip_invalid
+001bR00000Rb8yNQAR,EA Sportwagenvermietung,n/a,,skip_invalid
+001bR000006pRsQQAU,Elite Drive- Sportwagenvermietung,n/a,,skip_invalid
+001AO000004GpaFYAS,Energieberatung Amrey,n/a,,skip_invalid
+001AO000002wsEjYAI,Entsorgungsgesellschaft Weimarer Land mbH,n/a,,skip_invalid
+001AO000004DaZvYAK,Fittig Reifendienst GmbH,DE298921343,,fill_empty
+001AO000004EcnzYAC,"Forstbetrieb Schelb, Inh. Simon Schelb",n/a,,skip_invalid
+001AO000002yIR2YAM,Gemeinde Mainaschaff,DE132114744,,fill_empty
+0013W00000OZepwQAD,Georg Blume Wohnmobil Vermietung,n/a,,skip_invalid
+001bR00000LPu1KQAT,Gutsverwaltung Haus Marck,n/a,,skip_invalid
+001bR00000pfQ2pQAE,H&K Sportwagenvermietung,n/a,,skip_invalid
+001bR000000ih2vQAA,"Heiko Feld Bauplanung, Büro für Bautechnik & SVB",n/a,,skip_invalid
+001AO000004Av99YAC,HoBaDa.de,n/a,,skip_invalid
+001bR000000bRxNQAU,Ilja Sturz Verkauf von Wohnimmobilien,n/a,,skip_invalid
+001bR000005DR4MQAW,Kaffeerösterei MOHA,DE366416819,,fill_empty
+001bR00000nFZMEQA4,"Kalinci,Burak & Taskin, Yasin GbR",n/a,,skip_invalid
+001bR00000WD5SZQA1,KCars-Sportwagenvermietung,n/a,,skip_invalid
+001bR00000UGnZpQAL,Koch Elektro u. Photovoltaikanlagen GmbH,n/a,,skip_invalid
+001AO000004E2HhYAK,Landwirtschaftsbetrieb Edgar Grund,n/a,,skip_invalid
+001bR00000RQt83QAD,Metallbau Newiger,DE455812167,,fill_empty
+001bR00000fZVkTQAW,MM-Parts,DE368942931,,fill_empty
+001bR000011lHE4QAM,Mo Sportcars,n/a,,skip_invalid
+001bR00000mRDK5QAO,P&M Kfz-Technik,DE364094046,,fill_empty
+001bR000007J4C0QAK,Performance Rent GmbH,n/a,,skip_invalid
+001bR00000Aw3UbQAJ,Peter Gayermann e.K.,DE267502622,,fill_empty
+001bR000005ufyTQAQ,Polizeipräsidium Heilbronn,n/a,,skip_invalid
+001bR00000dEWPrQAO,Sportwagen-PR,n/a,,skip_invalid
+001bR00000PdWGBQA3,Sportwagenvermietung Kaufbeuren,n/a,,skip_invalid
+001bR00000syye9QAA,Sportwagenvermietung Mendritzki,n/a,,skip_invalid
+001Tx00000xKEhdIAG,Stadtwerke Bad Vilbel GmbH,DE167540401,,fill_empty
+001bR000001oBHTQA2,Timo König Reifenservice,DE321189130,,fill_empty
+001bR00000WSdvNQAT,Z Sportwagenvermietung,DE111709529,,fill_empty
+001bR0000135pEHQAY,ZCSportwagenvermietung,n/a,,skip_invalid
