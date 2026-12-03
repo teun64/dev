@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Marketing_Bounce_Date__c</fullName>
+    <description>When the last marketing mail (Marketing Cloud / Data Cloud send) to Marketing_Bounce_Address__c bounced. Set by Batch_MarketingBounceSync, cleared when the email address is changed.</description>
+    <externalId>false</externalId>
+    <label>Marketing Bounce Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>
