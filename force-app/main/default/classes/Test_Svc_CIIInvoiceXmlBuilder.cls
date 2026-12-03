@@ -224,12 +224,15 @@ private class Test_Svc_CIIInvoiceXmlBuilder {
 
     @IsTest
     private static void test_invoicingPeriodFromOrderLines(){
-        Id invId = createInvoiceFixture(null, null, Date.newInstance(2026, 11, 14), Date.newInstance(2026, 12, 13));
+        // relative to today: the fixture order runs from today-14 to today+14 and a line may not start before its order
+        Date lineStart = Date.today().addDays(-10);
+        Date lineEnd = Date.today().addDays(10);
+        Id invId = createInvoiceFixture(null, null, lineStart, lineEnd);
         Test.startTest();
         String xml = Svc_CIIInvoiceXmlBuilder.buildXml(invId);
         Test.stopTest();
         System.assert(xml.contains('BillingSpecifiedPeriod'), 'Invoicing period element');
-        System.assert(xml.contains('20261114') && xml.contains('20261213'), 'Invoicing period from the order lines');
+        System.assert(xml.contains(Datetime.newInstance(lineStart, Time.newInstance(0, 0, 0, 0)).format('yyyyMMdd')) && xml.contains(Datetime.newInstance(lineEnd, Time.newInstance(0, 0, 0, 0)).format('yyyyMMdd')), 'Invoicing period from the order lines');
         System.assert(xml.contains('<ram:ShipToTradeParty>'), 'Delivery block present');
     }
 
