@@ -2,6 +2,115 @@
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
     <flexiPageRegions>
         <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>actionNames</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>Edit</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Activate</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>CustomButton.Contract.Subscription25__Terminate</value>
+                            <visibilityRule>
+                                <booleanFilter>1 AND (2 OR 3 OR 4)</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!Record.Status}</leftValue>
+                                    <operator>NE</operator>
+                                    <rightValue>Terminated</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.cp_ContractTermination}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.cp_miContractStatusChange}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.isSysAdmin__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Contract.actUndoTermination</value>
+                            <visibilityRule>
+                                <booleanFilter>1 AND (2 OR 3)</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!Record.Undo_Termination_Allowed__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.cp_ContractUndoTermination}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.isSysAdmin__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Delete</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>collapsed</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>enableActionsConfiguration</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>enableActionsInNative</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>hideChatterActions</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>hideSlackAction</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>numVisibleActions</name>
+                    <value>5</value>
+                </componentInstanceProperties>
+                <componentName>force:highlightsPanel</componentName>
+                <identifier>force_highlightsPanel</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>hideUpdateButton</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>variant</name>
+                    <value>linear</value>
+                </componentInstanceProperties>
+                <componentName>runtime_sales_pathassistant:pathAssistant</componentName>
+                <identifier>runtime_sales_pathassistant_pathAssistant</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>header</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
@@ -77,11 +186,11 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.hasPriceAgreement__c</fieldItem>
-                <identifier>RecordhasPriceAgreementcField</identifier>
+                <fieldItem>Record.Duration_in_Months__c</fieldItem>
+                <identifier>RecordDurationinMonthscField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-facb0c6a-f7b7-477d-bb54-240286bdcf99</name>
+        <name>Facet-6552beb5-4936-45f8-9275-59d63ce2f40c</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -145,7 +254,7 @@
                 <identifier>RecordisPrepaidcField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-786acbf2-9dba-4589-9e86-ca63af156aa8</name>
+        <name>Facet-51416a5a-eb7b-4c93-a25b-cb302ddf34b1</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -153,7 +262,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-facb0c6a-f7b7-477d-bb54-240286bdcf99</value>
+                    <value>Facet-6552beb5-4936-45f8-9275-59d63ce2f40c</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column1</identifier>
@@ -163,13 +272,13 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-786acbf2-9dba-4589-9e86-ca63af156aa8</value>
+                    <value>Facet-51416a5a-eb7b-4c93-a25b-cb302ddf34b1</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column2</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-9fe0c422-4206-4ae2-9421-54f3649067f2</name>
+        <name>Facet-2d0682a3-d75d-4869-946a-375bca33b30b</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -183,7 +292,7 @@
                 <identifier>RecordAccountIdField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-a1e2eca8-2a1d-4226-9bd4-016d74dfaf42</name>
+        <name>Facet-d4560ce7-3528-4224-88ed-08df1cecd9da</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -197,7 +306,7 @@
                 <identifier>RecordPurchaseOrderNumbercField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-d1e19fbb-27eb-43e0-9fb5-a3ddfc7b57d5</name>
+        <name>Facet-f87e7261-bcb8-42ce-9547-00c270c58165</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -205,7 +314,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-a1e2eca8-2a1d-4226-9bd4-016d74dfaf42</value>
+                    <value>Facet-d4560ce7-3528-4224-88ed-08df1cecd9da</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column3</identifier>
@@ -215,13 +324,13 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-d1e19fbb-27eb-43e0-9fb5-a3ddfc7b57d5</value>
+                    <value>Facet-f87e7261-bcb8-42ce-9547-00c270c58165</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column4</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-7480b58c-7dd6-4e46-943d-c8ec2442e555</name>
+        <name>Facet-024055dc-5ead-447b-b745-0deff77cb525</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -245,7 +354,7 @@
                 <identifier>RecordObjectTypecField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-61e5fdcc-464c-4a19-9bab-0731ca732581</name>
+        <name>Facet-31aa2303-ec1f-4524-9a65-c65e5afe8769</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -269,7 +378,7 @@
                 <identifier>RecordDevicecField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-9efe7497-fb8a-4887-afca-d043d8e919d1</name>
+        <name>Facet-ad152695-d689-42d5-8a06-ef5fb678c765</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -277,7 +386,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-61e5fdcc-464c-4a19-9bab-0731ca732581</value>
+                    <value>Facet-31aa2303-ec1f-4524-9a65-c65e5afe8769</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column5</identifier>
@@ -287,13 +396,13 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-9efe7497-fb8a-4887-afca-d043d8e919d1</value>
+                    <value>Facet-ad152695-d689-42d5-8a06-ef5fb678c765</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column6</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-ca238b82-5da5-4260-934d-927926416693</name>
+        <name>Facet-118bd96c-0373-4a0c-8e1a-62318218a134</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -327,7 +436,7 @@
                 <identifier>RecordTypecField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-6289e8d2-0bb9-44eb-a827-1df58b30d4b8</name>
+        <name>Facet-81ffd5aa-1c37-4e71-9bd2-014045c672df</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -361,7 +470,7 @@
                 <identifier>RecordTerminationInternalcField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-806768d9-dbdd-4361-9449-88b6bfde4d5f</name>
+        <name>Facet-942ba034-6e22-4cea-8030-ac096c8ae68d</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -369,7 +478,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-6289e8d2-0bb9-44eb-a827-1df58b30d4b8</value>
+                    <value>Facet-81ffd5aa-1c37-4e71-9bd2-014045c672df</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column7</identifier>
@@ -379,13 +488,13 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-806768d9-dbdd-4361-9449-88b6bfde4d5f</value>
+                    <value>Facet-942ba034-6e22-4cea-8030-ac096c8ae68d</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column8</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-53f90290-7a57-4fc4-821a-a0da9db6f6e8</name>
+        <name>Facet-d4913701-7f47-430f-82f0-70b66e2d8f9a</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -419,7 +528,7 @@
                 <identifier>RecordSystemPlatformcField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-78a58cd7-1d28-407e-8ad9-0300ee3fd5e3</name>
+        <name>Facet-c42fea16-0fa3-49b4-9020-fcf966864f79</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -453,7 +562,7 @@
                 <identifier>RecordSubscription25IndexationMonthcField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-04b82b73-b85b-4079-9bf7-a748e781752a</name>
+        <name>Facet-ea0c267c-8c0d-4b16-90e8-945f32645c78</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -461,7 +570,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-78a58cd7-1d28-407e-8ad9-0300ee3fd5e3</value>
+                    <value>Facet-c42fea16-0fa3-49b4-9020-fcf966864f79</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column9</identifier>
@@ -471,13 +580,13 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-04b82b73-b85b-4079-9bf7-a748e781752a</value>
+                    <value>Facet-ea0c267c-8c0d-4b16-90e8-945f32645c78</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column10</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-cbc9cd1d-249a-41f1-a64a-d04b725776c9</name>
+        <name>Facet-457e64ac-57d5-4224-b0f5-4403d8756a57</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -541,17 +650,7 @@
                 <identifier>RecordSubscription25MonthsInAdvancecField</identifier>
             </fieldInstance>
         </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Duration_in_Months__c</fieldItem>
-                <identifier>RecordDurationinMonthscField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-ce91d68c-e870-44fe-b73e-88fcd3fa42b1</name>
+        <name>Facet-47c32f4b-141e-4ddc-8501-0b9837baed52</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -619,7 +718,7 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Subscription25__First_Invoice_Date__c</fieldItem>
                 <identifier>RecordSubscription25FirstInvoiceDatecField</identifier>
@@ -645,7 +744,7 @@
                 <identifier>RecordSubscription25NextDatecField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-e0e432b8-c887-4603-9502-e5640998050e</name>
+        <name>Facet-4a031510-d3c9-4d02-ba9d-09d35a82f06f</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -653,7 +752,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-ce91d68c-e870-44fe-b73e-88fcd3fa42b1</value>
+                    <value>Facet-47c32f4b-141e-4ddc-8501-0b9837baed52</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column11</identifier>
@@ -663,13 +762,13 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-e0e432b8-c887-4603-9502-e5640998050e</value>
+                    <value>Facet-4a031510-d3c9-4d02-ba9d-09d35a82f06f</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column12</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-e9536cf7-4aba-4047-8289-cb7592560e10</name>
+        <name>Facet-f4e9e845-d956-41a9-95c2-e409162650dc</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -683,7 +782,7 @@
                 <identifier>RecordBillingAddressField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-51db463e-f684-4878-a0a2-0d7dd0c17d8a</name>
+        <name>Facet-a55b7dd6-d7c8-4338-ac84-230e33a78052</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -697,7 +796,7 @@
                 <identifier>RecordShippingAddressField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-87a38c75-c105-494c-ad14-6bbb04b844b8</name>
+        <name>Facet-95edbd85-2e19-45d2-bf41-a694d570c7a2</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -705,7 +804,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-51db463e-f684-4878-a0a2-0d7dd0c17d8a</value>
+                    <value>Facet-a55b7dd6-d7c8-4338-ac84-230e33a78052</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column13</identifier>
@@ -715,13 +814,13 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-87a38c75-c105-494c-ad14-6bbb04b844b8</value>
+                    <value>Facet-95edbd85-2e19-45d2-bf41-a694d570c7a2</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column14</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-5584d127-71d2-435d-97b2-ff22b48a1b2c</name>
+        <name>Facet-8c5be1f3-6d98-454c-9cb6-410eaa1a2b28</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -735,7 +834,7 @@
                 <identifier>RecordOrderDescriptioncField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-f791ee4d-ef40-455d-8cdd-7a4a4dc6089c</name>
+        <name>Facet-1aeb0f17-8145-4c93-8c55-ce34dd29cf88</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -749,7 +848,7 @@
                 <identifier>RecordPurchaseOrigincField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-4e6eb325-6160-4eb7-8cf9-325c94815146</name>
+        <name>Facet-9e686c69-8970-493c-8482-504f9a8a9804</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -757,7 +856,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-f791ee4d-ef40-455d-8cdd-7a4a4dc6089c</value>
+                    <value>Facet-1aeb0f17-8145-4c93-8c55-ce34dd29cf88</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column15</identifier>
@@ -767,13 +866,13 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-4e6eb325-6160-4eb7-8cf9-325c94815146</value>
+                    <value>Facet-9e686c69-8970-493c-8482-504f9a8a9804</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column16</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-75a674a2-bb0a-4536-adc8-8541221010aa</name>
+        <name>Facet-d618345d-f40d-462a-941f-b7b993cda905</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -807,7 +906,7 @@
                 <identifier>RecordCustomerSignedDateField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-16dad103-a8df-4043-9b1f-0e81418f865c</name>
+        <name>Facet-16ea2fd7-47ad-4ad6-a3d6-f2fe6f6ffe35</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -831,7 +930,7 @@
                 <identifier>RecordCompanySignedDateField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-9262def6-c328-4f5b-9204-c8701ed0a3d6</name>
+        <name>Facet-fc57194d-1013-4c54-806a-1e7afece53af</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -839,7 +938,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-16dad103-a8df-4043-9b1f-0e81418f865c</value>
+                    <value>Facet-16ea2fd7-47ad-4ad6-a3d6-f2fe6f6ffe35</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column17</identifier>
@@ -849,13 +948,13 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-9262def6-c328-4f5b-9204-c8701ed0a3d6</value>
+                    <value>Facet-fc57194d-1013-4c54-806a-1e7afece53af</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column18</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-f953f4b4-36c7-4ea6-86e6-52e6d46726c2</name>
+        <name>Facet-2dc5c65a-160b-4eae-81b9-428c6ea53898</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -879,7 +978,7 @@
                 <identifier>RecordCreatedByIdField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-1ab9b5be-537a-4861-9ce4-2867952f6401</name>
+        <name>Facet-768e9455-36a1-4ab2-814f-d6fe2f8edc22</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -923,7 +1022,7 @@
                 <identifier>RecordRenewalTermcField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-b0f11387-b2da-4be4-9258-3016e21b3b4f</name>
+        <name>Facet-ed3358fc-02fc-44db-baa0-0badc0885c37</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -931,7 +1030,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-1ab9b5be-537a-4861-9ce4-2867952f6401</value>
+                    <value>Facet-768e9455-36a1-4ab2-814f-d6fe2f8edc22</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column19</identifier>
@@ -941,13 +1040,13 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-b0f11387-b2da-4be4-9258-3016e21b3b4f</value>
+                    <value>Facet-ed3358fc-02fc-44db-baa0-0badc0885c37</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column20</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-eb0cb054-773f-4952-b924-3fa78805114f</name>
+        <name>Facet-5bf2298d-3558-42fa-94df-9e8ee83a4b68</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -981,7 +1080,7 @@
                 <identifier>RecordTerminationRemarkcField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-9baba430-6c4b-400f-89ac-7a1cc4df1d0f</name>
+        <name>Facet-eee94c6c-c122-4e9f-84ea-9236278243c4</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -989,13 +1088,13 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-9baba430-6c4b-400f-89ac-7a1cc4df1d0f</value>
+                    <value>Facet-eee94c6c-c122-4e9f-84ea-9236278243c4</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column21</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-d9452247-3fc0-45c4-83e7-b80358bf2f7c</name>
+        <name>Facet-03b6a92a-22d3-4745-af89-f0788169592b</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -1009,7 +1108,7 @@
                 <identifier>RecordHasPartnerCodecField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-793cf6d4-cd5a-448c-a55c-2c193d917f7b</name>
+        <name>Facet-a78fea79-86cd-4f23-86c1-f9d4d0173602</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -1033,7 +1132,7 @@
                 <identifier>RecordPartnerPercentagecField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-505b5313-eec8-4a21-9971-c6871c71407b</name>
+        <name>Facet-f4b5f037-dc4d-4486-9161-cde92466bec0</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -1041,7 +1140,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-793cf6d4-cd5a-448c-a55c-2c193d917f7b</value>
+                    <value>Facet-a78fea79-86cd-4f23-86c1-f9d4d0173602</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column22</identifier>
@@ -1051,13 +1150,13 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-505b5313-eec8-4a21-9971-c6871c71407b</value>
+                    <value>Facet-f4b5f037-dc4d-4486-9161-cde92466bec0</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column23</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-a69612cb-4552-4ed4-b5ce-9e1f9b47d5b4</name>
+        <name>Facet-e74f3f12-8077-442a-a10a-a1a84954c9e4</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -1091,7 +1190,7 @@
                 <identifier>RecordReporting2YearsAgocField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-bf728a48-f029-4f32-82ec-d09fb0b21042</name>
+        <name>Facet-c7bbd246-ee4d-49cd-ab83-59755020de7f</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -1125,7 +1224,7 @@
                 <identifier>RecordInvoicePeriodcField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-557bcde1-e91f-40ff-a4c8-4022a8c1328e</name>
+        <name>Facet-64998afe-7ac3-4eb1-b659-0cba85f64041</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -1133,7 +1232,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-bf728a48-f029-4f32-82ec-d09fb0b21042</value>
+                    <value>Facet-c7bbd246-ee4d-49cd-ab83-59755020de7f</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column24</identifier>
@@ -1143,134 +1242,21 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-557bcde1-e91f-40ff-a4c8-4022a8c1328e</value>
+                    <value>Facet-64998afe-7ac3-4eb1-b659-0cba85f64041</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column25</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-ea65d0d0-ff91-4ad7-9769-8c9539c26dda</name>
+        <name>Facet-88f49bac-a02a-4cac-83fc-2000b7664579</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
-                    <name>actionNames</name>
-                    <valueList>
-                        <valueListItems>
-                            <value>Edit</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Activate</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>CustomButton.Contract.Subscription25__Terminate</value>
-                            <visibilityRule>
-                                <booleanFilter>1 OR 2 OR 3</booleanFilter>
-                                <criteria>
-                                    <leftValue>{!$Permission.CustomPermission.cp_ContractTermination}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!$Permission.CustomPermission.cp_miContractStatusChange}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!$User.isSysAdmin__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
-                            </visibilityRule>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Contract.actUndoTermination</value>
-                            <visibilityRule>
-                                <booleanFilter>1 AND (2 OR 3)</booleanFilter>
-                                <criteria>
-                                    <leftValue>{!Record.Undo_Termination_Allowed__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!$Permission.CustomPermission.cp_ContractUndoTermination}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!$User.isSysAdmin__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
-                            </visibilityRule>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Clone</value>
-                            <visibilityRule>
-                                <criteria>
-                                    <leftValue>{!$User.isSysAdmin__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
-                            </visibilityRule>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Delete</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Contract.Subscription25__Calculate_Revenues</value>
-                        </valueListItems>
-                    </valueList>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>collapsed</name>
-                    <value>false</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>enableActionsConfiguration</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>enableActionsInNative</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>hideChatterActions</name>
-                    <value>false</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>numVisibleActions</name>
-                    <value>3</value>
-                </componentInstanceProperties>
-                <componentName>force:highlightsPanel</componentName>
-                <identifier>force_highlightsPanel</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>hideUpdateButton</name>
-                    <value>false</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>variant</name>
-                    <value>linear</value>
-                </componentInstanceProperties>
-                <componentName>runtime_sales_pathassistant:pathAssistant</componentName>
-                <identifier>runtime_sales_pathassistant_pathAssistant</identifier>
-            </componentInstance>
-        </itemInstances>
-        <name>header</name>
-        <type>Region</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-9fe0c422-4206-4ae2-9421-54f3649067f2</value>
+                    <value>Facet-2d0682a3-d75d-4869-946a-375bca33b30b</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -1288,7 +1274,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-7480b58c-7dd6-4e46-943d-c8ec2442e555</value>
+                    <value>Facet-024055dc-5ead-447b-b745-0deff77cb525</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -1306,7 +1292,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-ca238b82-5da5-4260-934d-927926416693</value>
+                    <value>Facet-118bd96c-0373-4a0c-8e1a-62318218a134</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -1324,7 +1310,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-53f90290-7a57-4fc4-821a-a0da9db6f6e8</value>
+                    <value>Facet-d4913701-7f47-430f-82f0-70b66e2d8f9a</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -1342,7 +1328,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-cbc9cd1d-249a-41f1-a64a-d04b725776c9</value>
+                    <value>Facet-457e64ac-57d5-4224-b0f5-4403d8756a57</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -1360,7 +1346,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-e9536cf7-4aba-4047-8289-cb7592560e10</value>
+                    <value>Facet-f4e9e845-d956-41a9-95c2-e409162650dc</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -1378,7 +1364,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-5584d127-71d2-435d-97b2-ff22b48a1b2c</value>
+                    <value>Facet-8c5be1f3-6d98-454c-9cb6-410eaa1a2b28</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -1396,7 +1382,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-75a674a2-bb0a-4536-adc8-8541221010aa</value>
+                    <value>Facet-d618345d-f40d-462a-941f-b7b993cda905</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -1414,7 +1400,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-f953f4b4-36c7-4ea6-86e6-52e6d46726c2</value>
+                    <value>Facet-2dc5c65a-160b-4eae-81b9-428c6ea53898</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -1431,8 +1417,50 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+                    <name>height</name>
+                    <value>400</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>pageName</name>
+                    <value>Subscription25__ContractProducts</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showLabel</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:visualforcePage</componentName>
+                <identifier>flexipage_visualforcePage</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>height</name>
+                    <value>750</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>pageName</name>
+                    <value>Subscription25__ContractOrdersList</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showLabel</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:visualforcePage</componentName>
+                <identifier>flexipage_visualforcePage2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-eb0cb054-773f-4952-b924-3fa78805114f</value>
+                    <value>Facet-5bf2298d-3558-42fa-94df-9e8ee83a4b68</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -1450,7 +1478,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-d9452247-3fc0-45c4-83e7-b80358bf2f7c</value>
+                    <value>Facet-03b6a92a-22d3-4745-af89-f0788169592b</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -1468,7 +1496,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-a69612cb-4552-4ed4-b5ce-9e1f9b47d5b4</value>
+                    <value>Facet-e74f3f12-8077-442a-a10a-a1a84954c9e4</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -1486,7 +1514,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-ea65d0d0-ff91-4ad7-9769-8c9539c26dda</value>
+                    <value>Facet-88f49bac-a02a-4cac-83fc-2000b7664579</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>

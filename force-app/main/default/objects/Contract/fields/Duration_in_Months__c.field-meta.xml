@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Duration_in_Months__c</fullName>
+    <description>The current duration of this contract or the final duration when the contract has been terminated</description>
+    <externalId>false</externalId>
+    <formula>((YEAR( Termination_Date_r__c ) - YEAR(StartDate))*12) + (MONTH(Termination_Date_r__c) - MONTH(StartDate))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>The current duration of this contract or the final duration when the contract has been terminated</inlineHelpText>
+    <label>Duration (in Months)</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>
