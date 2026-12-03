@@ -547,3 +547,12 @@ User: Mi40 → 3030, Mi01 (MiTracer) → 3012, Mi50 → 3011 when Asset.Accessor
 ## ⏰ Activate at go-live (2026-11-19)
 - Prod has no `Subscription25__Schedulable_Class__c` record for `Batch_CampaignSource` (checked 11-19), so the Day step `Day_CampaignSourceSync` does nothing yet. Create it (Name/Unique Name `Batch_CampaignSource`, as in dev/acc) on go-live, after user confirmation.
 - Entity restriction (`SOURCE_ENTITY = 1`) is already live in prod; prune keeps entity≠1 members that still have 2G units.
+
+## (29) 2026-11-24 — Data Cloud for the 2G mails (prod)
+Details and API formats: `.scratch/20261009 - dataCloudActions/RUNBOOK.md` (sections "Order for the 2G Migratie mails", "Done 2026-11-19", "Done 2026-11-24").
+- DONE: CampaignMember stream has the 10 2G fields (connector read FLS inserted field by field), mapped to custom fields on `ssot__CampaignMember__dlm`; 25,845 members with `ResponseUrl__c` loaded.
+- DONE: relationship CampaignMember.IndividualId -> UnifiedIndividual.ExternalRecordId; graph `dg_EmailResponse` (Unified Individual + Campaign Member, filter ResponseUrl not empty, top-K 5, daily full refresh), ready; 25,557 contacts with a response link. Marketing selects this graph in the Growth mail instead of `dg_EmailDataGraph`; buttons read `ResponseUrl__c` of the first Campaign Member, footer `PreferenceCenterUrl__c`.
+- Streams: no errors seen 11-24 (Account/Contact/Asset/Product2 ACTIVE + SUCCESS), so the Contact/Account recreate is no longer a blocker for the footer link; check `PreferenceCenterUrl__c` coverage instead (43 contacts without a link).
+- OPEN: 287 contacts (members with a link) are merged by identity resolution into a profile whose ExternalRecordId is another (duplicate) Contact → ~282 profiles get no response link. Choose: (a) phone/exclude from segment, (b) graph via IndividualIdentityLink, (c) merge duplicate Contacts.
+- OPEN: Growth segments per mail (stage Due + mail number 1/2/3, Rapid publish), hardware visibility rules, TOKEN URLs -> merge fields (marketing).
+- Unchanged open: Source job `Schedulable_Class` record in prod (go-live), 3040 for MiTracer/Mi04, Large account/GR/DE/UK handling, call-back owner, response token discussion, ZZ live test prod, final acc test.
