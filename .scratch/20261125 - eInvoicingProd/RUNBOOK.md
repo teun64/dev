@@ -158,3 +158,9 @@ The XML builder now falls back on Cost Type when Product2.QuantityUnitOfMeasure 
 3. Credit notes: the package Original Invoice link is empty on NL credits and our ParentId__c only filled for UK; should the credited invoice be linked for NL/DE credits too (needed for BT-25)?
 4. Unit data fix in prod (419 products, see `.scratch/20261127 - unitDataFix`): OK to change Product2.QuantityUnitOfMeasure on 369 non-recurring products to Piece(s)? And decide the 28 prepaid bundles (Month(s) or Piece(s)).
 5. Buyer reference (BT-10) is empty unless Cost Center or Invoice Payment Remark is filled; needed later for XRechnung (public sector).
+
+## 2026-12-03: prod deploy E8 + credit-note reference, unit data fix
+- Deployed to prod: Svc_CIIInvoiceXmlBuilder (credit-note BG-3 reference), PM_E8 mapping (E8 -> 59), Test_Svc_CIIInvoiceXmlBuilder; 17 tests passed (builder + CDL trigger).
+- Test fix: test_invoicingPeriodFromOrderLines had hard-coded dates that expired 28 Nov; now relative to today (commit 546fcc8).
+- Unit data fix applied in prod: 419 products updated, 0 failed; re-dry-run 0 candidates. The 28 NON_RECURRING products with Month(s) were left as they are (unit present).
+- Open: remove the cost-type fallback in resolveUneceUnitCode; E8 is also on 84 credit notes in 365 days, finance to say which payment means a credit note should carry.
