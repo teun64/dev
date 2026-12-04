@@ -6,7 +6,7 @@
 public with sharing class Ctrl_FinancialOpenItems {
 	public static final String PERMISSION = 'cp_miFinancialOpenItems';
 
-	@AuraEnabled
+	@AuraEnabled(cacheable=true)
 	public static Boolean hasAccess() {
 		return FeatureManagement.checkPermission(PERMISSION);
 	}
