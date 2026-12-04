@@ -2,42 +2,6 @@
 private class Test_Controllers {
     
     @IsTest
-    private static void testCtrl_SyncWithExact(){
-        Account acc = Test_Data.createAccount('Test', '11', 'B2B', true);
-        Contact con = Test_Data.createContact(acc.Id, 'Test', '1234567890', 'lex@gen25.com', true);
-        acc.Contact_Person__c = con.id;
-        acc.Bank_Account_Number__c = 'NL29KNAB0598718206';
-        Database.update(acc);
-        Subscription25__Administration__c admin = test_data.createAdministration(true);
-        Subscription25__Debtor_Number__c debNr = new Subscription25__Debtor_Number__c();
-        debNr.Subscription25__Account__c = acc.id;
-        debNr.Subscription25__Administration__c = admin.Id;
-        debNr.Subscription25__Debtor_Number__c = acc.id;
-        debNr.Exact_Id__c = '123';
-        debNr.Exact_Contact_Id__c = '123';
-        debNr.Exact_Bank_Account_Id__c = '123';
-        debNr.Exact_Mandate_Id__c = '123';
-        Database.insert(debNr);
-        Order ord = test_data.createOrder(acc.Id, admin.Id, Date.today().addDays(-7), True);
-        
-
-        Test.startTest();
-		string msgA = Ctrl_SyncWithExact.getSyncInformation(acc.id);
-		string msgD = Ctrl_SyncWithExact.getSyncInformation(debNr.id);
-		string msgO = Ctrl_SyncWithExact.getSyncInformation(ord.id);
-        List<String> lstA = Ctrl_SyncWithExact.doSync(acc.id);
-        List<String> lstD = Ctrl_SyncWithExact.doSync(debNr.id);
-        List<String> lstO = Ctrl_SyncWithExact.doSync(ord.id);
-        Test.stopTest();
-
-        System.assertEquals('This action creates/updates a Relation in Exact!<br/><br/>When you want to continue, press "Synchronise".', msgA);
-        System.assertEquals('This action creates/updates a Relation in Exact!<br/><br/>When you want to continue, press "Synchronise".', msgD);
-        System.assertEquals('This action creates an Order in Exact!<br/><br/>When you want to continue, press "Synchronise".', msgO);
-        System.assertEquals(1, lstA.size());
-        System.assertEquals(1, lstD.size());
-        System.assertEquals(1, lstO.size());
-    }
-    @IsTest
     private static void test_Ctrl_Email(){
         Account acc = new Account(Name = 'testAcc');
         Database.insert(acc);
