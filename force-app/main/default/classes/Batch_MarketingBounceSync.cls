@@ -8,7 +8,7 @@
 // Manual run:  Database.executeBatch(new Batch_MarketingBounceSync(), 100);
 // Batch size <= 100: the "rab - Contact" flow faults on a multi-row update of Contacts with a blank Email_Encrypted__c / Unique_Key__c,
 // those are updated one at a time (like Batch_RotatePreferenceTokens).
-global class Batch_MarketingBounceSync extends Subscription25.Job_AbstractBatch2 implements Database.Stateful, Util_JobDispatcher.Step {
+global class Batch_MarketingBounceSync extends Subscription25.Job_AbstractBatch2 implements Database.Stateful, Database.AllowsCallouts, Util_JobDispatcher.Step {
 
 	private static final AccessLevel RUNNING_MODE = AccessLevel.SYSTEM_MODE;
 
