@@ -61,6 +61,10 @@ export default class FinancialOpenItems extends LightningElement {
         return (this.result?.items || []).map((i, idx) => ({ ...i, key: `${i.entryNumber || i.invoiceNumber || 'x'}-${idx}`, overdueClass: i.daysOverdue > 0 ? 'slds-text-color_error' : '' }));
     }
 
+    get title() {
+        return this.isOk ? `Open items (${this.result.count})` : 'Open items';
+    }
+
     get isOk() {
         return this.result?.status === 'OK';
     }

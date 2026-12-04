@@ -1,10 +1,22 @@
 <template>
     <template lwc:if={allowed}>
-        <lightning-card title="Open items (financial system)" icon-name="standard:contract">
-            <div slot="actions">
-                <lightning-button-icon icon-name="utility:refresh" variant="border-filled" alternative-text="Refresh" title="Read again from the financial system" onclick={handleRefresh} disabled={loading}></lightning-button-icon>
+        <article class="slds-card slds-card_boundary">
+            <div class="slds-card__header slds-grid slds-theme_shade slds-m-bottom_none slds-var-p-around_small">
+                <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                    <div class="slds-media__figure">
+                        <lightning-icon icon-name="standard:contract" size="small" alternative-text="Open items"></lightning-icon>
+                    </div>
+                    <div class="slds-media__body">
+                        <h2 class="slds-card__header-title">
+                            <span class="slds-text-heading_small slds-truncate" title={title}>{title}</span>
+                        </h2>
+                    </div>
+                </header>
+                <div class="slds-no-flex">
+                    <lightning-button-icon icon-name="utility:refresh" variant="border-filled" alternative-text="Refresh" title="Read again from the financial system" onclick={handleRefresh} disabled={loading}></lightning-button-icon>
+                </div>
             </div>
-            <div class="slds-var-p-horizontal_medium slds-var-p-bottom_small">
+            <div class="slds-var-p-horizontal_medium slds-var-p-vertical_small">
                 <template lwc:if={loading}>
                     <lightning-spinner alternative-text="Reading the financial system" size="small"></lightning-spinner>
                     <p class="slds-text-color_weak">Reading the financial system...</p>
@@ -37,6 +49,6 @@
                     <p class="slds-var-m-top_x-small slds-text-body_small slds-text-color_weak">{fetchedLabel}</p>
                 </template>
             </div>
-        </lightning-card>
+        </article>
     </template>
 </template>
