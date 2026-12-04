@@ -126,7 +126,7 @@ public with sharing class Svc_EmailErrorCase {
 		}
 		Case n = new Case(
 			AccountId = c.AccountId, ContactId = c.Id, Origin = 'Automated', Status = 'New',
-			Subject = 'Email error ' + c.Email_Error_Source__c + ': ' + c.Email + ' (' + c.Account.Name + ')',
+			Subject = subject(c),
 			Description = 'The email address ' + c.Email + ' of ' + c.Name + ' failed (source: ' + c.Email_Error_Source__c + ', reference: ' + c.Email_Error_Reference__c
 				+ ', first failure: ' + c.Email_Error_Date__c.format('yyyy-MM-dd HH:mm') + ').' + (String.isBlank(detail) ? '' : '\n\n' + detail),
 			Classification_Type__c = 'Invoicing', Classification_Sub_Type__c = 'Email', Classification_Reason__c = 'Delivery Failure',
@@ -188,5 +188,14 @@ public with sharing class Svc_EmailErrorCase {
 			queueCache.put(r, g.isEmpty() ? UserInfo.getUserId() : g[0].Id);
 		}
 		return queueCache.get(r);
+	}
+
+	// 'Email error <source>: <email> (<account>)', or '(<account> - <contact>)' when the contact name differs from the account name
+	@TestVisible private static String subject(Contact c) {
+		String who = c.Account.Name;
+		if (String.isNotBlank(c.Name) && c.Name != c.Account.Name) {
+			who += ' - ' + c.Name;
+		}
+		return ('Email error ' + c.Email_Error_Source__c + ': ' + c.Email + ' (' + who + ')').abbreviate(255);
 	}
 }

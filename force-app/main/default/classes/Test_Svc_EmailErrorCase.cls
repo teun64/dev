@@ -29,6 +29,18 @@ private class Test_Svc_EmailErrorCase {
 	}
 
 	@IsTest
+	static void test_subjectAddsContactNameOnlyWhenItDiffersFromTheAccount() {
+		Contact c = makeContact('Subject', Datetime.now().addDays(-1));
+		Id k = Svc_EmailErrorCase.ensureCase(c.Id, 'NL26900001', null, '1');
+		String s = reload(k).Subject;
+		System.assert(s.startsWith('Email error Invoice: subject@example.com.invalid (Mail error account Subject - Mail Subject)'), s);
+		Contact same = [SELECT Id, Name, Email, Email_Error_Source__c, Account.Name FROM Contact WHERE Id = :c.Id];
+		update new Account(Id = [SELECT AccountId FROM Contact WHERE Id = :c.Id].AccountId, Name = 'Mail Subject');
+		same = [SELECT Id, Name, Email, Email_Error_Source__c, Account.Name FROM Contact WHERE Id = :c.Id];
+		System.assertEquals('Email error Invoice: subject@example.com.invalid (Mail Subject)', Svc_EmailErrorCase.subject(same));
+	}
+
+	@IsTest
 	static void test_closedCaseIsReopenedWhenTheSameAddressFailsAgain() {
 		Contact c = makeContact('Reopen', Datetime.now().addDays(-1));
 		Id first = Svc_EmailErrorCase.ensureCase(c.Id, 'NL26900001', null, '1');
