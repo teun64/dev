@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>Ctrl_FinancialOpenItems</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>cp_miFinancialOpenItems</name>
+    </customPermissions>
+    <description>Live open items (outstanding invoices) of an account from the financial system on the Account page, without an Exact licence. Includes principal access to the TM credentials (NL, DE, UK); add RO principals when FinSys_RO__c is used.</description>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>ec_FinSysTM_NL-np_FinSysTM_NL</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>ec_FinSysTM_DE-np_FinSysTM_DE</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>ec_FinSysTM_UK-np_FinSysTM_UK</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>miFinancialOpenItems (ps)</label>
+</PermissionSet>

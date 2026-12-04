@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FinSys_RO__c</fullName>
+    <description>Named Credential of the read-only (RO) lookups of this entity: live open items of an account in the financial system (Util_FinancialSystemReceivables). Blank: the Tailor Made (TM) credential is used, and so its API limit. Fill it to give the lookups an own Exact app (own API limit) without code changes.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Named Credential for read-only lookups (open items). Blank: the Tailor Made (TM) credential is used.</inlineHelpText>
+    <label>FinSys Credential Read Only (RO)</label>
+    <length>80</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+</CustomField>

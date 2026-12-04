@@ -35,7 +35,7 @@ public without sharing class Util_FinancialSystem {
 	 * and the other callers, on the administration's credential. FINALIZE: Batch_FinancialSystemFinalizeInvoices, on its own
 	 * credential stored on the Business Entity (own Exact app = own API limit).
 	 */
-	public enum CredentialPurpose { SYNC, FINALIZE }
+	public enum CredentialPurpose { SYNC, FINALIZE, READ }
 
 	@TestVisible
 	private static Map<String, Business_Entities__c> entitiesByReseller;
@@ -45,7 +45,7 @@ public without sharing class Util_FinancialSystem {
 		if (Util_FinancialSystem.entitiesByReseller == null) {
 			Util_FinancialSystem.entitiesByReseller = new Map<String, Business_Entities__c>();
 			for (Business_Entities__c e : [
-					SELECT Id, Reseller__c, FinSys_TM__c, FinSys_FI__c, FinSysAccountManagerDefault__c,
+					SELECT Id, Reseller__c, FinSys_TM__c, FinSys_FI__c, FinSys_RO__c, FinSysAccountManagerDefault__c,
 						FinalizeDailyLimit__c, FinalizeRateLimitMaxPercentage__c, FinalizeRateLimitRemaining__c, FinalizeRateLimitResetOn__c,
 						SyncDailyLimit__c, SyncRateLimitMaxPercentage__c, SyncRateLimitRemaining__c, SyncRateLimitResetOn__c
 					FROM Business_Entities__c WITH SYSTEM_MODE]) {
@@ -66,6 +66,13 @@ public without sharing class Util_FinancialSystem {
 		if (purpose == CredentialPurpose.FINALIZE) {
 			String nc = Util_FinancialSystem.getEntity(admin.Reseller__c)?.FinSys_FI__c;
 			return String.isBlank(nc) ? null : nc.trim();
+		}
+		// READ: the Business Entity's own read-only credential (FinSys_RO__c) when filled, else the SYNC credential below (shared Exact app and limit)
+		if (purpose == CredentialPurpose.READ) {
+			String ro = Util_FinancialSystem.getEntity(admin.Reseller__c)?.FinSys_RO__c;
+			if (String.isNotBlank(ro)) {
+				return ro.trim();
+			}
 		}
 		// SYNC: the Business Entity's own credential (FinSys_TM__c), else the administration's
 		String tm = Util_FinancialSystem.getEntity(admin.Reseller__c)?.FinSys_TM__c;
@@ -446,7 +453,14 @@ public without sharing class Util_FinancialSystem {
 			Decimal storedRemaining = admin.FinancialRateLimitRemaining__c;
 			Datetime storedReset = admin.FinancialRateLimitResetOn__c;
 			Business_Entities__c entity = Util_FinancialSystem.getEntity(admin.Reseller__c);
-			if (purpose == CredentialPurpose.FINALIZE) {
+			if (purpose == CredentialPurpose.READ && entity != null && String.isNotBlank(entity.FinSys_RO__c)) {
+				// own read-only Exact app = own limit; its state is not stored (only kept for this transaction), so nothing is written to the administration
+				this.ownerId = null;
+				storedLimit = null;
+				storedMax = null;
+				storedRemaining = null;
+				storedReset = null;
+			} else if (purpose == CredentialPurpose.FINALIZE) {
 				this.entityId = entity?.Id;
 				this.onEntity = entity != null;
 				storedLimit = entity?.FinalizeDailyLimit__c;

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>See the live open items (outstanding invoices) of an account from the financial system (Exact) on the Account page, without an Exact login. Granted by ps_miFinancialOpenItems.</description>
+    <isLicensed>false</isLicensed>
+    <label>miFinancialOpenItems (cp)</label>
+</CustomPermission>

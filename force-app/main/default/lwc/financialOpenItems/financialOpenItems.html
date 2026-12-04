@@ -1,0 +1,42 @@
+<template>
+    <template lwc:if={allowed}>
+        <lightning-card title="Open items (financial system)" icon-name="standard:contract">
+            <div slot="actions">
+                <lightning-button-icon icon-name="utility:refresh" variant="border-filled" alternative-text="Refresh" title="Read again from the financial system" onclick={handleRefresh} disabled={loading}></lightning-button-icon>
+            </div>
+            <div class="slds-var-p-horizontal_medium slds-var-p-bottom_small">
+                <template lwc:if={loading}>
+                    <lightning-spinner alternative-text="Reading the financial system" size="small"></lightning-spinner>
+                    <p class="slds-text-color_weak">Reading the financial system...</p>
+                </template>
+                <template lwc:elseif={error}>
+                    <p class="slds-text-color_error">{error}</p>
+                </template>
+                <template lwc:elseif={result}>
+                    <p><span class={badgeClass}>{summary}</span></p>
+                    <template lwc:if={infoMessage}>
+                        <p class="slds-var-m-top_x-small slds-text-color_weak">{infoMessage}</p>
+                    </template>
+                    <template lwc:if={hasItems}>
+                        <div class="slds-var-m-top_x-small">
+                            <lightning-button variant="base" label={toggleLabel} onclick={handleToggle}></lightning-button>
+                            <template lwc:if={result.exactUrl}>
+                                <span class="slds-var-m-horizontal_x-small">|</span>
+                                <a href={result.exactUrl} target="_blank" rel="noopener noreferrer">Open in Exact</a>
+                            </template>
+                        </div>
+                        <template lwc:if={expanded}>
+                            <div class="slds-var-m-top_x-small">
+                                <lightning-datatable key-field="key" data={rows} columns={columns} hide-checkbox-column></lightning-datatable>
+                                <template lwc:if={result.truncated}>
+                                    <p class="slds-text-color_weak">More open items exist than shown (first {result.count}).</p>
+                                </template>
+                            </div>
+                        </template>
+                    </template>
+                    <p class="slds-var-m-top_x-small slds-text-body_small slds-text-color_weak">{fetchedLabel}</p>
+                </template>
+            </div>
+        </lightning-card>
+    </template>
+</template>
