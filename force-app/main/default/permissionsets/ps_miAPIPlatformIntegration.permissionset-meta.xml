@@ -10522,11 +10522,6 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>false</editable>
-        <field>Subscription25__Debtor_Number__c.Financial_Account_Link__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
         <editable>true</editable>
         <field>Subscription25__Debtor_Number__c.Subscription25__Composite_Key__c</field>
         <readable>true</readable>
