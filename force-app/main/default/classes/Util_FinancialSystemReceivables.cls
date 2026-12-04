@@ -124,7 +124,9 @@ public without sharing class Util_FinancialSystemReceivables {
 			}
 			res.truncated = d.get('__next') != null;
 		} else if (parsed instanceof List<Object>) {
+			// what Exact returns through doRequest (the paging link is stripped): a full page means there may be more
 			rows = (List<Object>) parsed;
+			res.truncated = rows.size() >= MAX_ITEMS;
 		}
 		Date today = System.today();
 		for (Object o : rows) {

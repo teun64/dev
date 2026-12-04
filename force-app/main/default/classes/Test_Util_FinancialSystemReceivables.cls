@@ -100,6 +100,47 @@ private class Test_Util_FinancialSystemReceivables {
 	}
 
 	@IsTest
+	static void realExactPayload_plainListWithCreditRow() {
+		// shape returned by Exact on 2026-12-04 (dev division): a plain list, /Date()/ dates, a credit as negative row
+		Account a = acct('acc-guid-1');
+		ReceivablesSim sim = new ReceivablesSim();
+		sim.body = '[{"EntryNumber":25600001,"YourRef":null,"InvoiceDate":"/Date(1761091200000)/","InvoiceNumber":25600001,"AmountInTransit":0,"JournalCode":"60","AccountName":"X","AccountId":"f5bd3236-3324-493c-8f8c-782534a2bdaa","CurrencyCode":"EUR","Amount":9.38,"DueDate":"/Date(1761782400000)/","Description":"/","Id":"00000000-0000-0000-0000-000000000000","HID":"1682311"},'
+			+ '{"EntryNumber":25600002,"YourRef":null,"InvoiceDate":"/Date(1761091200000)/","InvoiceNumber":25600002,"AmountInTransit":0,"JournalCode":"60","AccountName":"X","AccountId":"f5bd3236-3324-493c-8f8c-782534a2bdaa","CurrencyCode":"EUR","Amount":-9.38,"DueDate":"/Date(1761782400000)/","Description":"/","Id":"00000000-0000-0000-0000-000000000000","HID":"1682312"}]';
+		Test.setMock(HttpCalloutMock.class, sim);
+
+		Test.startTest();
+		Util_FinancialSystemReceivables.OpenItems r = Util_FinancialSystemReceivables.getOpenItems(a.Id);
+		Test.stopTest();
+
+		System.assertEquals('OK', r.status, '' + r.message);
+		System.assertEquals(2, r.count);
+		System.assertEquals(0, r.total, 'invoice and credit net out');
+		System.assertEquals(Date.newInstance(2025, 10, 22), r.items[0].invoiceDate);
+		System.assertEquals(Date.newInstance(2025, 10, 30), r.items[0].dueDate);
+		System.assertEquals(false, r.truncated);
+		System.assertEquals('25600001', r.items[0].invoiceNumber);
+	}
+
+	@IsTest
+	static void fullPage_marksTruncated() {
+		Account a = acct('acc-guid-1');
+		ReceivablesSim sim = new ReceivablesSim();
+		List<String> rows = new List<String>();
+		for (Integer i = 0; i < Util_FinancialSystemReceivables.MAX_ITEMS; i++) {
+			rows.add('{"EntryNumber":' + i + ',"InvoiceNumber":' + i + ',"Amount":1,"CurrencyCode":"EUR","DueDate":"' + exactDate(5) + '"}');
+		}
+		sim.body = '[' + String.join(rows, ',') + ']';
+		Test.setMock(HttpCalloutMock.class, sim);
+
+		Test.startTest();
+		Util_FinancialSystemReceivables.OpenItems r = Util_FinancialSystemReceivables.getOpenItems(a.Id);
+		Test.stopTest();
+
+		System.assertEquals(true, r.truncated);
+		System.assertEquals(Util_FinancialSystemReceivables.MAX_ITEMS, r.count);
+	}
+
+	@IsTest
 	static void forbidden_friendlyError() {
 		Account a = acct('acc-guid-1');
 		ReceivablesSim sim = new ReceivablesSim();
