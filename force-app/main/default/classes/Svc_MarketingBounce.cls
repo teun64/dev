@@ -15,6 +15,8 @@ public with sharing class Svc_MarketingBounce {
 		public String address;
 		public Id campaignId;
 		public String reference;
+		// every bounce of this contact in the period (one per row), the other fields are the worst one
+		public List<Bounce> all = new List<Bounce>();
 	}
 
 	// tests: rows with the keys individualId, bounceType, address, time (Datetime), optional campaignId, reference
@@ -44,6 +46,7 @@ public with sharing class Svc_MarketingBounce {
 			}
 		}
 		Map<Id, Bounce> result = new Map<Id, Bounce>();
+		Map<Id, List<Bounce>> allOf = new Map<Id, List<Bounce>>();
 		for (Map<String, Object> r : rows) {
 			String ind = (String) r.get('individualId');
 			if (String.isBlank(ind)) {
@@ -61,11 +64,18 @@ public with sharing class Svc_MarketingBounce {
 			b.address = (String) r.get('address');
 			b.campaignId = (Id) r.get('campaignId');
 			b.reference = (String) r.get('reference');
+			if (!allOf.containsKey(contactId)) {
+				allOf.put(contactId, new List<Bounce>());
+			}
+			allOf.get(contactId).add(b);
 			Bounce old = result.get(contactId);
 			if (old == null || rank(b.bounceType) < rank(old.bounceType)
 				|| (rank(b.bounceType) == rank(old.bounceType) && b.bounceTime > old.bounceTime)) {
 				result.put(contactId, b);
 			}
+		}
+		for (Id cid : result.keySet()) {
+			result.get(cid).all = allOf.get(cid);
 		}
 		return result;
 	}

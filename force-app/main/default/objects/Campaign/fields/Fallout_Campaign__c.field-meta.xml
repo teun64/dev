@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fallout_Campaign__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The Fallout campaign that collects the bounced members of this campaign (filled by Svc_CampaignFallout, can be renamed freely).</description>
+    <externalId>false</externalId>
+    <label>Fallout Campaign</label>
+    <referenceTo>Campaign</referenceTo>
+    <relationshipLabel>Fallout of</relationshipLabel>
+    <relationshipName>Fallout_Of</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Collect_Fallout__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Main campaign: when on, contacts of this campaign (and its child campaigns) whose mail bounced are added to a "- Fallout" campaign in the same structure (Batch_MarketingBounceSync, Svc_CampaignFallout).</description>
+    <externalId>false</externalId>
+    <inlineHelpText>On = bounced members of this campaign and its child campaigns are collected in a "- Fallout" campaign with the same structure.</inlineHelpText>
+    <label>Collect Fallout</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

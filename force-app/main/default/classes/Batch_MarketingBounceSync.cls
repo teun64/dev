@@ -17,6 +17,8 @@ global class Batch_MarketingBounceSync extends Subscription25.Job_AbstractBatch2
 	private List<String> errors = new List<String>();
 
 	private String dispatcher;
+	private Integer lookbackDays = Svc_MarketingBounce.LOOKBACK_DAYS;
+	private Integer fallout = 0;
 
 	public void setDispatcher(String dispatcher) {
 		this.dispatcher = dispatcher;
@@ -26,12 +28,18 @@ global class Batch_MarketingBounceSync extends Subscription25.Job_AbstractBatch2
 		super('Batch_MarketingBounceSync');
 	}
 
+	// manual backfill: new Batch_MarketingBounceSync(45) looks back 45 days instead of 3
+	global Batch_MarketingBounceSync(Integer lookbackDays) {
+		this();
+		this.lookbackDays = lookbackDays;
+	}
+
 	public override Integer getBatchSize() {
 		return 100;
 	}
 
 	public override Database.QueryLocator startBatch(Database.BatchableContext bc) {
-		bounces = Svc_MarketingBounce.fetchBounces(Datetime.now().addDays(-Svc_MarketingBounce.LOOKBACK_DAYS));
+		bounces = Svc_MarketingBounce.fetchBounces(Datetime.now().addDays(-lookbackDays));
 		Set<Id> ids = bounces.keySet();
 		return Database.getQueryLocatorWithBinds(
 			'SELECT Id, Email, Email_Error_Source__c, Email_Error_Type__c, Email_Error_Address__c, Email_Encrypted__c, Unique_Key__c FROM Contact WHERE Id IN :ids',
@@ -41,7 +49,14 @@ global class Batch_MarketingBounceSync extends Subscription25.Job_AbstractBatch2
 	public override void executeBatch(Database.BatchableContext bc, List<SObject> scope) {
 		List<Contact> bulkRows = new List<Contact>();
 		List<Contact> singly = new List<Contact>();
+		List<Svc_MarketingBounce.Bounce> toCollect = new List<Svc_MarketingBounce.Bounce>();
 		for (Contact c : (List<Contact>) scope) {
+			// fallout: every bounce whose address is still the current address of the contact
+			for (Svc_MarketingBounce.Bounce b : bounces.get(c.Id).all) {
+				if (String.isNotBlank(c.Email) && String.isNotBlank(b.address) && c.Email.toLowerCase() == b.address.toLowerCase()) {
+					toCollect.add(b);
+				}
+			}
 			Contact upd = Svc_MarketingBounce.apply(c, bounces.get(c.Id));
 			if (upd == null) {
 				continue;
@@ -56,6 +71,7 @@ global class Batch_MarketingBounceSync extends Subscription25.Job_AbstractBatch2
 		for (Contact upd : singly) {
 			save(new List<Contact>{ upd }, true);
 		}
+		fallout += Svc_CampaignFallout.collect(toCollect);
 	}
 
 	private void save(List<Contact> toUpdate, Boolean flag) {
@@ -88,7 +104,7 @@ global class Batch_MarketingBounceSync extends Subscription25.Job_AbstractBatch2
 			save(new List<Contact>{ new Contact(Id = c.Id, Email_Error_Source__c = null, Email_Error_Type__c = null, Email_Error_Date__c = null, Email_Error_Address__c = null, Email_Error_Reference__c = null, Email_Error_Campaign__c = null, Email_Error_Invoice__c = null, Email_Error_Case__c = null) }, false);
 		}
 		Svc_EmailErrorCase.closeFor(clearedIds);
-		System.debug(LoggingLevel.INFO, 'Batch_MarketingBounceSync: flagged ' + flagged + ', cleared ' + cleared + ', failed ' + failed + ' ' + errors);
+		System.debug(LoggingLevel.INFO, 'Batch_MarketingBounceSync: flagged ' + flagged + ', fallout ' + fallout + ', cleared ' + cleared + ', failed ' + failed + ' ' + errors);
 		Util_JobDispatcher.startNext(this.dispatcher, 'Batch_MarketingBounceSync');
 	}
 }
