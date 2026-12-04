@@ -4736,6 +4736,12 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentName>c:financialOpenItems</componentName>
+                <identifier>c_financialOpenItems</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
                 <componentName>stripeMandateView</componentName>
                 <identifier>c_stripeMandateView1</identifier>
                 <visibilityRule>
@@ -5321,12 +5327,6 @@
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentName>c:financialOpenItems</componentName>
-                <identifier>c_financialOpenItems</identifier>
-            </componentInstance>
-        </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
