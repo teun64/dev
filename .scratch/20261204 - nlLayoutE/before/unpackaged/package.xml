@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Payment_Setting.ps_1_E3</members>
+        <members>Payment_Setting.ps_1_E4</members>
+        <members>Payment_Setting.ps_1_E8</members>
+        <name>CustomMetadata</name>
+    </types>
+    <version>68.0</version>
+</Package>

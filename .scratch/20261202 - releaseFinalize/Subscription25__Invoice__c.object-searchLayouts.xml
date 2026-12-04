@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <enableActivities>true</enableActivities>
     <deploymentStatus>Deployed</deploymentStatus>
     <label>Invoice</label>
     <nameField>
@@ -10,6 +11,9 @@
     </nameField>
     <pluralLabel>Invoices</pluralLabel>
     <searchLayouts>
+        <excludedStandardButtons>ChangeOwner</excludedStandardButtons>
+        <excludedStandardButtons>Import</excludedStandardButtons>
+        <excludedStandardButtons>PrintableListView</excludedStandardButtons>
         <listViewButtons>btnReleaseFinalize</listViewButtons>
         <searchResultsAdditionalFields>Subscription25__Invoice_Number__c</searchResultsAdditionalFields>
         <searchResultsAdditionalFields>Subscription25__Invoice_Date__c</searchResultsAdditionalFields>
