@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Financial_Account_Link__c</fullName>
+    <description>Direct link to the account card, requires a valid login to the financial system.</description>
+    <externalId>false</externalId>
+    <formula>IF(OR(ISBLANK(Subscription25__Account__r.FinancialIdAccount__c), ISBLANK( Subscription25__Administration__c), ISBLANK( Subscription25__Administration__r.Subscription25__Twinfield_Company_Code__c ), ISBLANK( Subscription25__Administration__r.Administration_URL__c )),&apos;&apos;, HYPERLINK( Subscription25__Administration__r.Administration_URL__c + &apos;/docs/CRMAccountCard.aspx?BCAction=1&amp;AccountID={&apos; + TRIM(Subscription25__Account__r.FinancialIdAccount__c) + &apos;}&amp;_Division_=&apos; + TRIM(Subscription25__Administration__r.Subscription25__Twinfield_Company_Code__c) , TRIM(&apos;Open Relation &apos; + BLANKVALUE( Subscription25__Debtor_Number__c , &apos;&apos;)) , &quot;_BLANK&quot;))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Direct link to the account card, requires a valid login to the financial system.</inlineHelpText>
+    <label>Financial Account (Link To)</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
