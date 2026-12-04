@@ -1,0 +1,5 @@
+/* the table fills the card edge to edge (no negative margins): the card clips anything that would stick out */
+.table-wrap {
+    overflow: hidden;
+    border-top: 1px solid #e5e5e5;
+}
