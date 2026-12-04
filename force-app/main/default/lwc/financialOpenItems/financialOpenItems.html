@@ -38,7 +38,7 @@
                             </template>
                         </div>
                         <template lwc:if={expanded}>
-                            <div class="slds-var-m-top_x-small">
+                            <div class="slds-var-m-top_x-small" style="margin-left: -1rem; margin-right: -1rem;">
                                 <lightning-datatable key-field="key" data={rows} columns={columns} hide-checkbox-column></lightning-datatable>
                                 <template lwc:if={result.truncated}>
                                     <p class="slds-text-color_weak">More open items exist than shown (first {result.count}).</p>
