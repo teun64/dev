@@ -436,21 +436,14 @@
             <name>dec_01_Sync_to_Exact_No</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>rDebtorNumber</leftValueReference>
+                <leftValueReference>dgr_01_Opportunity.Account.FinancialDebtorNumber__c</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>rDebtorNumber.Subscription25__Debtor_Number__c</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>rDebtorNumber.Subscription25__Debtor_Number__c</leftValueReference>
+                <leftValueReference>dgr_01_Opportunity.Account.FinancialDebtorNumber__c</leftValueReference>
                 <operator>NotEqualTo</operator>
                 <rightValue>
                     <stringValue></stringValue>
@@ -574,49 +567,13 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
-        <name>dgr_01_Debtor_Number</name>
-        <label>1. Debtor Number</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>dec_01_Sync_to_Exact</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Subscription25__Administration__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>dgr_01_Opportunity.Administration__c</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>Subscription25__Account__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>dgr_01_Opportunity.AccountId</elementReference>
-            </value>
-        </filters>
-        <object>Subscription25__Debtor_Number__c</object>
-        <outputReference>rDebtorNumber</outputReference>
-        <queriedFields>Id</queriedFields>
-        <queriedFields>Subscription25__Account__c</queriedFields>
-        <queriedFields>Subscription25__Administration__c</queriedFields>
-        <queriedFields>Subscription25__Debtor_Number__c</queriedFields>
-        <queriedFields>Exact_ID__c</queriedFields>
-        <queriedFields>Exact_Contact_ID__c</queriedFields>
-        <queriedFields>Exact_Billing_Address_ID__c</queriedFields>
-        <queriedFields>Exact_Bank_Account_ID__c</queriedFields>
-        <queriedFields>Exact_Mandate_ID__c</queriedFields>
-    </recordLookups>
-    <recordLookups>
         <name>dgr_01_Opportunity</name>
         <label>1. Opportunity</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>dgr_01_Debtor_Number</targetReference>
+            <targetReference>dec_01_Sync_to_Exact</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -827,14 +784,6 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>OrderItem</objectType>
-    </variables>
-    <variables>
-        <name>rDebtorNumber</name>
-        <dataType>SObject</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <objectType>Subscription25__Debtor_Number__c</objectType>
     </variables>
     <variables>
         <name>recordID</name>

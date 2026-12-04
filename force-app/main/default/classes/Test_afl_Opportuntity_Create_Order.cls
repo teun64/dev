@@ -14,10 +14,9 @@ private class Test_afl_Opportuntity_Create_Order {
 		Database.insert(acct, AccessLevel.SYSTEM_MODE);
 		Contact con = Test_Data.createContact(acct.Id, 'Sales', null, 'sales@createorder.test', true);
 		Subscription25__Debtor_Number__c debNr = Test_Data.createDebtorNumber(admin.Id, acct.Id, false);
-		debNr.Exact_ID__c = 'acc-guid-create';
 		Database.insert(debNr, AccessLevel.SYSTEM_MODE);
-		// the Closed Won check reads the account's own Exact id (the new sync does not fill the debtor number's Exact_ID__c)
-		Database.update(new Account(Id = acct.Id, FinancialIdAccount__c = 'acc-guid-create'), AccessLevel.SYSTEM_MODE);
+		// the Closed Won check reads the account's own debtor number and Exact id (not the debtor number object)
+		Database.update(new Account(Id = acct.Id, FinancialIdAccount__c = 'acc-guid-create', FinancialDebtorNumber__c = debNr.Subscription25__Debtor_Number__c), AccessLevel.SYSTEM_MODE);
 
 		Product2 prodET = Test_Data.createProduct('ET Tracker', 'CO.ET', '1-hw-11', 'Hardware', true);
 		Product2 prodMI = Test_Data.createProduct('MI Tracker', 'CO.MI', '1-hw-12', 'Hardware', true);

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Sync the account of a Debtor Number to the Financial System: takes the Account of the Debtor Number and runs scr_Account_FinancialSystemSync for it.</description>
+    <environments>Default</environments>
+    <interviewLabel>scr - Debtor Number - Financial System Sync {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>scr - Debtor Number - Financial System Sync</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordLookups>
+        <name>dgr_01_Debtor_Number</name>
+        <label>1. Debtor Number</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>sub_01_Account_Sync</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Subscription25__Debtor_Number__c</object>
+        <outputReference>rDebtorNumber</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Subscription25__Account__c</queriedFields>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>dgr_01_Debtor_Number</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>sub_01_Account_Sync</name>
+        <label>1. Account Sync</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <flowName>scr_Account_FinancialSystemSync</flowName>
+        <inputAssignments>
+            <name>recordId</name>
+            <value>
+                <elementReference>rDebtorNumber.Subscription25__Account__c</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>rDebtorNumber</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Subscription25__Debtor_Number__c</objectType>
+    </variables>
+</Flow>

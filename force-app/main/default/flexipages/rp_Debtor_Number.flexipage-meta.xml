@@ -13,7 +13,7 @@
                             <value>Delete</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>Subscription25__Debtor_Number__c.act_Sync_to_Exact</value>
+                            <value>Subscription25__Debtor_Number__c.actFinancialSystemSync</value>
                         </valueListItems>
                         <valueListItems>
                             <value>Clone</value>
