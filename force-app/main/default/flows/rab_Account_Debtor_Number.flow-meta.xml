@@ -40,41 +40,6 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
-            <assignToReference>rDebtorNumber.Exact_ID__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>fExactId</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>rDebtorNumber.Exact_Contact_ID__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>fExactContactId</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>rDebtorNumber.Exact_Invoice_Address_ID__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>fExactInvoiceAddressId</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>rDebtorNumber.Exact_Bank_Account_ID__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>fExactBankAccountId</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>rDebtorNumber.Exact_Mandate_ID__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>fExactMandateId</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
             <assignToReference>rDebtorNumber.Subscription25__Debtor_Number__c</assignToReference>
             <operator>Assign</operator>
             <value>
@@ -207,8 +172,7 @@
 Keeps the one Subscription25 Debtor Number of the account (composite key = Account Id + Administration Id) in line with the Account:
 - the administration follows the financial entity (Reseller_Name__c; reseller 3 = administration 1). Debtor numbers of another administration are deleted: only one record per account is allowed (Subscription25 always takes the first one).
 - Subscription25__Debtor_Number__c = Account.FinancialDebtorNumber__c.
-- Exact ids are taken over from the Account when the debtor number has none yet, or when the Account value changed in the same save: Exact_ID__c = FinancialIdAccount__c, Exact_Invoice_Address_ID__c = FinancialIdInvoiceAddress__c, Exact_Bank_Account_ID__c = FinancialIdBankAccount__c, Exact_Mandate_ID__c = FinancialIdBankMandate__c.
-- NOTE: Exact_Contact_ID__c = FinancialIdContact__c of the AccountContactRelation with the role Invoice (isInvoiceContact__c = true); taken over when empty or when the Exact account changed.
+- The Exact ids on the debtor number (Exact_*) are no longer filled: the Account (FinancialId*__c) is the only source (legacy, see the financial system runbook).
 Errors are written to Account.FinancialSyncLastError__c, so the account save (e.g. by the financial system sync) never fails on the debtor number.</description>
     <environments>Default</environments>
     <formulas>
@@ -221,31 +185,6 @@ Errors are written to Account.FinancialSyncLastError__c, so the account save (e.
         <name>fCompositeKey</name>
         <dataType>String</dataType>
         <expression>CASESAFEID({!$Record.Id}) &amp; CASESAFEID({!rAdministration.Id})</expression>
-    </formulas>
-    <formulas>
-        <name>fExactBankAccountId</name>
-        <dataType>String</dataType>
-        <expression>IF(AND(NOT(ISBLANK({!$Record.FinancialIdBankAccount__c})), OR(ISBLANK({!rDebtorNumber.Exact_Bank_Account_ID__c}), {!$Record.FinancialIdBankAccount__c} &lt;&gt; {!$Record__Prior.FinancialIdBankAccount__c})), {!$Record.FinancialIdBankAccount__c}, {!rDebtorNumber.Exact_Bank_Account_ID__c})</expression>
-    </formulas>
-    <formulas>
-        <name>fExactContactId</name>
-        <dataType>String</dataType>
-        <expression>IF(AND(NOT(ISBLANK({!rAccountContactRelation.FinancialIdContact__c})), OR(ISBLANK({!rDebtorNumber.Exact_Contact_ID__c}), {!$Record.FinancialIdAccount__c} &lt;&gt; {!$Record__Prior.FinancialIdAccount__c})), {!rAccountContactRelation.FinancialIdContact__c}, {!rDebtorNumber.Exact_Contact_ID__c})</expression>
-    </formulas>
-    <formulas>
-        <name>fExactId</name>
-        <dataType>String</dataType>
-        <expression>IF(AND(NOT(ISBLANK({!$Record.FinancialIdAccount__c})), OR(ISBLANK({!rDebtorNumber.Exact_ID__c}), {!$Record.FinancialIdAccount__c} &lt;&gt; {!$Record__Prior.FinancialIdAccount__c})), {!$Record.FinancialIdAccount__c}, {!rDebtorNumber.Exact_ID__c})</expression>
-    </formulas>
-    <formulas>
-        <name>fExactInvoiceAddressId</name>
-        <dataType>String</dataType>
-        <expression>IF(AND(NOT(ISBLANK({!$Record.FinancialIdInvoiceAddress__c})), OR(ISBLANK({!rDebtorNumber.Exact_Invoice_Address_ID__c}), {!$Record.FinancialIdInvoiceAddress__c} &lt;&gt; {!$Record__Prior.FinancialIdInvoiceAddress__c})), {!$Record.FinancialIdInvoiceAddress__c}, {!rDebtorNumber.Exact_Invoice_Address_ID__c})</expression>
-    </formulas>
-    <formulas>
-        <name>fExactMandateId</name>
-        <dataType>String</dataType>
-        <expression>IF(AND(NOT(ISBLANK({!$Record.FinancialIdBankMandate__c})), OR(ISBLANK({!rDebtorNumber.Exact_Mandate_ID__c}), {!$Record.FinancialIdBankMandate__c} &lt;&gt; {!$Record__Prior.FinancialIdBankMandate__c})), {!$Record.FinancialIdBankMandate__c}, {!rDebtorNumber.Exact_Mandate_ID__c})</expression>
     </formulas>
     <formulas>
         <name>fFaultMessage</name>
@@ -334,53 +273,13 @@ Errors are written to Account.FinancialSyncLastError__c, so the account save (e.
         <storeOutputAutomatically>false</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>dgr_02_AccountContactRelation</name>
-        <label>2. Account Contact Relation</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>lp_01_DebtorNumbers</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>AccountId</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>$Record.Id</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>isInvoiceContact__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </filters>
-        <filters>
-            <field>FinancialIdContact__c</field>
-            <operator>IsNull</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>AccountContactRelation</object>
-        <outputReference>rAccountContactRelation</outputReference>
-        <queriedFields>Id</queriedFields>
-        <queriedFields>FinancialIdContact__c</queriedFields>
-        <sortField>LastModifiedDate</sortField>
-        <sortOrder>Desc</sortOrder>
-        <storeOutputAutomatically>false</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
         <name>dgr_02_DebtorNumbers</name>
         <label>2. Debtor Numbers</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>dgr_02_AccountContactRelation</targetReference>
+            <targetReference>lp_01_DebtorNumbers</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -396,11 +295,6 @@ Errors are written to Account.FinancialSyncLastError__c, so the account save (e.
         <queriedFields>Id</queriedFields>
         <queriedFields>Subscription25__Administration__c</queriedFields>
         <queriedFields>Subscription25__Debtor_Number__c</queriedFields>
-        <queriedFields>Exact_ID__c</queriedFields>
-        <queriedFields>Exact_Contact_ID__c</queriedFields>
-        <queriedFields>Exact_Invoice_Address_ID__c</queriedFields>
-        <queriedFields>Exact_Bank_Account_ID__c</queriedFields>
-        <queriedFields>Exact_Mandate_ID__c</queriedFields>
         <storeOutputAutomatically>false</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
@@ -453,14 +347,6 @@ ISCHANGED({!$Record.Reseller_Name__c})
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
-    <variables>
-        <name>rAccountContactRelation</name>
-        <dataType>SObject</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <objectType>AccountContactRelation</objectType>
-    </variables>
     <variables>
         <name>rAdministration</name>
         <dataType>SObject</dataType>
