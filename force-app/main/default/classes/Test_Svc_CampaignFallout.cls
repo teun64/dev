@@ -81,8 +81,9 @@ private class Test_Svc_CampaignFallout {
 		Svc_MarketingBounce.testMessages = new List<Map<String, String>>{
 			new Map<String, String>{ 'id' => 'M1', 'campaignId' => String.valueOf(a.Id), 'name' => 'm1' },
 			new Map<String, String>{ 'id' => 'M2', 'campaignId' => String.valueOf(b.Id), 'name' => 'm2' } };
+		Map<Id, Svc_MarketingBounce.Bounce> fetched = Svc_MarketingBounce.fetchBounces(Datetime.now().addDays(-7));
 		Test.startTest();
-		Database.executeBatch(new Batch_MarketingBounceSync(7), 100);
+		Database.executeBatch(new Batch_MarketingBounceSync(fetched, null), 100);
 		Test.stopTest();
 		System.assertEquals(1, [SELECT COUNT() FROM CampaignMember WHERE Campaign.Name = 'PI batch A - Fallout' AND ContactId = :multi.Id]);
 		System.assertEquals(1, [SELECT COUNT() FROM CampaignMember WHERE Campaign.Name = 'PI batch B - Fallout' AND ContactId = :multi.Id], 'a second campaign of the same contact is collected too');

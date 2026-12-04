@@ -3,6 +3,8 @@
 // since the bounce are cleared (the address is fixed). Segments exclude a contact while Email_Error_Date__c is filled (any source). An error of another source (Invoice, Service) on the same address keeps its source.
 // Runs daily as a step of the Day job dispatcher (JobDispatcherStep Day_MarketingBounceSync).
 // Needs a Subscription25__Schedulable_Class__c record (Name + Unique_Name__c = class name).
+// Two stages: the Subscription25 framework writes the job record before start, and Salesforce refuses the Data Cloud query while work is uncommitted
+// (ExternalObjectException). Stage 1 (no preloaded bounces) fetches in execute, its finish starts stage 2 with the bounces; stage 2 processes the contacts.
 // Manual run:  Database.executeBatch(new Batch_MarketingBounceSync(), 100);
 // Batch size <= 100: the "rab - Contact" flow faults on a multi-row update of Contacts with a blank Email_Encrypted__c / Unique_Key__c,
 // those are updated one at a time (like Batch_RotatePreferenceTokens).
@@ -19,6 +21,7 @@ global class Batch_MarketingBounceSync extends Subscription25.Job_AbstractBatch2
 	private String dispatcher;
 	private Integer lookbackDays = Svc_MarketingBounce.LOOKBACK_DAYS;
 	private Integer fallout = 0;
+	private Boolean preloaded = false;
 
 	public void setDispatcher(String dispatcher) {
 		this.dispatcher = dispatcher;
@@ -26,6 +29,14 @@ global class Batch_MarketingBounceSync extends Subscription25.Job_AbstractBatch2
 
 	global Batch_MarketingBounceSync() {
 		super('Batch_MarketingBounceSync');
+	}
+
+	// stage 2: the bounces are already fetched
+	@TestVisible private Batch_MarketingBounceSync(Map<Id, Svc_MarketingBounce.Bounce> loaded, String dispatcher) {
+		this();
+		this.bounces = loaded;
+		this.dispatcher = dispatcher;
+		this.preloaded = true;
 	}
 
 	// manual backfill: new Batch_MarketingBounceSync(45) looks back 45 days instead of 3
@@ -39,7 +50,10 @@ global class Batch_MarketingBounceSync extends Subscription25.Job_AbstractBatch2
 	}
 
 	public override Database.QueryLocator startBatch(Database.BatchableContext bc) {
-		bounces = Svc_MarketingBounce.fetchBounces(Datetime.now().addDays(-lookbackDays));
+		if (!preloaded) {
+			// stage 1: one dummy row, the fetch happens in execute
+			return Database.getQueryLocatorWithBinds('SELECT Id FROM User WHERE Id = :uid', new Map<String, Object>{ 'uid' => UserInfo.getUserId() }, RUNNING_MODE);
+		}
 		Set<Id> ids = bounces.keySet();
 		return Database.getQueryLocatorWithBinds(
 			'SELECT Id, Email, Email_Error_Source__c, Email_Error_Type__c, Email_Error_Address__c, Email_Encrypted__c, Unique_Key__c FROM Contact WHERE Id IN :ids',
@@ -47,6 +61,10 @@ global class Batch_MarketingBounceSync extends Subscription25.Job_AbstractBatch2
 	}
 
 	public override void executeBatch(Database.BatchableContext bc, List<SObject> scope) {
+		if (!preloaded) {
+			bounces = Svc_MarketingBounce.fetchBounces(Datetime.now().addDays(-lookbackDays));
+			return;
+		}
 		List<Contact> bulkRows = new List<Contact>();
 		List<Contact> singly = new List<Contact>();
 		List<Svc_MarketingBounce.Bounce> toCollect = new List<Svc_MarketingBounce.Bounce>();
@@ -92,6 +110,10 @@ global class Batch_MarketingBounceSync extends Subscription25.Job_AbstractBatch2
 	}
 
 	public override void finishBatch(Database.BatchableContext bc) {
+		if (!preloaded && !bounces.isEmpty()) {
+			Database.executeBatch(new Batch_MarketingBounceSync(bounces, dispatcher), getBatchSize());
+			return;
+		}
 		// clear the bounces of contacts whose address was fixed; their open follow-up case is closed
 		Set<Id> clearedIds = new Set<Id>();
 		for (Contact c : [SELECT Id, Email, Email_Error_Address__c, Email_Encrypted__c, Unique_Key__c FROM Contact

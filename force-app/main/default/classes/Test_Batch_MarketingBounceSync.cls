@@ -21,10 +21,23 @@ private class Test_Batch_MarketingBounceSync {
 		return [SELECT Id, Email, Email_Error_Source__c, Email_Error_Type__c, Email_Error_Date__c, Email_Error_Address__c FROM Contact WHERE Id = :id];
 	}
 
+	// stage 2 (a chained batch does not run in a test): the bounces are fetched here, as stage 1 does in its execute
 	private static void run() {
+		Map<Id, Svc_MarketingBounce.Bounce> fetched = Svc_MarketingBounce.fetchBounces(Datetime.now().addDays(-Svc_MarketingBounce.LOOKBACK_DAYS));
+		Test.startTest();
+		Database.executeBatch(new Batch_MarketingBounceSync(fetched, null), 100);
+		Test.stopTest();
+	}
+
+	@IsTest
+	static void test_stageOneFetchesInExecuteAndStartsStageTwo() {
+		Contact c = makeContact('Stage', 'bounce.stage@example.com');
+		Svc_MarketingBounce.testRows = new List<Map<String, Object>>{ row(c.Id, 'HARD', 'bounce.stage@example.com') };
 		Test.startTest();
 		Database.executeBatch(new Batch_MarketingBounceSync(), 100);
 		Test.stopTest();
+		System.assert([SELECT COUNT() FROM AsyncApexJob WHERE ApexClass.Name = 'Batch_MarketingBounceSync' AND JobType = 'BatchApex'] >= 1, 'stage 1 ran');
+		System.assertEquals('Marketing', reload(c.Id).Email_Error_Source__c, 'stage 2 processed the fetched bounce');
 	}
 
 	@IsTest

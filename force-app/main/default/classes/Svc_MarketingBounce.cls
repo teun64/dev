@@ -17,6 +17,18 @@ public with sharing class Svc_MarketingBounce {
 		public String reference;
 		// every bounce of this contact in the period (one per row), the other fields are the worst one
 		public List<Bounce> all = new List<Bounce>();
+
+		// copy without the list (no circular reference, so a Stateful batch can serialize it)
+		public Bounce copy() {
+			Bounce c = new Bounce();
+			c.contactId = contactId;
+			c.bounceType = bounceType;
+			c.bounceTime = bounceTime;
+			c.address = address;
+			c.campaignId = campaignId;
+			c.reference = reference;
+			return c;
+		}
 	}
 
 	// tests: rows with the keys individualId, bounceType, address, time (Datetime), optional campaignId, reference
@@ -67,7 +79,7 @@ public with sharing class Svc_MarketingBounce {
 			if (!allOf.containsKey(contactId)) {
 				allOf.put(contactId, new List<Bounce>());
 			}
-			allOf.get(contactId).add(b);
+			allOf.get(contactId).add(b.copy());
 			Bounce old = result.get(contactId);
 			if (old == null || rank(b.bounceType) < rank(old.bounceType)
 				|| (rank(b.bounceType) == rank(old.bounceType) && b.bounceTime > old.bounceTime)) {
