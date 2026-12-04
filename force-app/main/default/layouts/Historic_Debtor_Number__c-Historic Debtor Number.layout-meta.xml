@@ -156,14 +156,18 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Readonly</behavior>
-                <field>Exact_ID__c</field>
+                <field>FinancialIdAccount__c</field>
             </layoutItems>
             <layoutItems>
                 <emptySpace>true</emptySpace>
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
-                <field>Exact_Contact_ID__c</field>
+                <field>FinancialIdContactMain__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>FinancialIdContactBilling__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
@@ -174,9 +178,6 @@
                 <field>FinancialIdContactReminder__c</field>
             </layoutItems>
             <layoutItems>
-                <emptySpace>true</emptySpace>
-            </layoutItems>
-            <layoutItems>
                 <behavior>Readonly</behavior>
                 <field>FinancialIdContactShipping__c</field>
             </layoutItems>
@@ -184,11 +185,11 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Readonly</behavior>
-                <field>Exact_Billing_Address_ID__c</field>
+                <field>FinancialIdBillingAddress__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
-                <field>Exact_Invoice_Address_ID__c</field>
+                <field>FinancialIdInvoiceAddress__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
@@ -203,11 +204,11 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
-                <field>Exact_Bank_Account_ID__c</field>
+                <field>FinancialIdBankAccount__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
-                <field>Exact_Mandate_ID__c</field>
+                <field>FinancialIdBankMandate__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsTopToBottom</style>

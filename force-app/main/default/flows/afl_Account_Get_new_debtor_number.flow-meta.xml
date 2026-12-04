@@ -28,7 +28,7 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>dur_01_Account</targetReference>
+            <targetReference>dur_01_AccountContactRelations</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -95,45 +95,87 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>rHistoricalDebtorNumber.Exact_Bank_Account_ID__c</assignToReference>
+            <assignToReference>rHistoricalDebtorNumber.FinancialIdAccount__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>rDebtorNumber.Exact_Bank_Account_ID__c</elementReference>
+                <elementReference>rAccountData.FinancialIdAccount__c</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>rHistoricalDebtorNumber.Exact_Billing_Address_ID__c</assignToReference>
+            <assignToReference>rHistoricalDebtorNumber.FinancialIdBankAccount__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>rDebtorNumber.Exact_Billing_Address_ID__c</elementReference>
+                <elementReference>rAccountData.FinancialIdBankAccount__c</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>rHistoricalDebtorNumber.Exact_Invoice_Address_ID__c</assignToReference>
+            <assignToReference>rHistoricalDebtorNumber.FinancialIdBankMandate__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>rDebtorNumber.Exact_Invoice_Address_ID__c</elementReference>
+                <elementReference>rAccountData.FinancialIdBankMandate__c</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>rHistoricalDebtorNumber.Exact_Contact_ID__c</assignToReference>
+            <assignToReference>rHistoricalDebtorNumber.FinancialIdBillingAddress__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>rDebtorNumber.Exact_Contact_ID__c</elementReference>
+                <elementReference>rAccountData.FinancialIdBillingAddress__c</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>rHistoricalDebtorNumber.Exact_ID__c</assignToReference>
+            <assignToReference>rHistoricalDebtorNumber.FinancialIdInvoiceAddress__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>rDebtorNumber.Exact_ID__c</elementReference>
+                <elementReference>rAccountData.FinancialIdInvoiceAddress__c</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>rHistoricalDebtorNumber.Exact_Mandate_ID__c</assignToReference>
+            <assignToReference>rHistoricalDebtorNumber.FinancialIdShippingAddress__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>rDebtorNumber.Exact_Mandate_ID__c</elementReference>
+                <elementReference>rAccountData.FinancialIdShippingAddress__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>rHistoricalDebtorNumber.FinancialIdVisitingAddress__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>rAccountData.FinancialIdVisitingAddress__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>rHistoricalDebtorNumber.FinancialIdContactMain__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>rACRMain.FinancialIdContact__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>rHistoricalDebtorNumber.FinancialIdContactBilling__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>rACRInvoice.FinancialIdContact__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>rHistoricalDebtorNumber.FinancialIdContactShipping__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>rACRShipping.FinancialIdContact__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>rHistoricalDebtorNumber.FinancialIdContactDigital__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>rACRDigital.FinancialIdContact__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>rHistoricalDebtorNumber.FinancialIdContactReminder__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>rACRReminder.FinancialIdContact__c</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -239,6 +281,226 @@
         <inputReference>rcHistoricalDebtorNumbers</inputReference>
     </recordCreates>
     <recordLookups>
+        <name>dgr_01_Account</name>
+        <label>1. Account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>dgr_01_ACR_Main</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>rAccount.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <outputReference>rAccountData</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>FinancialIdAccount__c</queriedFields>
+        <queriedFields>FinancialIdBankAccount__c</queriedFields>
+        <queriedFields>FinancialIdBankMandate__c</queriedFields>
+        <queriedFields>FinancialIdBillingAddress__c</queriedFields>
+        <queriedFields>FinancialIdInvoiceAddress__c</queriedFields>
+        <queriedFields>FinancialIdShippingAddress__c</queriedFields>
+        <queriedFields>FinancialIdVisitingAddress__c</queriedFields>
+        <storeOutputAutomatically>false</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>dgr_01_ACR_Main</name>
+        <label>1. Account Contact Relation (Main)</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>dgr_01_ACR_Invoice</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>rAccount.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>isMainContact__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>FinancialIdContact__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>AccountContactRelation</object>
+        <outputReference>rACRMain</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>FinancialIdContact__c</queriedFields>
+        <storeOutputAutomatically>false</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>dgr_01_ACR_Invoice</name>
+        <label>1. Account Contact Relation (Invoice)</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>dgr_01_ACR_Shipping</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>rAccount.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>isInvoiceContact__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>FinancialIdContact__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>AccountContactRelation</object>
+        <outputReference>rACRInvoice</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>FinancialIdContact__c</queriedFields>
+        <storeOutputAutomatically>false</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>dgr_01_ACR_Shipping</name>
+        <label>1. Account Contact Relation (Shipping)</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>dgr_01_ACR_Digital</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>rAccount.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>isShippingContact__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>FinancialIdContact__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>AccountContactRelation</object>
+        <outputReference>rACRShipping</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>FinancialIdContact__c</queriedFields>
+        <storeOutputAutomatically>false</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>dgr_01_ACR_Digital</name>
+        <label>1. Account Contact Relation (Digital)</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>dgr_01_ACR_Reminder</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>rAccount.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>isDigitalContact__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>FinancialIdContact__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>AccountContactRelation</object>
+        <outputReference>rACRDigital</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>FinancialIdContact__c</queriedFields>
+        <storeOutputAutomatically>false</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>dgr_01_ACR_Reminder</name>
+        <label>1. Account Contact Relation (Reminder)</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>dgr_01_Debtor_Number</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>rAccount.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>isReminderContact__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>FinancialIdContact__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>AccountContactRelation</object>
+        <outputReference>rACRReminder</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>FinancialIdContact__c</queriedFields>
+        <storeOutputAutomatically>false</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>dgr_01_Debtor_Number</name>
         <label>1. Debtor Number</label>
         <locationX>0</locationX>
@@ -259,18 +521,43 @@
         <outputReference>rcDebtorNumbers</outputReference>
         <queriedFields>Id</queriedFields>
         <queriedFields>CurrencyIsoCode</queriedFields>
-        <queriedFields>Exact_Bank_Account_ID__c</queriedFields>
-        <queriedFields>Exact_Billing_Address_ID__c</queriedFields>
-        <queriedFields>Exact_Contact_ID__c</queriedFields>
-        <queriedFields>Exact_ID__c</queriedFields>
         <queriedFields>Subscription25__Account__c</queriedFields>
         <queriedFields>Subscription25__Administration__c</queriedFields>
         <queriedFields>Subscription25__Debtor_Number__c</queriedFields>
         <queriedFields>Subscription25__Invoice_Layout__c</queriedFields>
         <queriedFields>Subscription25__Revision_Number__c</queriedFields>
-        <queriedFields>Exact_Mandate_ID__c</queriedFields>
-        <queriedFields>Exact_Invoice_Address_ID__c</queriedFields>
     </recordLookups>
+    <recordUpdates>
+        <name>dur_01_AccountContactRelations</name>
+        <label>1. Account Contact Relations (clear financial system ids)</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>dur_01_Account</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>rAccount.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>FinancialIdContact__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>FinancialIdContact__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <object>AccountContactRelation</object>
+    </recordUpdates>
     <recordUpdates>
         <name>dur_01_Account</name>
         <label>1. Account</label>
@@ -300,6 +587,42 @@
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>FinancialIdBankAccount__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>FinancialIdBankMandate__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>FinancialIdBillingAddress__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>FinancialIdInvoiceAddress__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>FinancialIdShippingAddress__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>FinancialIdVisitingAddress__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>FinancialReplaceDebtorNumber__c</field>
             <value>
                 <booleanValue>true</booleanValue>
@@ -318,7 +641,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>dgr_01_Debtor_Number</targetReference>
+            <targetReference>dgr_01_Account</targetReference>
         </connector>
     </start>
     <status>Active</status>
@@ -329,6 +652,54 @@
         <isInput>true</isInput>
         <isOutput>false</isOutput>
         <objectType>Account</objectType>
+    </variables>
+    <variables>
+        <name>rAccountData</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+    <variables>
+        <name>rACRMain</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>AccountContactRelation</objectType>
+    </variables>
+    <variables>
+        <name>rACRInvoice</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>AccountContactRelation</objectType>
+    </variables>
+    <variables>
+        <name>rACRShipping</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>AccountContactRelation</objectType>
+    </variables>
+    <variables>
+        <name>rACRDigital</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>AccountContactRelation</objectType>
+    </variables>
+    <variables>
+        <name>rACRReminder</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>AccountContactRelation</objectType>
     </variables>
     <variables>
         <name>rcDebtorNumbers</name>
