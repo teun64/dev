@@ -80,6 +80,63 @@ public with sharing class Svc_CampaignFallout {
 		return added;
 	}
 
+	public static final String FALLBACK_SUFFIX = ' - Fallback';
+
+	// Fallback campaigns ("<name> - Fallback"): the mail went to the invoice contact because the Main contact bounced. A bounce here means the
+	// original contact is still unreachable: its follow-up case (or a new one) gets a comment. The original contact is already in the Fallout campaign.
+	// Members carry the original contact in Original_Contact__c. Idempotent (the nightly lookback sees a bounce several times). Max 25 per call.
+	public static Integer fallbackFailed(List<Svc_MarketingBounce.Bounce> bounces) {
+		Set<Id> ids = new Set<Id>();
+		Set<String> names = new Set<String>();
+		for (Svc_MarketingBounce.Bounce b : bounces) {
+			if (b.campaignId != null) {
+				ids.add(b.campaignId);
+			} else if (String.isNotBlank(b.reference)) {
+				names.add(b.reference);
+			}
+		}
+		if (ids.isEmpty() && names.isEmpty()) {
+			return 0;
+		}
+		Set<Id> fallbackIds = new Set<Id>();
+		Map<String, Id> fallbackByName = new Map<String, Id>();
+		for (Campaign c : [SELECT Id, Name FROM Campaign WHERE (Id IN :ids OR Name IN :names) AND Name LIKE '% - Fallback' WITH SYSTEM_MODE]) {
+			fallbackIds.add(c.Id);
+			fallbackByName.put(c.Name, c.Id);
+		}
+		if (fallbackIds.isEmpty()) {
+			return 0;
+		}
+		Map<String, Svc_MarketingBounce.Bounce> bounceOf = new Map<String, Svc_MarketingBounce.Bounce>();
+		Set<Id> contactIds = new Set<Id>();
+		for (Svc_MarketingBounce.Bounce b : bounces) {
+			Id cid = b.campaignId != null ? b.campaignId : fallbackByName.get(b.reference);
+			if (cid != null && fallbackIds.contains(cid)) {
+				bounceOf.put(cid + '|' + b.contactId, b);
+				contactIds.add(b.contactId);
+			}
+		}
+		Integer done = 0;
+		for (CampaignMember m : [SELECT CampaignId, ContactId, Contact.Name, Contact.Email, Original_Contact__c FROM CampaignMember
+				WHERE CampaignId IN :fallbackIds AND ContactId IN :contactIds AND Original_Contact__c != null WITH SYSTEM_MODE LIMIT 25]) {
+			Svc_MarketingBounce.Bounce b = bounceOf.get(m.CampaignId + '|' + m.ContactId);
+			if (b == null) {
+				continue;
+			}
+			String note = 'The Fallback mail to ' + m.Contact.Email + ' (' + m.Contact.Name + ', invoice contact) also bounced (' + b.bounceType + '). The customer is still not reached.';
+			Id caseId = Svc_EmailErrorCase.ensureCase(m.Original_Contact__c, null, note, null);
+			if (caseId == null) {
+				continue;
+			}
+			String key = 'The Fallback mail to ' + m.Contact.Email + ' %';
+			if ([SELECT COUNT() FROM CaseComment WHERE ParentId = :caseId AND CommentBody LIKE :key WITH SYSTEM_MODE] == 0) {
+				Database.insert(new CaseComment(ParentId = caseId, CommentBody = note), false, RUNNING_MODE);
+				done++;
+			}
+		}
+		return done;
+	}
+
 	// the switch sits on the main campaign: the parent, or the campaign itself when it has no parent
 	@TestVisible private static Boolean isCollecting(Campaign c) {
 		return c.ParentId != null ? c.Parent.Collect_Fallout__c == true : c.Collect_Fallout__c == true;

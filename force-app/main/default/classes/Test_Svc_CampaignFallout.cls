@@ -89,4 +89,25 @@ private class Test_Svc_CampaignFallout {
 		System.assertEquals(1, [SELECT COUNT() FROM CampaignMember WHERE Campaign.Name = 'PI batch B - Fallout' AND ContactId = :multi.Id], 'a second campaign of the same contact is collected too');
 		System.assertEquals(0, [SELECT COUNT() FROM CampaignMember WHERE Campaign.Name LIKE 'PI batch%Fallout' AND ContactId = :moved.Id], 'address changed after the bounce');
 	}
+
+	@IsTest
+	static void test_fallbackBounceCommentsTheCaseOfTheOriginalContactOnce() {
+		Account a = new Account(Name = 'Fallback account');
+		insert a;
+		Contact original = new Contact(AccountId = a.Id, LastName = 'Original', Email = 'original@example.com.invalid');
+		Contact invoice = new Contact(AccountId = a.Id, LastName = 'Invoice', Email = 'invoice@example.com.invalid');
+		insert original;
+		insert invoice;
+		update new Contact(Id = original.Id, Email_Error_Source__c = 'Marketing', Email_Error_Date__c = Datetime.now().addDays(-2), Email_Error_Address__c = original.Email, Email_Error_Reference__c = 'PI');
+		Campaign fb = new Campaign(Name = 'PI A - Fallback', Type = 'Email');
+		insert fb;
+		insert new CampaignMember(CampaignId = fb.Id, ContactId = invoice.Id, Original_Contact__c = original.Id);
+		Svc_MarketingBounce.Bounce b = bounce(invoice.Id, fb.Id);
+		System.assertEquals(1, Svc_CampaignFallout.fallbackFailed(new List<Svc_MarketingBounce.Bounce>{ b }));
+		System.assertEquals(0, Svc_CampaignFallout.fallbackFailed(new List<Svc_MarketingBounce.Bounce>{ b }), 'second night: no duplicate comment');
+		Id caseId = [SELECT Email_Error_Followup_Case__c FROM Contact WHERE Id = :original.Id].Email_Error_Followup_Case__c;
+		System.assertNotEquals(null, caseId);
+		System.assertEquals(1, [SELECT COUNT() FROM CaseComment WHERE ParentId = :caseId]);
+		System.assertEquals(0, [SELECT COUNT() FROM Campaign WHERE Name LIKE '%Fallback - Fallout']);
+	}
 }

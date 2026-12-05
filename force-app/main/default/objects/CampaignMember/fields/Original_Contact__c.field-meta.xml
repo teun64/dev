@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Original_Contact__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Fallback campaigns: the contact whose mail bounced originally (the member is the invoice contact that gets the mail instead).</description>
+    <externalId>false</externalId>
+    <label>Original Contact</label>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Fallback members</relationshipLabel>
+    <relationshipName>Fallback_Members</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

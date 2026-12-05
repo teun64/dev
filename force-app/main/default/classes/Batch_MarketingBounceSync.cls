@@ -90,6 +90,7 @@ global class Batch_MarketingBounceSync extends Subscription25.Job_AbstractBatch2
 			save(new List<Contact>{ upd }, true);
 		}
 		fallout += Svc_CampaignFallout.collect(toCollect);
+		Svc_CampaignFallout.fallbackFailed(toCollect);
 	}
 
 	private void save(List<Contact> toUpdate, Boolean flag) {
