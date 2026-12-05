@@ -335,3 +335,29 @@ Parked for after the mailing; nothing is built or changed for this.
 3. **Compensation:** for those agreements, once the list price increases, set a discount percentage that compensates the increase, so the customer keeps the agreed fixed price. Decide the formula first (for example discount = increase / new price, rounded), whether it applies to all fixed-price agreements or only those on in-scope product groups, and how it is applied (data change on Product_Discount__c or a rule in the pricing).
 4. **Check before doing it:** list the affected agreements per product group (count, accounts, current price vs new price), confirm with Sales and Finance, test in acc first, and only change prod on an explicit command.
 5. **Link with the mailing:** the segments treat fixed price as no increase and no mail. If these agreements get a discount percentage later, they would qualify for the Agreement segment, so remove or flag the fixed-price flag logic in the same change, or the mailing audience changes.
+
+## 25. Bounces, Fallout campaigns and cases for the mailing (2026-12-04/05)
+**Goal:** every contact whose price-increase mail bounced is traceable, gets one follow-up case, and the mail is resent to the invoice contact (Fallback).
+
+### 25.1 Process (live in dev + prod; acc since 12-05)
+- Marketing bounces are read from Data Cloud (`ssot__EmailEngagement__dlm` -> `ssot__BulkEmailMessage__dlm` -> Campaign) by `Batch_MarketingBounceSync` (Day step 110, lookback 3 days). The contact gets `Email_Error_*` (Source Marketing, Type, Date, Address, Reference, Campaign). First error stays; a changed address clears it and closes the case.
+- The batch has two stages: the Subscription25 framework writes its job record before start, and Salesforce then refuses the Data Cloud query (ExternalObjectException). Stage 1 fetches in execute (needs `Database.AllowsCallouts`), stage 2 processes. Manual backfill: `Database.executeBatch(new Batch_MarketingBounceSync(45), 100)`.
+- **Fallout campaigns:** on the main campaign `Collect_Fallout__c = true` (set on "20271130 - Price Increase"). Bounced members are added to "<campaign> - Fallout", same structure (parent + one child per product); link in `Campaign.Fallout_Campaign__c`, so renaming is safe. Code: `Svc_CampaignFallout`.
+- **Cases:** `Batch_FalloutCases` creates one "Email error Marketing: <email> (<account> - <contact>)" case per Fallout contact (queue Case - Invoicing (NL)), listing the missed campaigns. Reuses `Svc_EmailErrorCase.ensureCase` (one open case per contact).
+
+### 25.2 Prod run (2026-12-04/05)
+- Backfill 45 days: 643 bounced contacts found, 627 stamped Marketing; about 604 members in the Fallout structure (MiBlack 282, MiWhite 208, MiBlack-R 38, MiGreen 28, All-in-one 15, Rapportage Fiscaal 12, Live Volgen 1).
+- The two orphan campaigns (MiBlackR - Agreement, MiWhite AGREEMENT) were put under the main campaign.
+- Not collected: the 39 bounces of "MiRed to MiRedPro" (its main campaign is not switched on).
+- Cases: test on 10 (MI00448779-88), then the rest: 592 "Email error Marketing" cases in total, no stamped Fallout contact left without a case. 592 < 627 because only contacts with a Fallout membership get a case.
+- Parent campaign is still named "20271130 - Price Increase - Fallout"; rename to "2027 Price Increases - Fallout" if wanted.
+
+### 25.3 Fallback (resend to the invoice contacts), planned
+- Campaigns "2027 Price Increases - Fallback" per product, 125 members (124 invoice contacts, 2 need two mails, Rapportage Fiscaal excluded), one wave; Marketing sends (Monday 12-07).
+- Member links to the original Main contact (`CampaignMember.Original_Contact__c`, not built yet). A bounce on a Fallback mail puts the original Main contact in Fallout and gives that contact a case.
+- Candidate lists: `bounce_resend_candidates_20261203.csv`, `resend_invoice_contacts_20261203.csv`.
+
+### 25.4 Open
+- Open count: "489" earlier vs 473 (469 C + 4 E) found; unresolved.
+- Verify the first nightly Day runs (110/111) and real `EmailMessage.IsBounced`.
+- Backlog of old "Invoice delivery failure" cases in prod (886 open over 109 contacts): consolidate per contact, link invoices, close as Merged (test on 10 first).
