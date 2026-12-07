@@ -288,6 +288,30 @@ private class Test_Ctrl_PreferenceCenter {
     }
 
     @IsTest
+    static void testSave_defaultServiceRow_needsNoReason() {
+        Contact c = [SELECT Id FROM Contact LIMIT 1];
+        CommunicationPreferenceConfig__c svc = new CommunicationPreferenceConfig__c(
+            Brand__c = 'E', CommunicationType__c = 'SERVICE_NOTIFICATION', Channel__c = 'EMAIL', Category__c = 'SERVICE');
+        insert svc;
+        // Unsaved, default-on SERVICE row as getPreferences() synthesizes it (no Id)
+        CommunicationPreference__c svcRow = new CommunicationPreference__c(
+            Contact__c = c.Id, Config__c = svc.Id, IsEnabled__c = true);
+        CommunicationPreference__c promo = loadPref('PROMOTIONS');   // seeded enabled, untouched
+
+        Test.startTest();
+        Boolean thrown = false;
+        try {
+            Ctrl_PreferenceCenter.savePreferences(
+                c.Id, new List<CommunicationPreference__c>{ svcRow, promo }, null, null, null);
+        } catch (AuraHandledException e) {
+            thrown = true;
+        }
+        Test.stopTest();
+
+        System.assertEquals(false, thrown, 'A default-on SERVICE row is not an opt-in and needs no reason');
+    }
+
+    @IsTest
     static void testSave_agentOptOut_needsNoReason() {
         Contact c = [SELECT Id FROM Contact LIMIT 1];
         CommunicationPreference__c pref = loadPref('PROMOTIONS');   // seeded as enabled

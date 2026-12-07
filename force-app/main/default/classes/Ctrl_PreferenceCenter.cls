@@ -223,7 +223,11 @@ public without sharing class Ctrl_PreferenceCenter {
         Boolean hasOptIn = false;
         for (CommunicationPreference__c p : toUpsert) {
             Boolean wasOn = p.Id != null && previousValues.get(p.Id) == true;
-            if (p.IsEnabled__c == true && !wasOn) { hasOptIn = true; break; }
+            // A SERVICE row without an Id is the default-on row getPreferences() synthesizes; the
+            // screen treats it as already on and shows no reason box, so it is not an opt-in.
+            CommunicationPreferenceConfig__c cfg = configById.get(p.Config__c);
+            Boolean defaultServiceRow = p.Id == null && cfg != null && 'SERVICE'.equals(cfg.Category__c);
+            if (p.IsEnabled__c == true && !wasOn && !defaultServiceRow) { hasOptIn = true; break; }
         }
         if (requireOptInReason == true && hasOptIn && (reason == null || reason.length() < 5)) {
             throw new AuraHandledException(
