@@ -352,7 +352,10 @@ Parked for after the mailing; nothing is built or changed for this.
 - Cases: test on 10 (MI00448779-88), then the rest: 592 "Email error Marketing" cases in total, no stamped Fallout contact left without a case. 592 < 627 because only contacts with a Fallout membership get a case.
 - Parent campaign is still named "20271130 - Price Increase - Fallout"; rename to "2027 Price Increases - Fallout" if wanted.
 
-### 25.3 Fallback (resend to the invoice contacts), planned
+### 25.3 Fallback (resend to the invoice contacts), LIVE in prod 2026-12-07
+- Built: `CampaignMember.Original_Contact__c` (field + FLS), `Svc_CampaignFallout.fallbackFailed` (called from `Batch_MarketingBounceSync`): a bounce on a "<name> - Fallback" campaign comments the follow-up case of the original contact (once, idempotent). The original contact is already in Fallout from its first bounce.
+- Loaded in prod: parent "2027 Price Increases - Fallback" (701Tx000014qo17IAA), 10 children "<original campaign> - Fallback", 125 members, 0 failed. MiBlack 45, MiWhite 35, MiGreen 16, MiBlack-R 12, All-in-one 6, MiBlack - Agreement 4, MiWhite AGREEMENT 3, MiBlackR - Agreement 2, MiOrangeR - Agreement 1, MiYellow 1. Rapportage Fiscaal skipped. Script: scratchpad `fb_load.apex` (not committed).
+- Marketing builds and sends the mails (Monday 12-07). Original plan below:
 - Campaigns "2027 Price Increases - Fallback" per product, 125 members (124 invoice contacts, 2 need two mails, Rapportage Fiscaal excluded), one wave; Marketing sends (Monday 12-07).
 - Member links to the original Main contact (`CampaignMember.Original_Contact__c`, not built yet). A bounce on a Fallback mail puts the original Main contact in Fallout and gives that contact a case.
 - Candidate lists: `bounce_resend_candidates_20261203.csv`, `resend_invoice_contacts_20261203.csv`.
@@ -360,4 +363,4 @@ Parked for after the mailing; nothing is built or changed for this.
 ### 25.4 Open
 - Open count: "489" earlier vs 473 (469 C + 4 E) found; unresolved.
 - Verify the first nightly Day runs (110/111) and real `EmailMessage.IsBounced`.
-- Backlog of old "Invoice delivery failure" cases in prod (886 open over 109 contacts): consolidate per contact, link invoices, close as Merged (test on 10 first).
+- Backlog of old "Invoice delivery failure" cases in prod: DONE 2026-12-07 (test on 10, then the rest of the 109 contacts): 91 cases kept (renamed "Email error Invoice: ...", contact stamped Invoice + follow-up case), 683 merged (status Merged + comment), 112 solved (address no longer bounces), 1,165 error invoices linked via Email_Failure_Case__c. 0 old-subject cases left open. Not covered: 155 contacts with ERROR invoices but no old case (get a case on the next failure). Script: scratchpad `backlog/consolidate.apex`.
