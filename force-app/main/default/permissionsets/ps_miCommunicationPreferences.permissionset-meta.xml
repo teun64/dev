@@ -189,6 +189,10 @@
         <field>Contact.Preference_Token_Key__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>SCR_Marketing_Preferences</flow>
+    </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>miCommunicationPreferences (ps)</label>
     <objectPermissions>
