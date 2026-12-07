@@ -194,12 +194,19 @@ private class Test_Util_FinancialSystemReceivables {
 	static void controller_requiresCustomPermission() {
 		Account a = acct('acc-guid-1');
 		Test.setMock(HttpCalloutMock.class, new ReceivablesSim());
-		System.assertEquals(false, Ctrl_FinancialOpenItems.hasAccess());
-		try {
-			Ctrl_FinancialOpenItems.getOpenItems(a.Id);
-			System.assert(false, 'expected AuraHandledException');
-		} catch (AuraHandledException e) {
-			System.assert(e.getMessage().contains('do not have access') || e.getMessage().length() > 0);
+		// a user without the permission set (the running user may hold it)
+		User nobody = new User(Alias = 'noitems', Email = 'noitems@example.invalid', Username = 'noitems' + System.now().getTime() + '@example.invalid',
+			LastName = 'NoItems', ProfileId = [SELECT Id FROM Profile WHERE Name = 'Standard User' LIMIT 1].Id, TimeZoneSidKey = 'Europe/Amsterdam',
+			LocaleSidKey = 'en_US', EmailEncodingKey = 'UTF-8', LanguageLocaleKey = 'en_US');
+		insert nobody;
+		System.runAs(nobody) {
+			System.assertEquals(false, Ctrl_FinancialOpenItems.hasAccess());
+			try {
+				Ctrl_FinancialOpenItems.getOpenItems(a.Id);
+				System.assert(false, 'expected AuraHandledException');
+			} catch (AuraHandledException e) {
+				System.assert(e.getMessage().length() > 0); // AuraHandledException.getMessage() is generic
+			}
 		}
 	}
 
@@ -219,6 +226,13 @@ private class Test_Util_FinancialSystemReceivables {
 			System.assertEquals(true, Ctrl_FinancialOpenItems.hasAccess());
 			Util_FinancialSystemReceivables.OpenItems r = Ctrl_FinancialOpenItems.getOpenItems(a.Id);
 			System.assertEquals('OK', r.status, '' + r.message);
+			// unknown account: the user cannot see it
+			try {
+				Ctrl_FinancialOpenItems.getOpenItems(Account.SObjectType.getDescribe().getKeyPrefix() + '000000000000');
+				System.assert(false, 'expected AuraHandledException');
+			} catch (AuraHandledException e) {
+				System.assert(e.getMessage().length() > 0);
+			}
 		}
 		Test.stopTest();
 	}
