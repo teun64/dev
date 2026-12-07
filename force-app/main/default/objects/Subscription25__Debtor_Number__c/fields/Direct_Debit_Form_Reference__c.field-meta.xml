@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Direct_Debit_Form_Reference__c</fullName>
+    <description>The mandate reference-number: prefix of the administration, debtor number of the Account (FinancialDebtorNumber__c; the debtor number record's own number when the Account has none) and the form version of the Account</description>
+    <externalId>false</externalId>
+    <formula>LEFT(BLANKVALUE(Subscription25__Administration__r.Subscription25__Invoice_Number_Prefix__c,&apos;ZZ&apos;),2) + &apos;-&apos; + BLANKVALUE(Subscription25__Account__r.FinancialDebtorNumber__c, Subscription25__Debtor_Number__c) + &apos;-&apos; + RIGHT((&apos;000&apos; + TEXT(BLANKVALUE( Subscription25__Account__r.Direct_Debit_Form_Version__c ,1))),3)</formula>
+    <label>Direct Debit Form Reference</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
