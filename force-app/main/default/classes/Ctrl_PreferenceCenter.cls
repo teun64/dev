@@ -30,7 +30,7 @@ public without sharing class Ctrl_PreferenceCenter {
      * Partner Network category visibility is resolved from the Contact's
      * AccountContactRelation (RecordType + Roles) — see isPartnerCategoryVisible.
      */
-    @AuraEnabled(cacheable=true)
+    @AuraEnabled
     public static PreferencePageData getPreferences(Id contextId) {
         if (contextId == null) throw new AuraHandledException('A Contact or Case Id is required.');
 
@@ -320,7 +320,7 @@ public without sharing class Ctrl_PreferenceCenter {
     /**
      * Returns the audit history for a Contact, most-recent first.
      */
-    @AuraEnabled(cacheable=true)
+    @AuraEnabled
     public static List<CommunicationPreferenceAudit__c> getAuditHistory(
         Id contactId, Integer limitRows
     ) {

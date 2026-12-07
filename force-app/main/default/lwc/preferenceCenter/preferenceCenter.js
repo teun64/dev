@@ -629,7 +629,17 @@ export default class PreferenceCenter extends LightningElement {
         return !isGuestUser && !this.isExperienceCloud && this.pendingOptInCount > 0;
     }
     get optInReasonMissing() { return this.requiresOptInReason && (this.optInReason || '').trim().length < 5; }
-    get saveDisabled()       { return this.isSaving || this.optInReasonMissing; }
+    /** True when any toggle differs from what was loaded (a reload resets the baseline). */
+    get hasPendingChanges() {
+        return Object.values(this._prefsMap)
+            .some(p => (p.IsEnabled__c === true) !== (this._origEnabled[p.CompositeKey__c] === true));
+    }
+    // Agents cannot re-press Save while a save/reload is running or when nothing changed;
+    // guests keep a pressable button (they may just want to confirm their choices).
+    get saveDisabled() {
+        return this.isSaving || this.isLoading || this.optInReasonMissing
+            || (!isGuestUser && !this.hasPendingChanges);
+    }
 
     /** Audit trail of the brand tab that is open — other brands' changes are not shown. */
     get visibleAuditRows() {

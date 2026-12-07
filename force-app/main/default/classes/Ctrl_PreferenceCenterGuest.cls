@@ -11,7 +11,7 @@
  */
 public without sharing class Ctrl_PreferenceCenterGuest {
 
-    @AuraEnabled(cacheable=true)
+    @AuraEnabled
     public static Ctrl_PreferenceCenter.PreferencePageData getPreferences(String token) {
         Resolved r = resolve(token);
         Ctrl_PreferenceCenter.PreferencePageData data = Ctrl_PreferenceCenter.getPreferences(r.contactId);
