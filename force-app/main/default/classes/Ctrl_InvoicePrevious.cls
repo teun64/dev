@@ -22,8 +22,8 @@ public with sharing class Ctrl_InvoicePrevious {
                        id, Subscription25__Purchase_Order_Number__c, Subscription25__Total_Amount__c, Subscription25__Invoice_Date__c
                        , Percentage_VAT__c, Amount_VAT__c, Amount_Gross__c, IsPrivate__c
                        , Subscription25__Account__c, Subscription25__Account__r.Sales_Language__c, Subscription25__Account__r.Reseller_Name__c
-                       , Subscription25__Account__r.RecordType.Developername, Subscription25__Account__r.Invoice_Payment_Remark__c
-                       , Account_Contract__c, Account_Contract__r.Invoice_Payment_Remark__c
+                       , Subscription25__Account__r.RecordType.Developername
+                       , Account_Contract__c
                        , Subscription25__Administration__c
                        , Payment_Method_Result__c
                        , Sales_Channel__c

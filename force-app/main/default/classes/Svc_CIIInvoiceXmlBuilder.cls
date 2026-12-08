@@ -49,6 +49,11 @@ public with sharing class Svc_CIIInvoiceXmlBuilder {
 
         Dom.XmlNode issueDateTime = ram(document, 'IssueDateTime');
         udtDateTime(issueDateTime, data.invoiceDate);
+
+        // BT-22 invoice note: the remark that belongs to the buyer reference (e.g. the service recipient), after IssueDateTime in the CII sequence
+        if (String.isNotBlank(data.buyerReferenceRemark)) {
+            ramText(ram(document, 'IncludedNote'), 'Content', data.buyerReferenceRemark.trim());
+        }
     }
 
     // ---- SupplyChainTradeTransaction ------------------------------------------------------
@@ -274,7 +279,7 @@ public with sharing class Svc_CIIInvoiceXmlBuilder {
             SELECT
                 Id, Subscription25__Invoice_Number__c, Subscription25__Invoice_Date__c, Subscription25__Due_Date__c,
                 Subscription25__Total_Amount__c, Amount_Gross__c, Amount_VAT__c,
-                Subscription25__Purchase_Order_Number__c, Cost_Center_invoicing__c, Payment_Remark__c, Payment_Method_Result__c,
+                Subscription25__Purchase_Order_Number__c, Buyer_Reference__c, Buyer_Reference_Remark__c, Payment_Method_Result__c,
                 Subscription25__Account__c, Subscription25__Administration__c, Reseller__c,
                 Subscription25__VAT_Number__c,
                 Subscription25__Account__r.Name, Subscription25__Account__r.BillingCountryCode,
@@ -389,9 +394,10 @@ public with sharing class Svc_CIIInvoiceXmlBuilder {
         data.invoiceDate = invoice.Subscription25__Invoice_Date__c;
         data.dueDate = invoice.Subscription25__Due_Date__c;
         data.invoiceTypeCode = (invoice.Subscription25__Total_Amount__c < 0) ? '381' : '380';
-        // BT-10: the invoice's own cost center, then its payment remark; both are copies frozen on the invoice when it was finalized
-        // (rbu_Subscription25_Invoice_c), never read live from the account; empty when neither is filled
-        data.buyerReference = firstNonBlank(invoice.Cost_Center_invoicing__c, invoice.Payment_Remark__c);
+        // BT-10 and BT-22: the invoice's own buyer reference and remark, copies frozen on the invoice when it was finalized
+        // (rbu_Subscription25_Invoice_c), never read live from the account; empty when not filled
+        data.buyerReference = invoice.Buyer_Reference__c;
+        data.buyerReferenceRemark = invoice.Buyer_Reference_Remark__c;
         data.purchaseOrderNumber = invoice.Subscription25__Purchase_Order_Number__c;
 
         Subscription25__Administration__c adm = invoice.Subscription25__Administration__r;
@@ -499,6 +505,7 @@ public with sharing class Svc_CIIInvoiceXmlBuilder {
         Date dueDate;
         String invoiceTypeCode;
         String buyerReference;
+        String buyerReferenceRemark;
         String purchaseOrderNumber;
         String currencyCode;
         String unclPaymentMeansCode;

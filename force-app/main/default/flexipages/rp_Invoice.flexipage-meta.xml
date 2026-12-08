@@ -493,8 +493,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Cost_Center_invoicing__c</fieldItem>
-                <identifier>RecordCostCenterinvoicingcField</identifier>
+                <fieldItem>Record.Buyer_Reference__c</fieldItem>
+                <identifier>RecordBuyerReferencecField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-124bb244-60f7-49c2-b87c-15bccd328fb9</name>
@@ -547,8 +547,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Payment_Remark__c</fieldItem>
-                <identifier>RecordPaymentRemarkcField</identifier>
+                <fieldItem>Record.Buyer_Reference_Remark__c</fieldItem>
+                <identifier>RecordBuyerReferenceRemarkcField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-335c6d7c-ed16-4c83-bb63-40592f2c0c22</name>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Buyer_Reference_Remark__c</fullName>
+    <description>Free text next to the buyer reference, e.g. the service recipient (Leistungsempfänger) or instructions of the customer. Printed on the PDF and sent as invoice note (BT-22). Copied to the invoice when it is finalized.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Extra text that belongs to the buyer reference, e.g. the service recipient (Leistungsempfänger). Printed on the invoice.</inlineHelpText>
+    <label>Buyer Reference Remark</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>TextArea</type>
+</CustomField>

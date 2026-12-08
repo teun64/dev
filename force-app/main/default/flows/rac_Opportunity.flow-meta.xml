@@ -182,7 +182,7 @@
     <formulas>
         <name>fCustomerReference</name>
         <dataType>String</dataType>
-        <expression>BLANKVALUE({!$Record.Customer_Reference__c}, BLANKVALUE({!$Record.Account.Cost_Center_invoicing__c},IF(ISPICKVAL({!$Record.Type},&apos;Webshop&apos;),{!$Record.Name},{!fOpportunityNumber})))</expression>
+        <expression>BLANKVALUE({!$Record.Customer_Reference__c}, BLANKVALUE({!$Record.Account.Buyer_Reference__c},IF(ISPICKVAL({!$Record.Type},&apos;Webshop&apos;),{!$Record.Name},{!fOpportunityNumber})))</expression>
     </formulas>
     <formulas>
         <name>fOpportunityNumber</name>

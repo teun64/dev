@@ -112,7 +112,7 @@ private class Test_Svc_OdooInvoiceIntake {
 		Assert.areEqual('4', acc.Reseller_Name__c);
 		Assert.areEqual('E', acc.PrimaryBrand__c);
 		Assert.areEqual('Echoes', acc.Sales_Channel__c, 'sales channel on a created account');
-		Account details = [SELECT Sales_Language__c, Cost_Center_invoicing__c FROM Account WHERE Id = :acc.Id];
+		Account details = [SELECT Sales_Language__c, Buyer_Reference__c FROM Account WHERE Id = :acc.Id];
 		Assert.areEqual('fr', details.Sales_Language__c, 'French customer of the French reseller');
 		Subscription25__Debtor_Number__c debtor = [
 			SELECT Subscription25__Debtor_Number__c, Subscription25__Composite_Key__c, Subscription25__Administration__r.Reseller__c
@@ -122,7 +122,7 @@ private class Test_Svc_OdooInvoiceIntake {
 		Assert.areEqual(String.valueOf(acc.Id) + String.valueOf(inv.Subscription25__Administration__c), debtor.Subscription25__Composite_Key__c);
 		Assert.areEqual('4', debtor.Subscription25__Administration__r.Reseller__c);
 		Assert.areEqual(null, [SELECT FinancialDebtorNumber__c FROM Account WHERE Id = :acc.Id].FinancialDebtorNumber__c, 'never on the account: that feeds Exact and Stripe');
-		Assert.areEqual('785', details.Cost_Center_invoicing__c, 'buyer reference -> cost center (invoice)');
+		Assert.areEqual('785', details.Buyer_Reference__c, 'buyer reference -> account buyer reference');
 		Assert.areEqual('FR19483161238', acc.VAT_Number__c);
 		Assert.areEqual('FR', acc.BillingCountryCode);
 

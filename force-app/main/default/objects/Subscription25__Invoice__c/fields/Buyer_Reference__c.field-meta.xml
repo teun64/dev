@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Buyer_Reference__c</fullName>
+    <description>Buyer reference (EN 16931 BT-10), copied from the account when the invoice status changes to finalized and static after that.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Buyer reference (BT-10) as it was on the account when this invoice was finalized.</inlineHelpText>
+    <label>Buyer Reference</label>
+    <length>255</length>
+    <required>false</required>
+    
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

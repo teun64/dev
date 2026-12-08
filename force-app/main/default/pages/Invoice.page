@@ -64,13 +64,13 @@
                                 <apex:outputField value="{!invoice.Subscription25__Invoice_Number__c}" />
                             </th>
                             <th class="invoiceHeaderGeneralCell" colspan="5">
-                                <apex:outputPanel rendered="{!NOT(ISBLANK(invoice.Cost_Center_invoicing__c))}" layout="none">
+                                <apex:outputPanel rendered="{!NOT(ISBLANK(invoice.Buyer_Reference__c))}" layout="none">
                                     {!$Label.InvoiceReference}&nbsp;:
                                 </apex:outputPanel>&nbsp;   
                             </th>
                             <th class="invoiceHeaderGeneralCell" colspan="10">
-                                <apex:outputPanel rendered="{!NOT(ISBLANK(invoice.Cost_Center_invoicing__c))}" layout="none">
-                                    <apex:outputText value="{!invoice.Cost_Center_invoicing__c}" />
+                                <apex:outputPanel rendered="{!NOT(ISBLANK(invoice.Buyer_Reference__c))}" layout="none">
+                                    <apex:outputText value="{!invoice.Buyer_Reference__c}" />
                                 </apex:outputPanel>&nbsp;
                             </th>
                         </tr>
@@ -352,7 +352,7 @@
                                         </table>
                                     </td>
                                 </tr>
-                                <apex:outputPanel rendered="{!NOT(ISBLANK(invoice.Payment_Remark__c))}" layout="none" >
+                                <apex:outputPanel rendered="{!NOT(ISBLANK(invoice.Buyer_Reference_Remark__c))}" layout="none" >
                                     <tr>
                                         <td>    
                                             <table>
@@ -361,7 +361,7 @@
                                                         {!$Label.InvoiceSpecification}&nbsp;:
                                                     </td>
                                                     <td class="subHeaderContentCell wm150 pLeft tLeft">
-                                                        <apex:outputtext value="{!invoice.Payment_Remark__c}" />
+                                                        <apex:outputtext value="{!invoice.Buyer_Reference_Remark__c}" />
                                                     </td>
                                                 </tr>
                                                 <!-- tr class="subHeaderRow hm005">
@@ -385,13 +385,13 @@
                                 <apex:outputField value="{!invoice.Subscription25__Invoice_Number__c}" />
                             </th>
                             <th class="invoiceHeaderGeneralCell tLeft" colspan="5">
-                                <apex:outputPanel rendered="{!NOT(ISBLANK(invoice.Cost_Center_invoicing__c))}" layout="none">
+                                <apex:outputPanel rendered="{!NOT(ISBLANK(invoice.Buyer_Reference__c))}" layout="none">
                                     {!$Label.InvoiceReference}&nbsp;:
                                 </apex:outputPanel>&nbsp;   
                             </th>
                             <th class="invoiceHeaderGeneralCell pLeft tLeft" colspan="10">
-                                <apex:outputPanel rendered="{!NOT(ISBLANK(invoice.Cost_Center_invoicing__c))}" layout="none">
-                                    <apex:outputText value="{!invoice.Cost_Center_invoicing__c}" />
+                                <apex:outputPanel rendered="{!NOT(ISBLANK(invoice.Buyer_Reference__c))}" layout="none">
+                                    <apex:outputText value="{!invoice.Buyer_Reference__c}" />
                                 </apex:outputPanel>&nbsp;
                             </th>
                         </tr>

@@ -202,10 +202,10 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>$Record.Cost_Center_invoicing__c</assignToReference>
+            <assignToReference>$Record.Buyer_Reference__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>$Record.Subscription25__Account__r.Cost_Center_invoicing__c</elementReference>
+                <elementReference>$Record.Subscription25__Account__r.Buyer_Reference__c</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -223,10 +223,10 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>$Record.Payment_Remark__c</assignToReference>
+            <assignToReference>$Record.Buyer_Reference_Remark__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>$Record.Subscription25__Account__r.Invoice_Payment_Remark__c</elementReference>
+                <elementReference>$Record.Subscription25__Account__r.Buyer_Reference_Remark__c</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>

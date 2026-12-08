@@ -31,12 +31,12 @@ public without sharing class Ctrl_Invoice {
           id, Subscription25__Purchase_Order_Number__c, Subscription25__Total_Amount__c, Subscription25__Invoice_Date__c , Subscription25__Due_Date__c     
           , Subscription25__Account__c, Subscription25__Account__r.Name, Subscription25__Account__r.Sales_Language__c, Subscription25__Account__r.Reseller_Name__c
           , Subscription25__Account__r.RecordType.Developername, Subscription25__Account__r.Invoice_Grouping__c, Subscription25__Account__r.Invoice_Grouping_Option__c, Subscription25__Account__r.Invoice_VAT_Calculation__c
-          , Payment_Remark__c, Subscription25__Account__r.FinancialDebtorNumber__c
+          , Buyer_Reference_Remark__c, Subscription25__Account__r.FinancialDebtorNumber__c
           , Subscription25__Administration__c
           , Subscription25__VAT_Number__c, Subscription25__Invoice_Number__c
           , Subscription25__Billing_Country__c, Subscription25__Billing_City__c, Subscription25__Billing_Street__c, Subscription25__Billing_Postal_Code__c
           , Subscription25__Contact_Person__c, Subscription25__Contact_Person__r.Name
-          , Language__c, Account_Contract__c, Payment_Method_Result__c, Sales_Channel__c, New_Branding__c, Cost_Center_invoicing__c, Invoice_Description__c
+          , Language__c, Account_Contract__c, Payment_Method_Result__c, Sales_Channel__c, New_Branding__c, Buyer_Reference__c, Invoice_Description__c
           , Percentage_VAT__c, Amount_VAT__c, Amount_Gross__c, IsPrivate__c
         FROM
           Subscription25__Invoice__c

@@ -2152,9 +2152,9 @@ BLANKVALUE({!vNewEndFactor},0)</expression>
                     <name>txt_02_Cost_Centre_Invoicing</name>
                     <dataType>String</dataType>
                     <defaultValue>
-                        <elementReference>rCredit.Cost_Center_invoicing__c</elementReference>
+                        <elementReference>rCredit.Buyer_Reference__c</elementReference>
                     </defaultValue>
-                    <fieldText>Cost Centre (Invoicing)</fieldText>
+                    <fieldText>Buyer Reference</fieldText>
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
@@ -3126,7 +3126,7 @@ OR({!$Permission.cp_miInvoiceCreditFull},({!cb_01_Create_As_Draft} = {!rCredit.S
                     <fieldType>ObjectProvided</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
-                    <objectFieldReference>rCredit.Cost_Center_invoicing__c</objectFieldReference>
+                    <objectFieldReference>rCredit.Buyer_Reference__c</objectFieldReference>
                     <styleProperties>
                         <verticalAlignment>
                             <stringValue>top</stringValue>

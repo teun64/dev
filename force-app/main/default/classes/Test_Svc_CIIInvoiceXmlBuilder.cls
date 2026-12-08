@@ -29,7 +29,7 @@ private class Test_Svc_CIIInvoiceXmlBuilder {
 
         Subscription25__Invoice__c inv = Test_Data.createInvoice(adm.Id, acc.Id, 'DRAFT', false);
         inv.Subscription25__VAT_Number__c = 'NL987654321B01';
-        inv.Cost_Center_invoicing__c = 'CC-001';
+        inv.Buyer_Reference__c = 'CC-001';
         Database.insert(inv, AccessLevel.SYSTEM_MODE);
 
         Order ord = Test_Data.createOrder(acc.Id, adm.Id, Date.today().addDays(-14), false);
@@ -85,8 +85,8 @@ private class Test_Svc_CIIInvoiceXmlBuilder {
         Subscription25__Administration_Product__c apr = Test_Data.createAdministrationProduct(adm.Id, prd.Id, vatRate.Id, true);
 
         Subscription25__Invoice__c inv = Test_Data.createInvoice(adm.Id, acc.Id, 'DRAFT', false);
-        inv.Cost_Center_invoicing__c = costCenter;
-        inv.Payment_Remark__c = paymentRemark;
+        inv.Buyer_Reference__c = costCenter;
+        inv.Buyer_Reference_Remark__c = paymentRemark;
         Database.insert(inv, AccessLevel.SYSTEM_MODE);
 
         Order ord = Test_Data.createOrder(acc.Id, adm.Id, Date.today().addDays(-14), false);
@@ -171,21 +171,25 @@ private class Test_Svc_CIIInvoiceXmlBuilder {
     }
 
     @IsTest
-    private static void test_buyerReferenceCostCenterWins(){
-        Id invId = createInvoiceFixture('CC-9', 'REMARK-9', null, null);
+    private static void test_buyerReferenceAndRemarkAreSeparate(){
+        Id invId = createInvoiceFixture('CC-9', 'Leistungsempfänger: Niederlassung Düsseldorf', null, null);
         Test.startTest();
         String xml = Svc_CIIInvoiceXmlBuilder.buildXml(invId);
         Test.stopTest();
-        System.assert(xml.contains('<ram:BuyerReference>CC-9</ram:BuyerReference>'), 'Cost center wins');
+        System.assert(xml.contains('<ram:BuyerReference>CC-9</ram:BuyerReference>'), 'BT-10 is only the buyer reference');
+        System.assert(!xml.contains('<ram:BuyerReference>CC-9 '), 'The remark is not part of BT-10');
+        System.assert(xml.contains('<ram:IncludedNote><ram:Content>Leistungsempfänger: Niederlassung Düsseldorf</ram:Content></ram:IncludedNote>'), 'BT-22 note holds the remark');
+        System.assert(xml.indexOf('IssueDateTime') < xml.indexOf('IncludedNote'), 'IncludedNote follows IssueDateTime in the CII sequence');
     }
 
     @IsTest
-    private static void test_buyerReferencePaymentRemarkSecond(){
+    private static void test_remarkAloneIsNeverABuyerReference(){
         Id invId = createInvoiceFixture(null, 'REMARK-9', null, null);
         Test.startTest();
         String xml = Svc_CIIInvoiceXmlBuilder.buildXml(invId);
         Test.stopTest();
-        System.assert(xml.contains('<ram:BuyerReference>REMARK-9</ram:BuyerReference>'), 'Payment remark when no cost center');
+        System.assert(!xml.contains('BuyerReference'), 'A remark without a buyer reference gives no BT-10');
+        System.assert(xml.contains('<ram:Content>REMARK-9</ram:Content>'), 'but it still goes into the invoice note');
     }
 
     @IsTest

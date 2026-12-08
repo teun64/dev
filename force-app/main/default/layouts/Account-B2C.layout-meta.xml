@@ -449,11 +449,11 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Cost_Center_invoicing__c</field>
+                <field>Buyer_Reference__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Invoice_Payment_Remark__c</field>
+                <field>Buyer_Reference_Remark__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsTopToBottom</style>

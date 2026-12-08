@@ -216,7 +216,7 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Cost_Center_invoicing__c</field>
+                <field>Buyer_Reference__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
@@ -244,7 +244,7 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Payment_Remark__c</field>
+                <field>Buyer_Reference_Remark__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsLeftToRight</style>

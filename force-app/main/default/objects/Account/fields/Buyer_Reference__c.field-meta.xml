@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Buyer_Reference__c</fullName>
+    <description>Buyer reference of the customer (EN 16931 BT-10): the cost center or reference code the customer wants on every invoice. Copied to the invoice when it is finalized.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>The reference the customer wants on every invoice (BT-10), e.g. a cost center or reference code. Only the code, no addresses or sentences.</inlineHelpText>
+    <label>Buyer Reference</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

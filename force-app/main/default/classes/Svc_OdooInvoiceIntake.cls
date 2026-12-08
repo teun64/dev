@@ -475,14 +475,14 @@ public without sharing class Svc_OdooInvoiceIntake {
 			res.notes.add('Account ' + acc.Name + ' created (reseller ' + reseller + ')');
 		}
 		// after the reseller is final: rbb_Account sets the language from the country / the running user on create, so set it here;
-		// the buyer reference (the customer's own reference, the same on every invoice) is the account's invoice cost center
+		// the buyer reference (the customer's own reference, the same on every invoice) is the account's buyer reference
 		Account details = new Account(Id = acc.Id, Sales_Language__c = languageFor(acc.Reseller_Name__c, acc.BillingCountryCode));
 		if (String.isNotBlank(fx.buyerReference)) {
-			details.Cost_Center_invoicing__c = fx.buyerReference.left(255);
+			details.Buyer_Reference__c = fx.buyerReference.left(255);
 		}
 		Database.SaveResult dr = Database.update(details, false, AccessLevel.SYSTEM_MODE);
 		if (!dr.isSuccess()) {
-			res.notes.add('CHECK: language / cost center of account ' + acc.Name + ' not set: ' + dr.getErrors()[0].getMessage());
+			res.notes.add('CHECK: language / buyer reference of account ' + acc.Name + ' not set: ' + dr.getErrors()[0].getMessage());
 		}
 		return acc;
 	}
