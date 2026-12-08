@@ -95,6 +95,13 @@ public with sharing class Svc_CIIInvoiceXmlBuilder {
         ramText(tax, 'CategoryCode', line.vatCategoryCode);
         ramText(tax, 'RateApplicablePercent', formatAmount(line.vatPercent));
 
+        // BR-CO-20: a line period needs both dates
+        if (line.periodStart != null && line.periodEnd != null) {
+            Dom.XmlNode linePeriod = ram(settlement, 'BillingSpecifiedPeriod');
+            udtDateTime(ram(linePeriod, 'StartDateTime'), line.periodStart);
+            udtDateTime(ram(linePeriod, 'EndDateTime'), line.periodEnd);
+        }
+
         Dom.XmlNode lineSummation = ram(settlement, 'SpecifiedTradeSettlementLineMonetarySummation');
         ramAmount(lineSummation, 'LineTotalAmount', line.netAmount, null);
     }
@@ -351,7 +358,16 @@ public with sharing class Svc_CIIInvoiceXmlBuilder {
         String vatMethod = invoice.Subscription25__Account__r.Invoice_VAT_Calculation__c;
 
         List<Util_InvoiceLineAggregator.LineInput> aggregatorInputs = new List<Util_InvoiceLineAggregator.LineInput>();
+        // BT-134/BT-135: the invoice period (never the financial one) per grouped line; items without dates give no line period
+        Map<String, Date> lineStartByGroup = new Map<String, Date>();
+        Map<String, Date> lineEndByGroup = new Map<String, Date>();
         for (OrderItem item : orderItems) {
+            if (item.InvoiceStartDate__c != null && (!lineStartByGroup.containsKey(item.Invoice_Grouping__c) || item.InvoiceStartDate__c < lineStartByGroup.get(item.Invoice_Grouping__c))) {
+                lineStartByGroup.put(item.Invoice_Grouping__c, item.InvoiceStartDate__c);
+            }
+            if (item.InvoiceEndDate__c != null && (!lineEndByGroup.containsKey(item.Invoice_Grouping__c) || item.InvoiceEndDate__c > lineEndByGroup.get(item.Invoice_Grouping__c))) {
+                lineEndByGroup.put(item.Invoice_Grouping__c, item.InvoiceEndDate__c);
+            }
             Util_InvoiceLineAggregator.LineInput input = new Util_InvoiceLineAggregator.LineInput();
             input.groupKey = item.Invoice_Grouping__c;
             input.quantity = item.Quantity;
@@ -439,6 +455,8 @@ public with sharing class Svc_CIIInvoiceXmlBuilder {
             lineData.netAmount = aggLine.netAmount;
             lineData.vatPercent = aggLine.vatPercentage;
             lineData.vatCategoryCode = aggLine.vatCode;
+            lineData.periodStart = lineStartByGroup.get(aggLine.groupKey);
+            lineData.periodEnd = lineEndByGroup.get(aggLine.groupKey);
             lineData.uneceUnitCode = resolveUneceUnitCode(anchor.Product2.QuantityUnitOfMeasure, uneceCodeByInternalUnit);
             data.lines.add(lineData);
         }
@@ -537,5 +555,7 @@ public with sharing class Svc_CIIInvoiceXmlBuilder {
         Decimal vatPercent;
         String vatCategoryCode;
         String uneceUnitCode;
+        Date periodStart;
+        Date periodEnd;
     }
 }

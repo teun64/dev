@@ -209,6 +209,22 @@ private class Test_Svc_CIIInvoiceXmlBuilder {
         System.assert(xml.contains('BillingSpecifiedPeriod'), 'Invoicing period element');
         System.assert(xml.contains(Datetime.newInstance(lineStart, Time.newInstance(0, 0, 0, 0)).format('yyyyMMdd')) && xml.contains(Datetime.newInstance(lineEnd, Time.newInstance(0, 0, 0, 0)).format('yyyyMMdd')), 'Invoicing period from the order lines');
         System.assert(xml.contains('<ram:ShipToTradeParty>'), 'Delivery block present');
+        // BT-134/135: the same period sits on the line, inside the line settlement, before the line total
+        Integer lineSettlement = xml.indexOf('<ram:SpecifiedLineTradeSettlement>');
+        Integer linePeriod = xml.indexOf('BillingSpecifiedPeriod', lineSettlement);
+        Integer lineTotal = xml.indexOf('SpecifiedTradeSettlementLineMonetarySummation', lineSettlement);
+        System.assert(lineSettlement >= 0 && linePeriod > lineSettlement && linePeriod < lineTotal, 'Line period inside the line settlement');
+    }
+
+    @IsTest
+    private static void test_noLinePeriodWhenItemHasNoDates(){
+        Id invId = createInvoiceFixture(null, null, null, null);
+        Test.startTest();
+        String xml = Svc_CIIInvoiceXmlBuilder.buildXml(invId);
+        Test.stopTest();
+        Integer lineSettlement = xml.indexOf('<ram:SpecifiedLineTradeSettlement>');
+        Integer lineTotal = xml.indexOf('SpecifiedTradeSettlementLineMonetarySummation', lineSettlement);
+        System.assertEquals(-1, xml.substring(lineSettlement, lineTotal).indexOf('BillingSpecifiedPeriod'), 'No line period without item dates');
     }
 
     // payment means scheme of a pr invoice: the account's saved method, else the business entity's direct debit method

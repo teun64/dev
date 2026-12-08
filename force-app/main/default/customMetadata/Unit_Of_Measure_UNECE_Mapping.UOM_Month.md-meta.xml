@@ -8,6 +8,6 @@
     </values>
     <values>
         <field>UNECE_Code__c</field>
-        <value xsi:type="xsd:string">MON</value>
+        <value xsi:type="xsd:string">C62</value>
     </values>
 </CustomMetadata>
