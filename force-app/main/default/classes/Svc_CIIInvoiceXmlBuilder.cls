@@ -274,15 +274,14 @@ public with sharing class Svc_CIIInvoiceXmlBuilder {
             SELECT
                 Id, Subscription25__Invoice_Number__c, Subscription25__Invoice_Date__c, Subscription25__Due_Date__c,
                 Subscription25__Total_Amount__c, Amount_Gross__c, Amount_VAT__c,
-                Subscription25__Purchase_Order_Number__c, Cost_Center_invoicing__c, Payment_Method_Result__c,
+                Subscription25__Purchase_Order_Number__c, Cost_Center_invoicing__c, Payment_Remark__c, Payment_Method_Result__c,
                 Subscription25__Account__c, Subscription25__Administration__c, Reseller__c,
                 Subscription25__VAT_Number__c,
                 Subscription25__Account__r.Name, Subscription25__Account__r.BillingCountryCode,
                 Subscription25__Account__r.Invoice_Grouping__c, Subscription25__Account__r.Invoice_Grouping_Option__c,
                 Subscription25__Account__r.Invoice_VAT_Calculation__c,
                 Subscription25__Account__r.Bank_Account_Number__c, Subscription25__Account__r.PayProv_MandateId__c,
-                Subscription25__Account__r.FinancialIdBankMandate__c, Subscription25__Account__r.Cost_Center_invoicing__c,
-                Subscription25__Account__r.Invoice_Payment_Remark__c,
+                Subscription25__Account__r.FinancialIdBankMandate__c,
                 Subscription25__Billing_Street__c, Subscription25__Billing_City__c, Subscription25__Billing_Postal_Code__c,
                 Subscription25__Administration__r.Subscription25__Billing_Name__c,
                 Subscription25__Administration__r.Subscription25__Billing_Street__c,
@@ -390,9 +389,9 @@ public with sharing class Svc_CIIInvoiceXmlBuilder {
         data.invoiceDate = invoice.Subscription25__Invoice_Date__c;
         data.dueDate = invoice.Subscription25__Due_Date__c;
         data.invoiceTypeCode = (invoice.Subscription25__Total_Amount__c < 0) ? '381' : '380';
-        // BT-10: cost center first, then the account's invoice payment remark; empty when neither is filled
-        data.buyerReference = firstNonBlank(invoice.Cost_Center_invoicing__c, invoice.Subscription25__Account__r.Cost_Center_invoicing__c,
-            invoice.Subscription25__Account__r.Invoice_Payment_Remark__c);
+        // BT-10: the invoice's own cost center, then its payment remark; both are copies frozen on the invoice when it was finalized
+        // (rbu_Subscription25_Invoice_c), never read live from the account; empty when neither is filled
+        data.buyerReference = firstNonBlank(invoice.Cost_Center_invoicing__c, invoice.Payment_Remark__c);
         data.purchaseOrderNumber = invoice.Subscription25__Purchase_Order_Number__c;
 
         Subscription25__Administration__c adm = invoice.Subscription25__Administration__r;

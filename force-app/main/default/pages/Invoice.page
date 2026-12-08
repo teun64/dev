@@ -352,7 +352,7 @@
                                         </table>
                                     </td>
                                 </tr>
-                                <apex:outputPanel rendered="{!OR(NOT(ISBLANK(invoice.Subscription25__Account__r.Invoice_Payment_Remark__c)),NOT(ISBLANK(invoice.Account_Contract__r.Invoice_Payment_Remark__c)))}" layout="none" >
+                                <apex:outputPanel rendered="{!NOT(ISBLANK(invoice.Payment_Remark__c))}" layout="none" >
                                     <tr>
                                         <td>    
                                             <table>
@@ -361,12 +361,7 @@
                                                         {!$Label.InvoiceSpecification}&nbsp;:
                                                     </td>
                                                     <td class="subHeaderContentCell wm150 pLeft tLeft">
-                                                        <apex:outputPanel rendered="{!NOT(ISBLANK(invoice.Subscription25__Account__r.Invoice_Payment_Remark__c))}" layout="none">
-                                                            <apex:outputtext value="{!invoice.Subscription25__Account__r.Invoice_Payment_Remark__c}" />
-                                                        </apex:outputPanel>
-                                                        <apex:outputPanel rendered="{!NOT(ISBLANK(invoice.Account_Contract__r.Invoice_Payment_Remark__c))}" layout="none">
-                                                            <apex:outputtext value="{!invoice.Account_Contract__r.Invoice_Payment_Remark__c}" />
-                                                        </apex:outputPanel>
+                                                        <apex:outputtext value="{!invoice.Payment_Remark__c}" />
                                                     </td>
                                                 </tr>
                                                 <!-- tr class="subHeaderRow hm005">

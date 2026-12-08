@@ -71,7 +71,7 @@ private class Test_Svc_CIIInvoiceXmlBuilder {
         Database.insert(adm, AccessLevel.SYSTEM_MODE);
 
         Account acc = Test_Data.createAccount('CustomerCII', '54321', 'B2B', true);
-        Database.update(new Account(Id = acc.Id, Cost_Center_invoicing__c = costCenter, Invoice_Payment_Remark__c = paymentRemark, Reseller_Name__c = '1'), AccessLevel.SYSTEM_MODE);
+        Database.update(new Account(Id = acc.Id, Reseller_Name__c = '1'), AccessLevel.SYSTEM_MODE);
         Subscription25__Debtor_Number__c dnr = Test_Data.createDebtorNumber(adm.Id, acc.Id, true);
         Product2 prd = Test_Data.createProduct('MiTest4', '12.MiTest4', '1-sv-4', 'Subscription', true);
         prd.QuantityUnitOfMeasure = 'Piece(s)';
@@ -85,6 +85,8 @@ private class Test_Svc_CIIInvoiceXmlBuilder {
         Subscription25__Administration_Product__c apr = Test_Data.createAdministrationProduct(adm.Id, prd.Id, vatRate.Id, true);
 
         Subscription25__Invoice__c inv = Test_Data.createInvoice(adm.Id, acc.Id, 'DRAFT', false);
+        inv.Cost_Center_invoicing__c = costCenter;
+        inv.Payment_Remark__c = paymentRemark;
         Database.insert(inv, AccessLevel.SYSTEM_MODE);
 
         Order ord = Test_Data.createOrder(acc.Id, adm.Id, Date.today().addDays(-14), false);

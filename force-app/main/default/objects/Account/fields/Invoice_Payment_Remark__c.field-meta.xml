@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invoice_Payment_Remark__c</fullName>
+    <description>DELETE AT THE END of the Buyer Reference project (replaced by Buyer_Reference_Remark__c). Marked 2026-12-08.</description>
+    <label>Payment Remark (Invoice - Delete)</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>TextArea</type>
+</CustomField>

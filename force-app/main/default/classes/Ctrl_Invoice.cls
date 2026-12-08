@@ -31,8 +31,7 @@ public without sharing class Ctrl_Invoice {
           id, Subscription25__Purchase_Order_Number__c, Subscription25__Total_Amount__c, Subscription25__Invoice_Date__c , Subscription25__Due_Date__c     
           , Subscription25__Account__c, Subscription25__Account__r.Name, Subscription25__Account__r.Sales_Language__c, Subscription25__Account__r.Reseller_Name__c
           , Subscription25__Account__r.RecordType.Developername, Subscription25__Account__r.Invoice_Grouping__c, Subscription25__Account__r.Invoice_Grouping_Option__c, Subscription25__Account__r.Invoice_VAT_Calculation__c
-          , Subscription25__Account__r.Invoice_Payment_Remark__c, Subscription25__Account__r.FinancialDebtorNumber__c
-          , Account_Contract__r.Invoice_Payment_Remark__c
+          , Payment_Remark__c, Subscription25__Account__r.FinancialDebtorNumber__c
           , Subscription25__Administration__c
           , Subscription25__VAT_Number__c, Subscription25__Invoice_Number__c
           , Subscription25__Billing_Country__c, Subscription25__Billing_City__c, Subscription25__Billing_Street__c, Subscription25__Billing_Postal_Code__c

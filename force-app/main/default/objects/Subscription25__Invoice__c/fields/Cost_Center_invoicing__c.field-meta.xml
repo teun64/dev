@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cost_Center_invoicing__c</fullName>
+    <description>DELETE AT THE END of the Buyer Reference project (replaced by Buyer_Reference__c). Marked 2026-12-08. Cost Center Invoicing, coming from the account, filled on creation invoice when status changes to finalized</description>
+    <externalId>false</externalId>
+    <label>Cost Center (invoicing - Delete)</label>
+    <length>80</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
