@@ -1,0 +1,475 @@
+Contract,ContractProduct,CPId,Product,BaseService,Status,TerminationDate,Action
+00133951,CP-204052,a0V3W00000Dp8oaUAB,Live volgen (1 Month),False,Closed,2026-12-08,set Terminated
+00133959,CP-204055,a0V3W00000Dp8odUAB,Live volgen (12 Months),False,Closed,2026-12-08,set Terminated
+00133966,CP-204056,a0V3W00000Dp8oeUAB,Snelheid (24 Months),False,Closed,2026-12-09,set Terminated
+00133966,CP-204057,a0V3W00000Dp8ofUAB,Keurmerk RRS (24 Months),False,Closed,2026-12-09,set Terminated
+00133966,CP-230596,a0V3W00000DpFrfUAF,Sabotage detectie (12 Months),False,Closed,2026-12-09,set Terminated
+00133966,CP-230597,a0V3W00000DpFrgUAF,Diefstalopsporing (12 Months),False,Closed,2026-12-09,set Terminated
+00133966,CP-230598,a0V3W00000DpFrhUAF,MiBlock (12 Months),False,Closed,2026-12-09,set Terminated
+00134151,CP-204115,a0V3W00000Dp8pbUAB,Live volgen (12 Months),False,Closed,2026-12-14,set Terminated
+00134290,CP-204151,a0V3W00000Dp8qBUAR,Live volgen (12 Months),False,Closed,2026-12-19,set Terminated
+00134410,CP-204182,a0V3W00000Dp8qgUAB,Rittenadministratie (24 Months),False,Closed,2026-12-21,set Terminated
+00134853,CP-204314,a0V3W00000Dp8soUAB,Live volgen (12 Months),False,Closed,2027-01-04,set Terminated
+00134982,CP-204350,a0V3W00000Dp8tOUAR,Rittenadministratie (12 Months),False,Closed,2027-01-07,set Terminated
+00134982,CP-204351,a0V3W00000Dp8tPUAR,Keurmerk RRS (12 Months),False,Closed,2027-01-07,set Terminated
+00135420,CP-204504,a0V3W00000Dp8vsUAB,Rittenadministratie (12 Months),False,Closed,2027-01-15,set Terminated
+00135420,CP-204505,a0V3W00000Dp8vtUAB,MiClassify (12 Months),False,Closed,2027-01-15,set Terminated
+00135558,CP-204551,a0V3W00000Dp8wdUAB,Live volgen (12 Months),False,Closed,2027-01-17,set Terminated
+00135558,CP-204552,a0V3W00000Dp8weUAB,Rittenadministratie (12 Months),False,Closed,2027-01-17,set Terminated
+00135691,CP-204581,a0V3W00000Dp8x7UAB,Rittenadministratie (12 Months),False,Closed,2027-01-21,set Terminated
+00135920,CP-204668,a0V3W00000Dp8yWUAR,Kilometerstand Rapportering (24 Months),False,Closed,2027-01-24,set Terminated
+00135920,CP-204669,a0V3W00000Dp8yXUAR,Keurmerk RRS (24 Months),False,Closed,2027-01-24,set Terminated
+00136000,CP-230763,a0V3W00000DpFuMUAV,Live volgen (12 Months),False,Closed,2027-01-27,set Terminated
+00136019,CP-204704,a0V3W00000Dp8z6UAB,Live volgen (12 Months),False,Closed,2027-01-28,set Terminated
+00136019,CP-204705,a0V3W00000Dp8z7UAB,Rittenadministratie (12 Months),False,Closed,2027-01-28,set Terminated
+00136187,CP-204760,a0V3W00000Dp900UAB,Live volgen (12 Months),False,Closed,2027-01-31,set Terminated
+00136223,CP-204766,a0V3W00000Dp906UAB,Live volgen (12 Months),False,Closed,2027-02-01,set Terminated
+00136264,CP-204780,a0V3W00000Dp90KUAR,Live volgen (12 Months),False,Closed,2027-02-01,set Terminated
+00136327,CP-204807,a0V3W00000Dp90lUAB,Diefstalopsporing (12 Months),False,Closed,2027-02-04,set Terminated
+00136343,CP-204814,a0V3W00000Dp90sUAB,Live volgen (12 Months),False,Closed,2027-02-04,set Terminated
+00136584,CP-204927,a0V3W00000Dp92hUAB,Rittenadministratie (12 Months),False,Closed,2027-02-08,set Terminated
+00136805,CP-205054,a0V3W00000Dp94pUAB,Rittenadministratie (12 Months),False,Closed,2027-02-14,set Terminated
+00136805,CP-205055,a0V3W00000Dp94qUAB,Keurmerk RRS (12 Months),False,Closed,2027-02-14,set Terminated
+00136968,CP-232019,a0V3W00000DpGEhUAN,Live volgen (12 Months),False,Closed,2027-02-19,set Terminated
+00137080,CP-205177,a0V3W00000Dp96oUAB,Live volgen (12 Months),False,Closed,2027-02-20,set Terminated
+00137172,CP-205217,a0V3W00000Dp97SUAR,Live volgen (24 Months),False,Closed,2026-12-19,set Terminated
+00137360,CP-205268,a0V3W00000Dp98HUAR,Live volgen (12 Months),False,Closed,2027-02-27,set Terminated
+00137360,CP-205269,a0V3W00000Dp98IUAR,Rittenadministratie (12 Months),False,Closed,2027-02-27,set Terminated
+00137360,CP-205270,a0V3W00000Dp98JUAR,Snelheid (12 Months),False,Closed,2027-02-27,set Terminated
+00137360,CP-205271,a0V3W00000Dp98KUAR,Keurmerk RRS (12 Months),False,Closed,2027-02-27,set Terminated
+00137484,CP-205315,a0V3W00000Dp992UAB,Live volgen (12 Months),False,Closed,2027-02-28,set Terminated
+00137507,CP-205321,a0V3W00000Dp998UAB,Rittenadministratie (24 Months),False,Closed,2027-03-01,set Terminated
+00137507,CP-205322,a0V3W00000Dp999UAB,Kilometerstand Rapportering (24 Months),False,Closed,2027-03-01,set Terminated
+00137507,CP-205323,a0V3W00000Dp99AUAR,Rijstijlanalyse (24 Months),False,Closed,2027-03-01,set Terminated
+00137507,CP-205324,a0V3W00000Dp99BUAR,Snelheid (24 Months),False,Closed,2027-03-01,set Terminated
+00137627,CP-205356,a0V3W00000Dp99hUAB,Live volgen (12 Months),False,Closed,2027-03-04,set Terminated
+00137627,CP-231317,a0V3W00000DpG3NUAV,Rittenadministratie (12 Months),False,Closed,2027-03-04,set Terminated
+00137627,CP-231318,a0V3W00000DpG3OUAV,Snelheid (12 Months),False,Closed,2027-03-04,set Terminated
+00137771,CP-205370,a0V3W00000Dp99vUAB,Diefstalopsporing (12 Months),False,Closed,2027-03-04,set Terminated
+00137771,CP-205371,a0V3W00000Dp99wUAB,Sabotage detectie (12 Months),False,Closed,2027-03-04,set Terminated
+00137771,CP-205372,a0V3W00000Dp99xUAB,MiBlock (24 Months),False,Closed,2027-03-04,set Terminated
+00137992,CP-231715,a0V3W00000DpG9nUAF,Live volgen (12 Months),False,Closed,2027-03-07,set Terminated
+00138111,CP-231944,a0V3W00000DpGDUUA3,Rittenadministratie (12 Months),False,Closed,2027-03-09,set Terminated
+00138111,CP-231945,a0V3W00000DpGDVUA3,Keurmerk RRS (12 Months),False,Closed,2027-03-09,set Terminated
+00138518,CP-205667,a0V3W00000Dp9EiUAJ,Live volgen (12 Months),False,Closed,2027-03-15,set Terminated
+00138612,CP-205692,a0V3W00000Dp9F7UAJ,Live volgen (12 Months),False,Closed,2027-03-19,set Terminated
+00138733,CP-205721,a0V3W00000Dp9FaUAJ,Live volgen (24 Months),False,Closed,2027-03-21,set Terminated
+00138752,CP-205730,a0V3W00000Dp9FjUAJ,Live volgen (24 Months),False,Closed,2027-03-21,set Terminated
+00138946,CP-205823,a0V3W00000Dp9HEUAZ,Kilometerstand Rapportering (24 Months),False,Closed,2027-03-25,set Terminated
+00138946,CP-205824,a0V3W00000Dp9HFUAZ,Keurmerk RRS (24 Months),False,Closed,2027-03-25,set Terminated
+00138982,CP-205845,a0V3W00000Dp9HaUAJ,Rittenadministratie (12 Months),False,Closed,2027-03-26,set Terminated
+00138984,CP-231711,a0V3W00000DpG9jUAF,Live volgen (12 Months),False,Closed,2027-03-26,set Terminated
+00139222,CP-205936,a0V3W00000Dp9J3UAJ,Live volgen (12 Months),False,Closed,2027-03-30,set Terminated
+00139479,CP-206013,a0V3W00000Dp9KIUAZ,Live volgen (12 Months),False,Closed,2027-04-05,set Terminated
+00139479,CP-231882,a0V3W00000DpGCUUA3,Rittenadministratie (12 Months),False,Closed,2027-04-05,set Terminated
+00139479,CP-231883,a0V3W00000DpGCVUA3,Kilometerstand Rapportering (12 Months),False,Closed,2027-04-05,set Terminated
+00139479,CP-231884,a0V3W00000DpGCWUA3,Keurmerk RRS (12 Months),False,Closed,2027-04-05,set Terminated
+00139683,CP-206098,a0V3W00000Dp9LfUAJ,Live volgen (12 Months),False,Closed,2027-04-10,set Terminated
+00139690,CP-231907,a0V3W00000DpGCtUAN,Diefstalopsporing (12 Months),False,Closed,2027-04-10,set Terminated
+00139690,CP-231956,a0V3W00000DpGDgUAN,Sabotage detectie (12 Months),False,Closed,2027-04-10,set Terminated
+00139690,CP-231957,a0V3W00000DpGDhUAN,MiBlock (12 Months),False,Closed,2027-04-10,set Terminated
+00139958,CP-206205,a0V3W00000Dp9NOUAZ,Live volgen (12 Months),False,Closed,2027-04-17,set Terminated
+00140067,CP-206242,a0V3W00000Dp9NzUAJ,Live volgen (12 Months),False,Closed,2027-04-19,set Terminated
+00140259,CP-206317,a0V3W00000Dp9PCUAZ,Live volgen (12 Months),False,Closed,2027-04-24,set Terminated
+00140343,CP-206340,a0V3W00000Dp9PZUAZ,Live volgen (12 Months),False,Closed,2027-04-28,set Terminated
+00140508,CP-206393,a0V3W00000Dp9QQUAZ,Rittenadministratie (24 Months),False,Closed,2027-05-01,set Terminated
+00140751,CP-206475,a0V3W00000Dp9RkUAJ,Live volgen (12 Months),False,Closed,2027-05-07,set Terminated
+00140902,CP-206550,a0V3W00000Dp9SxUAJ,Live volgen (12 Months),False,Closed,2027-05-13,set Terminated
+00140981,CP-206574,a0V3W00000Dp9TLUAZ,Live volgen (1 Month),False,Closed,2026-12-14,set Terminated
+00140984,CP-206578,a0V3W00000Dp9TPUAZ,Live volgen (12 Months),False,Closed,2027-05-14,set Terminated
+00141089,CP-232303,a0V3W00000DpGJHUA3,Live volgen (12 Months),False,Closed,2027-05-16,set Terminated
+00141118,CP-206615,a0V3W00000Dp9U0UAJ,Live volgen (12 Months),False,Closed,2027-05-17,set Terminated
+00141176,CP-206640,a0V3W00000Dp9UPUAZ,Live volgen (12 Months),False,Closed,2027-05-19,set Terminated
+00141313,CP-206736,a0V3W00000Dp9VxUAJ,Live volgen (12 Months),False,Closed,2027-05-23,set Terminated
+00141401,CP-206766,a0V3W00000Dp9WRUAZ,Live volgen (24 Months),False,Closed,2027-05-25,set Terminated
+00141409,CP-206773,a0V3W00000Dp9WYUAZ,Live volgen (12 Months),False,Closed,2027-05-27,set Terminated
+00141537,CP-206820,a0V3W00000Dp9XJUAZ,Rittenadministratie (12 Months),False,Closed,2027-05-29,set Terminated
+00141537,CP-206821,a0V3W00000Dp9XKUAZ,Live volgen (12 Months),False,Closed,2027-05-29,set Terminated
+00141692,CP-206918,a0V3W00000Dp9YtUAJ,Paniekhulp (12 Months),False,Closed,2027-06-03,set Terminated
+00141728,CP-206923,a0V3W00000Dp9YyUAJ,Live volgen (12 Months),False,Closed,2027-06-03,set Terminated
+00141861,CP-206995,a0V3W00000Dp9a8UAB,Live volgen (12 Months),False,Closed,2027-06-05,set Terminated
+00141976,CP-207030,a0V3W00000Dp9ahUAB,Live volgen (12 Months),False,Closed,2027-06-07,set Terminated
+00142000,CP-207036,a0V3W00000Dp9anUAB,Live volgen (12 Months),False,Closed,2027-06-07,set Terminated
+00142009,CP-232505,a0V3W00000DpGMXUA3,Live volgen (12 Months),False,Closed,2027-06-07,set Terminated
+00142047,CP-207058,a0V3W00000Dp9b9UAB,Diefstalopsporing (1 Month),False,Closed,2026-12-10,set Terminated
+00142047,CP-207059,a0V3W00000Dp9bAUAR,Sabotage detectie (1 Month),False,Closed,2026-12-10,set Terminated
+00142047,CP-207060,a0V3W00000Dp9bBUAR,Keurmerk RRS (1 Month),False,Closed,2026-12-10,set Terminated
+00142115,CP-207083,a0V3W00000Dp9bYUAR,Live volgen (1 Month),False,Closed,2026-12-11,set Terminated
+00142115,CP-207084,a0V3W00000Dp9bZUAR,Rittenadministratie (1 Month),False,Closed,2026-12-11,set Terminated
+00142115,CP-207085,a0V3W00000Dp9baUAB,Keurmerk RRS (1 Month),False,Closed,2026-12-11,set Terminated
+00142184,CP-207114,a0V3W00000Dp9c3UAB,Live volgen (12 Months),False,Closed,2027-06-13,set Terminated
+00142526,CP-207210,a0V3W00000Dp9dbUAB,Keurmerk RRS (24 Months),False,Closed,2027-06-20,set Terminated
+00142526,CP-232476,a0V3W00000DpGM4UAN,MiClassify (12 Months),False,Closed,2027-06-20,set Terminated
+00147330,CP-207229,a0V3W00000Dp9duUAB,Live volgen (12 Months),False,Closed,2027-06-23,set Terminated
+00147393,CP-232477,a0V3W00000DpGM5UAN,Rittenadministratie (12 Months),False,Closed,2027-06-21,set Terminated
+00147424,CP-207247,a0V3W00000Dp9eCUAR,Live volgen (24 Months),False,Closed,2027-06-24,set Terminated
+00147521,CP-207284,a0V3W00000Dp9enUAB,Live volgen (12 Months),False,Closed,2027-06-26,set Terminated
+00147893,CP-207484,a0V3W00000Dp9i1UAB,Keurmerk RRS (12 Months),False,Closed,2027-07-01,set Terminated
+00148268,CP-207605,a0V3W00000Dp9jyUAB,Diefstalopsporing (1 Month),False,Closed,2026-12-10,set Terminated
+00148268,CP-207606,a0V3W00000Dp9jzUAB,MiBlock (1 Month),False,Closed,2026-12-10,set Terminated
+00148533,CP-207689,a0V3W00000Dp9lKUAR,Rittenadministratie (12 Months),False,Closed,2027-07-16,set Terminated
+00148533,CP-207690,a0V3W00000Dp9lLUAR,Keurmerk RRS (12 Months),False,Closed,2027-07-16,set Terminated
+00148566,CP-232585,a0V3W00000DpGNmUAN,Live volgen (12 Months),False,Closed,2027-07-17,set Terminated
+00148592,CP-207710,a0V3W00000Dp9lfUAB,Live volgen (12 Months),False,Closed,2027-07-18,set Terminated
+00148592,CP-232591,a0V3W00000DpGNsUAN,Rittenadministratie (12 Months),False,Closed,2027-07-18,set Terminated
+00148645,CP-207740,a0V3W00000Dp9m9UAB,Live volgen (12 Months),False,Closed,2027-07-19,set Terminated
+00148674,CP-207746,a0V3W00000Dp9mFUAR,Live volgen (12 Months),False,Closed,2027-07-20,set Terminated
+00148893,CP-207791,a0V3W00000Dp9myUAB,Rittenadministratie (12 Months),False,Closed,2027-07-25,set Terminated
+00148961,CP-207829,a0V3W00000Dp9naUAB,Rittenadministratie (12 Months),False,Closed,2027-07-28,set Terminated
+00148961,CP-207830,a0V3W00000Dp9nbUAB,Keurmerk RRS (12 Months),False,Closed,2027-07-28,set Terminated
+00149014,CP-207871,a0V3W00000Dp9oGUAR,Live volgen (12 Months),False,Closed,2027-07-30,set Terminated
+00149051,CP-207888,a0V3W00000Dp9oXUAR,Live volgen (12 Months),False,Closed,2027-07-31,set Terminated
+00149096,CP-207920,a0V3W00000Dp9p3UAB,Live volgen (12 Months),False,Closed,2027-07-31,set Terminated
+00152621,CP-207977,a0V3W00000Dp9pyUAB,Snelheid (24 Months),False,Closed,2027-11-08,set Terminated
+00152918,CP-222384,a0V3W00000DpDapUAF,Live volgen (24 Months),False,Closed,2027-03-14,set Terminated
+00153357,CP-208047,a0V3W00000Dp9r6UAB,Live volgen (24 Months),False,Closed,2027-10-21,set Terminated
+00153861,CP-209893,a0V3W00000DpAKxUAN,Melden inbraakalarm (12 Months),False,Closed,2027-05-31,set Terminated
+00154416,CP-210075,a0V3W00000DpANtUAN,Live volgen (12 Months),False,Closed,2027-08-15,set Terminated
+00154966,CP-218790,a0V3W00000DpCemUAF,Rittenadministratie (24 Months),False,Closed,2027-10-10,set Terminated
+00155537,CP-208905,a0V3W00000DpA4wUAF,Live volgen (1 Month),False,Closed,2026-11-23,set Terminated
+00155830,CP-208532,a0V3W00000Dp9yvUAB,Live volgen (12 Months),False,Closed,2027-05-09,set Terminated
+00156373,CP-233971,a0V3W00000DpGkBUAV,Live volgen (12 Months),False,Closed,2026-12-14,set Terminated
+00156405,CP-208845,a0V3W00000DpA3yUAF,Live volgen (12 Months),False,Closed,2026-11-25,set Terminated
+00156718,CP-208631,a0V3W00000DpA0WUAV,Live volgen (12 Months),False,Closed,2027-01-19,set Terminated
+00159370,CP-210626,a0V3W00000DpAWmUAN,Diefstalopsporing (12 Months),False,Closed,2027-11-09,set Terminated
+00159370,CP-219780,a0V3W00000DpCupUAF,Sabotage detectie (12 Months),False,Closed,2027-11-09,set Terminated
+00160566,CP-214972,a0V3W00000DpBexUAF,Rittenadministratie (12 Months),False,Closed,2027-06-10,set Terminated
+00163030,CP-210644,a0V3W00000DpAX4UAN,Rittenadministratie (24 Months),False,Closed,2026-11-26,set Terminated
+00163151,CP-210034,a0V3W00000DpANEUA3,Rittenadministratie (24 Months),False,Closed,2027-09-04,set Terminated
+00163151,CP-234425,a0V3W00000DpGrVUAV,Snelheid (24 Months),False,Closed,2027-09-04,set Terminated
+00163247,CP-215374,a0V3W00000DpBlWUAV,MiBlock (12 Months),False,Closed,2027-01-20,set Terminated
+00163247,CP-238683,a0V3W00000DpHyQUAV,Live volgen (12 Months),False,Closed,2027-01-20,set Terminated
+00163505,CP-238062,a0V3W00000DpHoKUAV,Live volgen (24 Months),False,Closed,2027-10-03,set Terminated
+00164146,CP-210580,a0V3W00000DpAW2UAN,Live volgen (12 Months),False,Closed,2027-05-30,set Terminated
+00165061,CP-215669,a0V3W00000DpBqHUAV,Live volgen (24 Months),False,Closed,2027-01-22,set Terminated
+00165971,CP-211804,a0V3W00000DpApmUAF,MiClassify (24 Months),False,Closed,2027-01-20,set Terminated
+00166131,CP-217647,a0V3W00000DpCMLUA3,Live volgen (12 Months),False,Closed,2027-04-26,set Terminated
+00166259,CP-221412,a0V3W00000DpDL9UAN,Rittenadministratie (12 Months),False,Closed,2027-02-05,set Terminated
+00166490,CP-221010,a0V3W00000DpDEfUAN,Live volgen (12 Months),False,Closed,2027-01-26,set Terminated
+00167039,CP-211775,a0V3W00000DpApJUAV,Live volgen (12 Months),False,Closed,2027-08-07,set Terminated
+00167118,CP-233478,a0V3W00000DpGcEUAV,Live volgen (12 Months),False,Closed,2027-01-22,set Terminated
+00167405,CP-212068,a0V3W00000DpAu2UAF,Sabotage detectie (12 Months),False,Closed,2027-03-15,set Terminated
+00167405,CP-212117,a0V3W00000DpAupUAF,Diefstalopsporing (12 Months),False,Closed,2027-03-15,set Terminated
+00167405,CP-236549,a0V3W00000DpHPvUAN,MiBlock (12 Months),False,Closed,2027-03-15,set Terminated
+00168573,CP-208419,a0V3W00000Dp9x6UAB,Diefstalopsporing (12 Months),False,Closed,2026-11-24,set Terminated
+00168573,CP-220263,a0V3W00000DpD2cUAF,Sabotage detectie (12 Months),False,Closed,2026-11-24,set Terminated
+00169776,CP-212255,a0V3W00000DpAx3UAF,Live volgen (12 Months),False,Closed,2027-10-17,set Terminated
+00169776,CP-216082,a0V3W00000DpBwwUAF,Diefstalopsporing (12 Months),False,Closed,2027-10-17,set Terminated
+00169948,CP-212699,a0V3W00000DpB4DUAV,Live volgen (24 Months),False,Closed,2027-01-05,set Terminated
+00170407,CP-221587,a0V3W00000DpDNyUAN,Live volgen (12 Months),False,Closed,2027-02-06,set Terminated
+00170407,CP-232833,a0V3W00000DpGRpUAN,Melden inbraakalarm (12 Months),False,Closed,2027-02-06,set Terminated
+00170997,CP-214288,a0V3W00000DpBTvUAN,Live volgen (12 Months),False,Closed,2027-09-23,set Terminated
+00171605,CP-213032,a0V3W00000DpB9aUAF,Rijstijlanalyse (24 Months),False,Closed,2027-10-06,set Terminated
+00171605,CP-213165,a0V3W00000DpBBjUAN,Live volgen (24 Months),False,Closed,2027-10-06,set Terminated
+00171605,CP-213202,a0V3W00000DpBCKUA3,Stilstand Rapportering (12 Months),False,Closed,2027-10-06,set Terminated
+00171605,CP-213294,a0V3W00000DpBDoUAN,Rittenadministratie (24 Months),False,Closed,2027-10-06,set Terminated
+00171605,CP-213314,a0V3W00000DpBE8UAN,Kilometerstand Rapportering (24 Months),False,Closed,2027-10-06,set Terminated
+00171605,CP-213351,a0V3W00000DpBEjUAN,Draaiuren Rapportering (24 Months),False,Closed,2027-10-06,set Terminated
+00171605,CP-213354,a0V3W00000DpBEmUAN,Snelheid (24 Months),False,Closed,2027-10-06,set Terminated
+00171782,CP-209258,a0V3W00000DpAAdUAN,Rittenadministratie (12 Months),False,Closed,2027-01-02,set Terminated
+00172030,CP-222688,a0V3W00000DpDfoUAF,Live volgen (12 Months),False,Closed,2027-05-28,set Terminated
+00172180,CP-213468,a0V3W00000DpBGcUAN,Live volgen (12 Months),False,Closed,2027-02-17,set Terminated
+00172317,CP-238968,a0V3W00000DpI31UAF,Live volgen (12 Months),False,Closed,2027-11-09,set Terminated
+00172653,CP-211214,a0V3W00000DpAgGUAV,Live volgen (1 Month),False,Closed,2026-11-26,set Terminated
+00172814,CP-215106,a0V3W00000DpBh7UAF,Live volgen (12 Months),False,Closed,2027-10-08,set Terminated
+00173160,CP-213756,a0V3W00000DpBLGUA3,Live volgen (24 Months),False,Closed,2027-01-21,set Terminated
+00173647,CP-221006,a0V3W00000DpDEbUAN,Rittenadministratie (12 Months),False,Closed,2027-05-18,set Terminated
+00173647,CP-238183,a0V3W00000DpHqHUAV,Keurmerk RRS (12 Months),False,Closed,2027-05-18,set Terminated
+00173741,CP-213922,a0V3W00000DpBO1UAN,MiBlock (24 Months),False,Closed,2027-02-28,set Terminated
+00174036,CP-233421,a0V3W00000DpGbJUAV,Sabotage detectie (12 Months),False,Closed,2027-03-15,set Terminated
+00174036,CP-233533,a0V3W00000DpGd7UAF,MiBlock (12 Months),False,Closed,2027-03-15,set Terminated
+00174036,CP-236355,a0V3W00000DpHMnUAN,Diefstalopsporing (12 Months),False,Closed,2027-03-15,set Terminated
+00174036,CP-237241,a0V3W00000DpHb5UAF,Live volgen (12 Months),False,Closed,2027-03-15,set Terminated
+00174871,CP-214422,a0V3W00000DpBW5UAN,Live volgen (24 Months),False,Closed,2027-04-15,set Terminated
+00174927,CP-230808,a0V3W00000DpFv5UAF,Rittenadministratie (12 Months),False,Closed,2027-02-10,set Terminated
+00175188,CP-233147,a0V3W00000DpGWtUAN,Live volgen (24 Months),False,Closed,2027-07-08,set Terminated
+00175188,CP-239264,a0V3W00000DpI7sUAF,MiBlock (12 Months),False,Closed,2027-07-08,set Terminated
+00176070,CP-215439,a0V3W00000DpBmZUAV,Live volgen (12 Months),False,Closed,2027-07-20,set Terminated
+00176094,CP-210799,a0V3W00000DpAZZUA3,Diefstalopsporing (12 Months),False,Closed,2027-06-17,set Terminated
+00176094,CP-211359,a0V3W00000DpAibUAF,Kilometerstand Rapportering (12 Months),False,Closed,2027-06-17,set Terminated
+00176094,CP-211428,a0V3W00000DpAjiUAF,Sabotage detectie (12 Months),False,Closed,2027-06-17,set Terminated
+00176547,CP-235810,a0V3W00000DpHDvUAN,Live volgen (12 Months),False,Closed,2027-05-15,set Terminated
+00176563,CP-215257,a0V3W00000DpBjdUAF,Live volgen (24 Months),False,Closed,2027-06-11,set Terminated
+00176563,CP-215289,a0V3W00000DpBk9UAF,MiBlock (24 Months),False,Closed,2027-06-11,set Terminated
+00176563,CP-237692,a0V3W00000DpHiMUAV,Diefstalopsporing (12 Months),False,Closed,2027-06-11,set Terminated
+00176563,CP-237699,a0V3W00000DpHiTUAV,Sabotage detectie (12 Months),False,Closed,2027-06-11,set Terminated
+00177059,CP-216651,a0V3W00000DpC6HUAV,Sabotage detectie (12 Months),False,Closed,2026-12-12,set Terminated
+00177059,CP-216776,a0V3W00000DpC8IUAV,Diefstalopsporing (12 Months),False,Closed,2026-12-12,set Terminated
+00177059,CP-235889,a0V3W00000DpHFCUA3,Extern alarm (12 Months),False,Closed,2026-12-12,set Terminated
+00177217,CP-215734,a0V3W00000DpBrKUAV,Live volgen (12 Months),False,Closed,2026-12-02,set Terminated
+00177362,CP-215414,a0V3W00000DpBmAUAV,Live volgen (24 Months),False,Closed,2027-09-22,set Terminated
+00177402,CP-216068,a0V3W00000DpBwiUAF,Diefstalopsporing (12 Months),False,Closed,2027-06-03,set Terminated
+00177402,CP-216299,a0V3W00000DpC0RUAV,Sabotage detectie (12 Months),False,Closed,2027-06-03,set Terminated
+00177711,CP-215398,a0V3W00000DpBluUAF,Live volgen (12 Months),False,Closed,2027-10-25,set Terminated
+00178065,CP-231217,a0V3W00000DpG1lUAF,Rittenadministratie (12 Months),False,Closed,2027-02-14,set Terminated
+00178065,CP-231218,a0V3W00000DpG1mUAF,Kilometerstand Rapportering (12 Months),False,Closed,2027-02-14,set Terminated
+00178065,CP-234311,a0V3W00000DpGpfUAF,Live volgen (12 Months),False,Closed,2027-02-14,set Terminated
+00178624,CP-216499,a0V3W00000DpC3kUAF,Melden inbraakalarm (12 Months),False,Closed,2027-04-07,set Terminated
+00178787,CP-215507,a0V3W00000DpBnfUAF,Live volgen (12 Months),False,Closed,2026-12-23,set Terminated
+00178787,CP-235862,a0V3W00000DpHElUAN,Extern alarm (12 Months),False,Closed,2026-12-23,set Terminated
+00178787,CP-239701,a0V3W00000DpIEvUAN,Diefstalopsporing (12 Months),False,Closed,2026-12-23,set Terminated
+00178844,CP-215676,a0V3W00000DpBqOUAV,Live volgen (12 Months),False,Closed,2027-08-17,set Terminated
+00178844,CP-237930,a0V3W00000DpHmCUAV,Rittenadministratie (12 Months),False,Closed,2027-08-17,set Terminated
+00178884,CP-211973,a0V3W00000DpAsVUAV,Live volgen (24 Months),False,Closed,2027-03-20,set Terminated
+00179293,CP-237195,a0V3W00000DpHaLUAV,Rittenadministratie (12 Months),False,Closed,2026-12-16,set Terminated
+00179882,CP-223731,a0V3W00000DpDwiUAF,Diefstalopsporing (12 Months),False,Closed,2027-01-01,set Terminated
+00179882,CP-223830,a0V3W00000DpDyJUAV,Sabotage detectie (12 Months),False,Closed,2027-01-01,set Terminated
+00179882,CP-238641,a0V3W00000DpHxkUAF,Rittenadministratie (12 Months),False,Closed,2027-01-01,set Terminated
+00180126,CP-239112,a0V3W00000DpI5LUAV,MiBlock (12 Months),False,Closed,2027-10-10,set Terminated
+00180173,CP-218918,a0V3W00000DpCgqUAF,Snelheid (24 Months),False,Closed,2027-10-10,set Terminated
+00180191,CP-208414,a0V3W00000Dp9x1UAB,Live volgen (12 Months),False,Closed,2027-11-03,set Terminated
+00180257,CP-230856,a0V3W00000DpFvrUAF,Keurmerk RRS (12 Months),False,Closed,2027-01-25,set Terminated
+00180271,CP-223948,a0V3W00000DpE0DUAV,Snelheid (24 Months),False,Closed,2027-10-09,set Terminated
+00180271,CP-237914,a0V3W00000DpHlwUAF,MiClassify (24 Months),False,Closed,2027-10-09,set Terminated
+00180395,CP-215599,a0V3W00000DpBp9UAF,Live volgen (24 Months),False,Closed,2026-11-20,set Terminated
+00180493,CP-233987,a0V3W00000DpGkRUAV,Live volgen (24 Months),False,Closed,2027-01-09,set Terminated
+00181207,CP-209094,a0V3W00000DpA7zUAF,Melden inbraakalarm (12 Months),False,Closed,2027-01-27,set Terminated
+00181485,CP-216955,a0V3W00000DpCBBUA3,Sabotage detectie (12 Months),False,Closed,2027-01-09,set Terminated
+00181485,CP-216956,a0V3W00000DpCBCUA3,MiBlock (24 Months),False,Closed,2027-01-09,set Terminated
+00181485,CP-236622,a0V3W00000DpHR6UAN,Diefstalopsporing (12 Months),False,Closed,2027-01-09,set Terminated
+00181876,CP-217680,a0V3W00000DpCMsUAN,MiClassify (24 Months),False,Closed,2027-03-20,set Terminated
+00182005,CP-220040,a0V3W00000DpCz1UAF,Live volgen (12 Months),False,Closed,2027-10-11,set Terminated
+00182263,CP-218627,a0V3W00000DpCc9UAF,Live volgen (24 Months),False,Closed,2027-01-23,set Terminated
+00182343,CP-217251,a0V3W00000DpCFxUAN,Live volgen (12 Months),False,Closed,2027-04-12,set Terminated
+00182697,CP-217477,a0V3W00000DpCJbUAN,Live volgen (24 Months),False,Closed,2027-01-30,set Terminated
+00182697,CP-236296,a0V3W00000DpHLqUAN,Diefstalopsporing (12 Months),False,Closed,2027-01-30,set Terminated
+00182697,CP-236794,a0V3W00000DpHTsUAN,MiBlock (12 Months),False,Closed,2027-01-30,set Terminated
+00182697,CP-236984,a0V3W00000DpHWwUAN,Sabotage detectie (12 Months),False,Closed,2027-01-30,set Terminated
+00182705,CP-217656,a0V3W00000DpCMUUA3,Live volgen (12 Months),False,Closed,2027-04-26,set Terminated
+00182880,CP-218821,a0V3W00000DpCfHUAV,Diefstalopsporing (12 Months),False,Closed,2027-10-10,set Terminated
+00182880,CP-219076,a0V3W00000DpCjTUAV,Sabotage detectie (12 Months),False,Closed,2027-10-10,set Terminated
+00182887,CP-236436,a0V3W00000DpHO6UAN,eCall (12 Months),False,Closed,2027-01-06,set Terminated
+00182887,CP-238998,a0V3W00000DpI3VUAV,Keurmerk RRS (12 Months),False,Closed,2027-01-06,set Terminated
+00182994,CP-210393,a0V3W00000DpAT1UAN,Diefstalopsporing (12 Months),False,Closed,2027-11-12,set Terminated
+00182994,CP-218587,a0V3W00000DpCbVUAV,Sabotage detectie (12 Months),False,Closed,2027-11-12,set Terminated
+00182994,CP-236520,a0V3W00000DpHPSUA3,eCall (12 Months),False,Closed,2027-11-12,set Terminated
+00183214,CP-212723,a0V3W00000DpB4bUAF,Live volgen (24 Months),False,Closed,2027-09-25,set Terminated
+00183428,CP-235546,a0V3W00000DpH9fUAF,eCall (12 Months),False,Closed,2027-06-05,set Terminated
+00183487,CP-218322,a0V3W00000DpCXEUA3,Diefstalopsporing (12 Months),False,Closed,2027-11-14,set Terminated
+00183487,CP-219580,a0V3W00000DpCrbUAF,Sabotage detectie (12 Months),False,Closed,2027-11-14,set Terminated
+00183615,CP-217754,a0V3W00000DpCO4UAN,Live volgen (12 Months),False,Closed,2027-11-12,set Terminated
+00183615,CP-238418,a0V3W00000DpHu4UAF,Rittenadministratie (12 Months),False,Closed,2027-11-12,set Terminated
+00183790,CP-217805,a0V3W00000DpCOtUAN,Live volgen (12 Months),False,Closed,2027-04-07,set Terminated
+00183846,CP-217972,a0V3W00000DpCRaUAN,Live volgen (12 Months),False,Closed,2027-04-13,set Terminated
+00185036,CP-218369,a0V3W00000DpCXzUAN,Diefstalopsporing (12 Months),False,Closed,2027-05-22,set Terminated
+00185036,CP-218459,a0V3W00000DpCZRUA3,Sabotage detectie (12 Months),False,Closed,2027-05-22,set Terminated
+00185104,CP-221124,a0V3W00000DpDGVUA3,MiClassify (24 Months),False,Closed,2027-05-01,set Terminated
+00185194,CP-218283,a0V3W00000DpCWbUAN,Rittenadministratie (12 Months),False,Closed,2027-07-23,set Terminated
+00185523,CP-239612,a0V3W00000DpIDUUA3,Live volgen (12 Months),False,Closed,2027-05-08,set Terminated
+00185547,CP-218427,a0V3W00000DpCYvUAN,Live volgen (12 Months),False,Closed,2027-05-18,set Terminated
+00186130,CP-219055,a0V3W00000DpCj8UAF,Rittenadministratie (12 Months),False,Closed,2027-06-27,set Terminated
+00186130,CP-234194,a0V3W00000DpGnmUAF,Snelheid (12 Months),False,Closed,2027-06-27,set Terminated
+00186303,CP-218695,a0V3W00000DpCdFUAV,Rijstijlanalyse (24 Months),False,Closed,2027-07-08,set Terminated
+00186303,CP-218734,a0V3W00000DpCdsUAF,Sabotage detectie (12 Months),False,Closed,2027-07-08,set Terminated
+00186303,CP-218744,a0V3W00000DpCe2UAF,Draaiuren Rapportering (24 Months),False,Closed,2027-07-08,set Terminated
+00186303,CP-218745,a0V3W00000DpCe3UAF,Snelheid (24 Months),False,Closed,2027-07-08,set Terminated
+00186305,CP-218407,a0V3W00000DpCYbUAN,Live volgen (12 Months),False,Closed,2027-10-21,set Terminated
+00186458,CP-218561,a0V3W00000DpCb5UAF,Live volgen (12 Months),False,Closed,2027-01-22,set Terminated
+00186730,CP-215109,a0V3W00000DpBhAUAV,Live volgen (24 Months),False,Closed,2027-06-12,set Terminated
+00186860,CP-236727,a0V3W00000DpHSnUAN,MiClassify (24 Months),False,Closed,2027-09-04,set Terminated
+00186972,CP-239321,a0V3W00000DpI8nUAF,Live volgen (12 Months),False,Closed,2027-05-18,set Terminated
+00187271,CP-219160,a0V3W00000DpCkpUAF,Live volgen (12 Months),False,Closed,2027-01-10,set Terminated
+00187626,CP-237965,a0V3W00000DpHmlUAF,Live volgen (12 Months),False,Closed,2027-09-09,set Terminated
+00188143,CP-220027,a0V3W00000DpCyoUAF,Live volgen (24 Months),False,Closed,2027-10-02,set Terminated
+00188593,CP-219642,a0V3W00000DpCsbUAF,Sabotage detectie (12 Months),False,Closed,2027-09-27,set Terminated
+00188593,CP-222105,a0V3W00000DpDWKUA3,Live volgen (12 Months),False,Closed,2027-09-27,set Terminated
+00188791,CP-221800,a0V3W00000DpDRPUA3,MiBlock (12 Months),False,Closed,2027-06-11,set Terminated
+00188791,CP-236306,a0V3W00000DpHM0UAN,Diefstalopsporing (12 Months),False,Closed,2027-06-11,set Terminated
+00188791,CP-237138,a0V3W00000DpHZQUA3,Sabotage detectie (12 Months),False,Closed,2027-06-11,set Terminated
+00188811,CP-219552,a0V3W00000DpCr9UAF,Rittenadministratie (24 Months),False,Closed,2027-09-29,set Terminated
+00188834,CP-212823,a0V3W00000DpB6DUAV,Diefstalopsporing (12 Months),False,Closed,2027-10-11,set Terminated
+00188834,CP-219992,a0V3W00000DpCyFUAV,Sabotage detectie (12 Months),False,Closed,2027-10-11,set Terminated
+00188838,CP-220077,a0V3W00000DpCzcUAF,Rittenadministratie (24 Months),False,Closed,2027-10-11,set Terminated
+00189190,CP-234768,a0V3W00000DpGx7UAF,Extern alarm (12 Months),False,Closed,2027-01-03,set Terminated
+00189304,CP-219957,a0V3W00000DpCxgUAF,Live volgen (24 Months),False,Closed,2026-12-18,set Terminated
+00189318,CP-220450,a0V3W00000DpD5dUAF,Rijstijlanalyse (24 Months),False,Closed,2026-12-23,set Terminated
+00189318,CP-220592,a0V3W00000DpD7vUAF,Draaiuren Rapportering (24 Months),False,Closed,2026-12-23,set Terminated
+00189318,CP-220664,a0V3W00000DpD95UAF,Diefstalopsporing (12 Months),False,Closed,2026-12-23,set Terminated
+00189318,CP-220674,a0V3W00000DpD9FUAV,Snelheid (24 Months),False,Closed,2026-12-23,set Terminated
+00190096,CP-220312,a0V3W00000DpD3PUAV,Rittenadministratie (12 Months),False,Closed,2027-01-12,set Terminated
+00190096,CP-220356,a0V3W00000DpD47UAF,Live volgen (12 Months),False,Closed,2027-01-12,set Terminated
+00190107,CP-220359,a0V3W00000DpD4AUAV,Live volgen (12 Months),False,Closed,2027-01-13,set Terminated
+00190326,CP-220846,a0V3W00000DpDC1UAN,Live volgen (12 Months),False,Closed,2027-02-02,set Terminated
+00190459,CP-220585,a0V3W00000DpD7oUAF,Rittenadministratie (12 Months),False,Closed,2027-01-14,set Terminated
+00190875,CP-230731,a0V3W00000DpFtqUAF,Live volgen (12 Months),False,Closed,2027-01-29,set Terminated
+00190875,CP-230732,a0V3W00000DpFtrUAF,Snelheid (12 Months),False,Closed,2027-01-29,set Terminated
+00191385,CP-220918,a0V3W00000DpDDBUA3,Live volgen (12 Months),False,Closed,2027-02-01,set Terminated
+00191498,CP-220956,a0V3W00000DpDDnUAN,Kilometerstand Rapportering (24 Months),False,Closed,2026-12-29,set Terminated
+00191546,CP-220852,a0V3W00000DpDC7UAN,Rittenadministratie (24 Months),False,Closed,2027-02-15,set Terminated
+00191546,CP-220981,a0V3W00000DpDECUA3,Live volgen (24 Months),False,Closed,2027-02-15,set Terminated
+00191546,CP-230860,a0V3W00000DpFvvUAF,Keurmerk RRS (12 Months),False,Closed,2027-02-15,set Terminated
+00191546,CP-230861,a0V3W00000DpFvwUAF,Kilometerstand Rapportering (12 Months),False,Closed,2027-02-15,set Terminated
+00191623,CP-238652,a0V3W00000DpHxvUAF,Live volgen (12 Months),False,Closed,2027-01-17,set Terminated
+00191959,CP-221180,a0V3W00000DpDHPUA3,Snelheid (12 Months),False,Closed,2027-05-17,set Terminated
+00191959,CP-221181,a0V3W00000DpDHQUA3,MiClassify (12 Months),False,Closed,2027-05-17,set Terminated
+00192007,CP-237253,a0V3W00000DpHbHUAV,MiClassify (12 Months),False,Closed,2027-02-23,set Terminated
+00192512,CP-221309,a0V3W00000DpDJUUA3,Live volgen (12 Months),False,Closed,2027-02-02,set Terminated
+00192525,CP-221472,a0V3W00000DpDM7UAN,Rittenadministratie (12 Months),False,Closed,2027-03-29,set Terminated
+00192700,CP-221504,a0V3W00000DpDMdUAN,Diefstalopsporing (12 Months),False,Closed,2027-02-03,set Terminated
+00192700,CP-235260,a0V3W00000DpH53UAF,Sabotage detectie (12 Months),False,Closed,2027-02-03,set Terminated
+00192700,CP-235499,a0V3W00000DpH8uUAF,MiBlock (12 Months),False,Closed,2027-02-03,set Terminated
+00192830,CP-221608,a0V3W00000DpDOJUA3,Live volgen (12 Months),False,Closed,2027-08-22,set Terminated
+00192835,CP-236241,a0V3W00000DpHKxUAN,Sabotage detectie (12 Months),False,Closed,2027-02-04,set Terminated
+00192835,CP-236248,a0V3W00000DpHL4UAN,MiBlock (12 Months),False,Closed,2027-02-04,set Terminated
+00192835,CP-236272,a0V3W00000DpHLSUA3,Diefstalopsporing (12 Months),False,Closed,2027-02-04,set Terminated
+00193368,CP-219354,a0V3W00000DpCnxUAF,Live volgen (12 Months),False,Closed,2027-03-21,set Terminated
+00193416,CP-221947,a0V3W00000DpDTmUAN,Live volgen (12 Months),False,Closed,2027-04-17,set Terminated
+00193650,CP-221844,a0V3W00000DpDS7UAN,Live volgen (12 Months),False,Closed,2027-05-02,set Terminated
+00193767,CP-221572,a0V3W00000DpDNjUAN,Rittenadministratie (12 Months),False,Closed,2027-05-03,set Terminated
+00193770,CP-222713,a0V3W00000DpDgDUAV,Live volgen (12 Months),False,Closed,2027-05-29,set Terminated
+00193831,CP-221977,a0V3W00000DpDUGUA3,Rittenadministratie (12 Months),False,Closed,2027-04-20,set Terminated
+00193831,CP-238895,a0V3W00000DpI1qUAF,Keurmerk RRS (12 Months),False,Closed,2027-04-20,set Terminated
+00193842,CP-221941,a0V3W00000DpDTgUAN,Live volgen (12 Months),False,Closed,2027-03-03,set Terminated
+00194090,CP-221821,a0V3W00000DpDRkUAN,Live volgen (12 Months),False,Closed,2027-05-22,set Terminated
+00194551,CP-222247,a0V3W00000DpDYcUAN,Live volgen (24 Months),False,Closed,2027-03-09,set Terminated
+00194551,CP-222248,a0V3W00000DpDYdUAN,Rittenadministratie (24 Months),False,Closed,2027-03-09,set Terminated
+00195070,CP-222591,a0V3W00000DpDeFUAV,Live volgen (12 Months),False,Closed,2027-06-23,set Terminated
+00195173,CP-222492,a0V3W00000DpDceUAF,Live volgen (24 Months),False,Closed,2027-05-25,set Terminated
+00195173,CP-222493,a0V3W00000DpDcfUAF,Rittenadministratie (24 Months),False,Closed,2027-05-25,set Terminated
+00195401,CP-236979,a0V3W00000DpHWrUAN,Diefstalopsporing (12 Months),False,Closed,2027-06-13,set Terminated
+00195401,CP-237015,a0V3W00000DpHXRUA3,Sabotage detectie (12 Months),False,Closed,2027-06-13,set Terminated
+00195401,CP-237700,a0V3W00000DpHiUUAV,MiBlock (12 Months),False,Closed,2027-06-13,set Terminated
+00195538,CP-213863,a0V3W00000DpBN4UAN,Live volgen (24 Months),False,Closed,2027-06-12,set Terminated
+00195615,CP-222912,a0V3W00000DpDjQUAV,Rittenadministratie (24 Months),False,Closed,2027-07-13,set Terminated
+00195859,CP-222962,a0V3W00000DpDkEUAV,Live volgen (12 Months),False,Closed,2027-08-22,set Terminated
+00195859,CP-223042,a0V3W00000DpDlWUAV,Snelheid (12 Months),False,Closed,2027-08-22,set Terminated
+00195859,CP-223045,a0V3W00000DpDlZUAV,Rittenadministratie (12 Months),False,Closed,2027-08-22,set Terminated
+00195992,CP-222896,a0V3W00000DpDjAUAV,Live volgen (12 Months),False,Closed,2027-06-27,set Terminated
+00196063,CP-208248,a0V3W00000Dp9uLUAR,Live volgen (24 Months),False,Closed,2027-06-30,set Terminated
+00196809,CP-223282,a0V3W00000DpDpOUAV,Live volgen (12 Months),False,Closed,2027-09-26,set Terminated
+00197054,CP-223365,a0V3W00000DpDqjUAF,Live volgen (12 Months),False,Closed,2027-08-24,set Terminated
+00197292,CP-223431,a0V3W00000DpDrnUAF,Rittenadministratie (12 Months),False,Closed,2027-09-17,set Terminated
+00197352,CP-223553,a0V3W00000DpDtlUAF,Live volgen (12 Months),False,Closed,2027-08-03,set Terminated
+00197484,CP-237895,a0V3W00000DpHldUAF,MiClassify (12 Months),False,Closed,2027-08-03,set Terminated
+00197714,CP-223811,a0V3W00000DpDy0UAF,Live volgen (12 Months),False,Closed,2027-08-05,set Terminated
+00198226,CP-223972,a0V3W00000DpE0bUAF,Sabotage detectie (12 Months),False,Closed,2027-08-28,set Terminated
+00198226,CP-223975,a0V3W00000DpE0eUAF,Diefstalopsporing (12 Months),False,Closed,2027-08-28,set Terminated
+00199042,CP-238430,a0V3W00000DpHuGUAV,Persoonsidentificatie (12 Months),False,Closed,2027-10-02,set Terminated
+00199115,CP-224241,a0V3W00000DpE4wUAF,Live volgen (12 Months),False,Closed,2027-08-13,set Terminated
+00199177,CP-223887,a0V3W00000DpDzEUAV,Live volgen (1 Month),False,Closed,2026-12-15,set Terminated
+00199596,CP-224484,a0V3W00000DpE8rUAF,Live volgen (12 Months),False,Closed,2027-10-03,set Terminated
+00199783,CP-224543,a0V3W00000DpE9oUAF,Kilometerstand Rapportering (12 Months),False,Closed,2027-10-04,set Terminated
+00199975,CP-224434,a0V3W00000DpE83UAF,Live volgen (24 Months),False,Closed,2027-10-18,set Terminated
+00201226,CP-225055,a0V3W00000DpEI4UAN,Keurmerk RRS (24 Months),False,Closed,2027-11-17,set Terminated
+00201898,CP-225312,a0V3W00000DpEMDUA3,Keurmerk RRS (24 Months),False,Closed,2026-12-07,set Terminated
+00202091,CP-239178,a0V3W00000DpI6PUAV,Live volgen (12 Months),False,Closed,2026-12-12,set Terminated
+00202283,CP-238471,a0V3W00000DpHuvUAF,Rittenadministratie (12 Months),False,Closed,2026-12-15,set Terminated
+00202469,CP-225465,a0V3W00000DpEOgUAN,Live volgen (24 Months),False,Closed,2026-12-21,set Terminated
+00202469,CP-225466,a0V3W00000DpEOhUAN,Rittenadministratie (24 Months),False,Closed,2026-12-21,set Terminated
+00202469,CP-225467,a0V3W00000DpEOiUAN,Keurmerk RRS (24 Months),False,Closed,2026-12-21,set Terminated
+00202469,CP-225468,a0V3W00000DpEOjUAN,Snelheid (24 Months),False,Closed,2026-12-21,set Terminated
+00202847,CP-225554,a0V3W00000DpEQ7UAN,Live volgen (24 Months),False,Closed,2027-01-01,set Terminated
+00203023,CP-225614,a0V3W00000DpER5UAN,Live volgen (12 Months),False,Closed,2027-01-03,set Terminated
+00203031,CP-225620,a0V3W00000DpERBUA3,Live volgen (24 Months),False,Closed,2027-01-04,set Terminated
+00203258,CP-225691,a0V3W00000DpESKUA3,Rittenadministratie (24 Months),False,Closed,2027-01-08,set Terminated
+00203402,CP-225750,a0V3W00000DpETHUA3,Live volgen (12 Months),False,Closed,2027-01-10,set Terminated
+00203828,CP-225869,a0V3W00000DpEVCUA3,Snelheid (12 Months),False,Closed,2027-01-18,set Terminated
+00203960,CP-225919,a0V3W00000DpEW0UAN,Rittenadministratie (12 Months),False,Closed,2027-01-15,set Terminated
+00203981,CP-230688,a0V3W00000DpFt9UAF,Snelheid (12 Months),False,Closed,2027-01-22,set Terminated
+00204020,CP-238697,a0V3W00000DpHyeUAF,Live volgen (12 Months),False,Closed,2027-01-23,set Terminated
+00204110,CP-225965,a0V3W00000DpEWkUAN,Live volgen (12 Months),False,Closed,2027-01-25,set Terminated
+00204168,CP-225994,a0V3W00000DpEXDUA3,Live volgen (12 Months),False,Closed,2027-01-28,set Terminated
+00204437,CP-238689,a0V3W00000DpHyWUAV,Live volgen (12 Months),False,Closed,2027-02-02,set Terminated
+00204460,CP-226099,a0V3W00000DpEYuUAN,Live volgen (12 Months),False,Closed,2027-02-02,set Terminated
+00204460,CP-226100,a0V3W00000DpEYvUAN,Rittenadministratie (12 Months),False,Closed,2027-02-02,set Terminated
+00204460,CP-238884,a0V3W00000DpI1fUAF,Kilometerstand Rapportering (12 Months),False,Closed,2027-02-02,set Terminated
+00204632,CP-238715,a0V3W00000DpHywUAF,Live volgen (24 Months),False,Closed,2027-02-07,set Terminated
+00204849,CP-226235,a0V3W00000DpEbGUAV,Live volgen (12 Months),False,Closed,2027-02-13,set Terminated
+00205279,CP-226402,a0V3W00000DpEdxUAF,Live volgen (12 Months),False,Closed,2027-02-21,set Terminated
+00205320,CP-226416,a0V3W00000DpEeBUAV,Keurmerk RRS (12 Months),False,Closed,2027-02-22,set Terminated
+00206093,CP-226717,a0V3W00000DpEj2UAF,Live volgen (24 Months),False,Closed,2027-03-08,set Terminated
+00206229,CP-226766,a0V3W00000DpEjpUAF,Diefstalopsporing (12 Months),False,Closed,2027-03-11,set Terminated
+00206286,CP-226787,a0V3W00000DpEkAUAV,Live volgen (12 Months),False,Closed,2027-03-13,set Terminated
+00206301,CP-238940,a0V3W00000DpI2ZUAV,Live volgen (12 Months),False,Closed,2027-03-13,set Terminated
+00206399,CP-238835,a0V3W00000DpI0sUAF,Live volgen (12 Months),False,Closed,2027-03-15,set Terminated
+00206431,CP-226851,a0V3W00000DpElCUAV,Live volgen (12 Months),False,Closed,2027-03-16,set Terminated
+00206664,CP-226958,a0V3W00000DpEmvUAF,Live volgen (24 Months),False,Closed,2027-02-06,set Terminated
+00206664,CP-226959,a0V3W00000DpEmwUAF,Rittenadministratie (24 Months),False,Closed,2027-02-06,set Terminated
+00206730,CP-226971,a0V3W00000DpEn8UAF,Live volgen (24 Months),False,Closed,2027-03-23,set Terminated
+00206730,CP-226972,a0V3W00000DpEn9UAF,Rittenadministratie (24 Months),False,Closed,2027-03-23,set Terminated
+00206730,CP-226973,a0V3W00000DpEnAUAV,Keurmerk RRS (24 Months),False,Closed,2027-03-23,set Terminated
+00206897,CP-227028,a0V3W00000DpEo3UAF,Rittenadministratie (12 Months),False,Closed,2027-03-28,set Terminated
+00207103,CP-227106,a0V3W00000DpEpJUAV,Rittenadministratie (12 Months),False,Closed,2027-04-02,set Terminated
+00207132,CP-227112,a0V3W00000DpEpPUAV,Live volgen (24 Months),False,Closed,2027-04-03,set Terminated
+00207132,CP-227113,a0V3W00000DpEpQUAV,Rittenadministratie (24 Months),False,Closed,2027-04-03,set Terminated
+00207132,CP-227114,a0V3W00000DpEpRUAV,Kilometerstand Rapportering (24 Months),False,Closed,2027-04-03,set Terminated
+00207132,CP-227115,a0V3W00000DpEpSUAV,Stilstand Rapportering (12 Months),False,Closed,2027-04-03,set Terminated
+00207132,CP-227116,a0V3W00000DpEpTUAV,Keurmerk RRS (24 Months),False,Closed,2027-04-03,set Terminated
+00207665,CP-227358,a0V3W00000DpEtNUAV,Live volgen (24 Months),False,Closed,2027-04-12,set Terminated
+00207720,CP-239149,a0V3W00000DpI5wUAF,Live volgen (12 Months),False,Closed,2027-04-13,set Terminated
+00207852,CP-227417,a0V3W00000DpEuKUAV,Live volgen (24 Months),False,Closed,2027-04-18,set Terminated
+00207852,CP-227418,a0V3W00000DpEuLUAV,Rittenadministratie (24 Months),False,Closed,2027-04-18,set Terminated
+00207852,CP-227419,a0V3W00000DpEuMUAV,Kilometerstand Rapportering (24 Months),False,Closed,2027-04-18,set Terminated
+00207852,CP-227420,a0V3W00000DpEuNUAV,Snelheid (24 Months),False,Closed,2027-04-18,set Terminated
+00207955,CP-227466,a0V3W00000DpEvCUAV,Live volgen (12 Months),False,Closed,2027-04-20,set Terminated
+00207973,CP-227472,a0V3W00000DpEvIUAV,Rittenadministratie (12 Months),False,Closed,2027-04-20,set Terminated
+00207973,CP-227473,a0V3W00000DpEvJUAV,Keurmerk RRS (12 Months),False,Closed,2027-04-20,set Terminated
+00208184,CP-227532,a0V3W00000DpEwGUAV,Live volgen (12 Months),False,Closed,2027-04-27,set Terminated
+00208296,CP-227580,a0V3W00000DpEx2UAF,Live volgen (12 Months),False,Closed,2027-05-01,set Terminated
+00208568,CP-227675,a0V3W00000DpEyZUAV,Kilometerstand Rapportering (12 Months),False,Closed,2027-05-12,set Terminated
+00208568,CP-227676,a0V3W00000DpEyaUAF,Keurmerk RRS (12 Months),False,Closed,2027-05-12,set Terminated
+00208577,CP-227678,a0V3W00000DpEycUAF,Rittenadministratie (12 Months),False,Closed,2027-05-14,set Terminated
+00208577,CP-227679,a0V3W00000DpEydUAF,Keurmerk RRS (12 Months),False,Closed,2027-05-14,set Terminated
+00208592,CP-227680,a0V3W00000DpEyeUAF,Live volgen (12 Months),False,Closed,2027-05-04,set Terminated
+00208846,CP-227748,a0V3W00000DpEzkUAF,Live volgen (12 Months),False,Closed,2027-05-18,set Terminated
+00208859,CP-239043,a0V3W00000DpI4EUAV,Live volgen (12 Months),False,Closed,2027-05-21,set Terminated
+00209010,CP-227801,a0V3W00000DpF0bUAF,Live volgen (12 Months),False,Closed,2027-05-23,set Terminated
+00209254,CP-239073,a0V3W00000DpI4iUAF,Live volgen (12 Months),False,Closed,2027-05-31,set Terminated
+00209488,CP-227924,a0V3W00000DpF2aUAF,Live volgen (1 Month),False,Closed,2026-12-06,set Terminated
+00209488,CP-227925,a0V3W00000DpF2bUAF,Rittenadministratie (1 Month),False,Closed,2026-12-06,set Terminated
+00209488,CP-227926,a0V3W00000DpF2cUAF,Snelheid (1 Month),False,Closed,2026-12-06,set Terminated
+00209634,CP-227975,a0V3W00000DpF3PUAV,Live volgen (12 Months),False,Closed,2027-06-09,set Terminated
+00209637,CP-227976,a0V3W00000DpF3QUAV,Live volgen (12 Months),False,Closed,2027-06-10,set Terminated
+00209707,CP-227996,a0V3W00000DpF3kUAF,Live volgen (12 Months),False,Closed,2027-06-12,set Terminated
+00209781,CP-228041,a0V3W00000DpF4TUAV,Diefstalopsporing (12 Months),False,Closed,2027-06-13,set Terminated
+00209781,CP-228042,a0V3W00000DpF4UUAV,Sabotage detectie (12 Months),False,Closed,2027-06-13,set Terminated
+00209793,CP-228046,a0V3W00000DpF4YUAV,Live volgen (12 Months),False,Closed,2027-06-13,set Terminated
+00210023,CP-228110,a0V3W00000DpF5aUAF,Live volgen (12 Months),False,Closed,2027-06-19,set Terminated
+00210222,CP-228154,a0V3W00000DpF6IUAV,Keurmerk RRS (24 Months),False,Closed,2027-06-24,set Terminated
+00210250,CP-239183,a0V3W00000DpI6UUAV,Rittenadministratie (12 Months),False,Closed,2027-06-25,set Terminated
+00210303,CP-228170,a0V3W00000DpF6YUAV,Live volgen (12 Months),False,Closed,2027-06-26,set Terminated
+00210670,CP-228310,a0V3W00000DpF8oUAF,Live volgen (12 Months),False,Closed,2027-07-04,set Terminated
+00210748,CP-228342,a0V3W00000DpF9KUAV,Live volgen (12 Months),False,Closed,2027-07-05,set Terminated
+00210778,CP-228353,a0V3W00000DpF9VUAV,Live volgen (1 Month),False,Closed,2026-12-06,set Terminated
+00210900,CP-228395,a0V3W00000DpFABUA3,Rittenadministratie (24 Months),False,Closed,2027-07-10,set Terminated
+00211597,CP-228641,a0V3W00000DpFE9UAN,Live volgen (12 Months),False,Closed,2027-07-27,set Terminated
+00211729,CP-228670,a0V3W00000DpFEcUAN,Live volgen (24 Months),False,Closed,2027-07-31,set Terminated
+00211729,CP-228671,a0V3W00000DpFEdUAN,Rittenadministratie (24 Months),False,Closed,2027-07-31,set Terminated
+00211729,CP-228672,a0V3W00000DpFEeUAN,Kilometerstand Rapportering (24 Months),False,Closed,2027-07-31,set Terminated
+00211729,CP-228673,a0V3W00000DpFEfUAN,Keurmerk RRS (24 Months),False,Closed,2027-07-31,set Terminated
+00211795,CP-228703,a0V3W00000DpFF9UAN,Live volgen (12 Months),False,Closed,2027-08-02,set Terminated
+00211919,CP-228725,a0V3W00000DpFFVUA3,Live volgen (24 Months),False,Closed,2027-08-07,set Terminated
+00212215,CP-228826,a0V3W00000DpFH8UAN,Live volgen (12 Months),False,Closed,2027-08-16,set Terminated
+00212221,CP-239322,a0V3W00000DpI8oUAF,Live volgen (12 Months),False,Closed,2027-08-16,set Terminated
+00212526,CP-230737,a0V3W00000DpFtwUAF,Live volgen (12 Months),False,Closed,2027-08-24,set Terminated
+00212556,CP-228936,a0V3W00000DpFIuUAN,Live volgen (24 Months),False,Closed,2027-08-27,set Terminated
+00212556,CP-228937,a0V3W00000DpFIvUAN,Rittenadministratie (24 Months),False,Closed,2027-08-27,set Terminated
+00212556,CP-228938,a0V3W00000DpFIwUAN,Keurmerk RRS (24 Months),False,Closed,2027-08-27,set Terminated
+00212867,CP-229107,a0V3W00000DpFLfUAN,Live volgen (24 Months),False,Closed,2027-08-31,set Terminated
+00212929,CP-229143,a0V3W00000DpFMFUA3,Live volgen (12 Months),False,Closed,2027-08-31,set Terminated
+00213238,CP-229290,a0V3W00000DpFOcUAN,Live volgen (12 Months),False,Closed,2027-09-08,set Terminated
+00214220,CP-229674,a0V3W00000DpFUoUAN,Rittenadministratie (12 Months),False,Closed,2027-10-04,set Terminated
+00214220,CP-229675,a0V3W00000DpFUpUAN,Keurmerk RRS (12 Months),False,Closed,2027-10-04,set Terminated
+00214296,CP-239617,a0V3W00000DpIDZUA3,Live volgen (12 Months),False,Closed,2027-10-05,set Terminated
+00214499,CP-229750,a0V3W00000DpFW2UAN,Keurmerk RRS (24 Months),False,Closed,2027-10-10,set Terminated
+00214506,CP-229754,a0V3W00000DpFW6UAN,Live volgen (24 Months),False,Closed,2027-10-10,set Terminated
+00214695,CP-229817,a0V3W00000DpFX7UAN,Kilometerstand Rapportering (24 Months),False,Closed,2027-10-12,set Terminated
+00214760,CP-229840,a0V3W00000DpFXUUA3,Live volgen (24 Months),False,Closed,2027-10-15,set Terminated
+00214760,CP-229841,a0V3W00000DpFXVUA3,Rittenadministratie (24 Months),False,Closed,2027-10-15,set Terminated
+00214760,CP-229842,a0V3W00000DpFXWUA3,Stilstand Rapportering (12 Months),False,Closed,2027-10-15,set Terminated
+00215025,CP-229950,a0V3W00000DpFZGUA3,Live volgen (12 Months),False,Closed,2027-10-22,set Terminated
+00215096,CP-229973,a0V3W00000DpFZdUAN,Live volgen (12 Months),False,Closed,2027-10-24,set Terminated
+00215143,CP-231925,a0V3W00000DpGDBUA3,Rittenadministratie (12 Months),False,Closed,2027-10-25,set Terminated
+00215467,CP-230093,a0V3W00000DpFbZUAV,Live volgen (12 Months),False,Closed,2027-11-02,set Terminated
+00215650,CP-230128,a0V3W00000DpFc8UAF,Live volgen (24 Months),False,Closed,2027-11-07,set Terminated
+00215807,CP-230181,a0V3W00000DpFczUAF,Rittenadministratie (12 Months),False,Closed,2027-11-10,set Terminated
+00215834,CP-230192,a0V3W00000DpFdAUAV,Live volgen (12 Months),False,Closed,2027-11-12,set Terminated
+00215910,CP-230223,a0V3W00000DpFdfUAF,Rittenadministratie (12 Months),False,Closed,2027-11-13,set Terminated
+00215963,CP-239704,a0V3W00000DpIEyUAN,Live volgen (12 Months),False,Closed,2027-11-14,set Terminated
+00216274,CP-230316,a0V3W00000DpFfAUAV,Live volgen (12 Months),False,Closed,2027-10-16,set Terminated
+00216339,CP-230323,a0V3W00000DpFfHUAV,Keurmerk RRS (24 Months),False,Closed,2026-11-24,set Terminated
+00216346,CP-230333,a0V3W00000DpFfRUAV,Live volgen (12 Months),False,Closed,2026-11-24,set Terminated
+00216448,CP-230359,a0V3W00000DpFfrUAF,Rittenadministratie (12 Months),False,Closed,2026-11-27,set Terminated
+00216448,CP-230360,a0V3W00000DpFfsUAF,Keurmerk RRS (12 Months),False,Closed,2026-11-27,set Terminated
+00216467,CP-230364,a0V3W00000DpFfwUAF,Kilometerstand Rapportering (24 Months),False,Closed,2026-11-28,set Terminated
+00216467,CP-230365,a0V3W00000DpFfxUAF,Keurmerk RRS (24 Months),False,Closed,2026-11-28,set Terminated
