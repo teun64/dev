@@ -493,6 +493,16 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.Buyer_Reference_Label__c</fieldItem>
+                <identifier>RecordBuyerReferenceLabelcField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Buyer_Reference__c</fieldItem>
                 <identifier>RecordBuyerReferencecField</identifier>
             </fieldInstance>

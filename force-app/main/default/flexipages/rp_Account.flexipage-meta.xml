@@ -1445,6 +1445,16 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.Buyer_Reference_Label__c</fieldItem>
+                <identifier>RecordBuyer_Reference_Label_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Buyer_Reference__c</fieldItem>
                 <identifier>RecordBuyer_Reference_cField</identifier>
             </fieldInstance>

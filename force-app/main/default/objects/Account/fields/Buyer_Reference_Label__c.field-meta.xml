@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Buyer_Reference_Label__c</fullName>
+    <description>Label that belongs to the Buyer Reference, e.g. "Bestellnummer". Shown on the invoice PDF as "Label : Buyer Reference". Not sent in the e-invoice BT-10. Copied to the invoice when it is finalized.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Optional text in front of the Buyer Reference on the invoice PDF, e.g. Bestellnummer. No colon or semicolon.</inlineHelpText>
+    <label>Buyer Reference Label</label>
+    <length>80</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

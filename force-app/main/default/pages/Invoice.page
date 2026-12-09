@@ -70,7 +70,7 @@
                             </th>
                             <th class="invoiceHeaderGeneralCell" colspan="10">
                                 <apex:outputPanel rendered="{!NOT(ISBLANK(invoice.Buyer_Reference__c))}" layout="none">
-                                    <apex:outputText value="{!invoice.Buyer_Reference__c}" />
+                                    <apex:outputText value="{!IF(ISBLANK(invoice.Buyer_Reference_Label__c), '', SUBSTITUTE(invoice.Buyer_Reference_Label__c, ';', '') & ' : ')}{!invoice.Buyer_Reference__c}" />
                                 </apex:outputPanel>&nbsp;
                             </th>
                         </tr>
@@ -391,7 +391,7 @@
                             </th>
                             <th class="invoiceHeaderGeneralCell pLeft tLeft" colspan="10">
                                 <apex:outputPanel rendered="{!NOT(ISBLANK(invoice.Buyer_Reference__c))}" layout="none">
-                                    <apex:outputText value="{!invoice.Buyer_Reference__c}" />
+                                    <apex:outputText value="{!IF(ISBLANK(invoice.Buyer_Reference_Label__c), '', SUBSTITUTE(invoice.Buyer_Reference_Label__c, ';', '') & ' : ')}{!invoice.Buyer_Reference__c}" />
                                 </apex:outputPanel>&nbsp;
                             </th>
                         </tr>

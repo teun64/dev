@@ -7,9 +7,12 @@ PDF (`Invoice.page`, `Ctrl_Invoice`) and e-invoice XML (`Svc_CIIInvoiceXmlBuilde
 Old fields, marked "- Delete" (remove at the END): Account.Cost_Center_invoicing__c, Account.Invoice_Payment_Remark__c,
 Invoice.Cost_Center_invoicing__c, Invoice.Payment_Remark__c. `hasPaymentRemark__c` is kept (formula now on Buyer_Reference_Remark__c).
 
-## State
-- dev: everything deployed (fields, FLS, flows, Apex, page, layouts, flexipages). Related tests pass (31 of 33; the 2 failing are unrelated Test_Controllers tests).
-- acc / prod: NOT deployed yet.
+## State (2026-12-09)
+- dev, acc, PROD: everything deployed incl. Buyer_Reference_Label__c (Account + Invoice, PDF shows "Label : Reference"; XML BT-10 = reference only).
+- Prod order used: fields -> FLS (fls_grant.apex + fls_grant_label.apex, ~15 parents refused: permission set groups / integration profiles) -> DATA LOAD (accounts 94 ok; invoices 1,400 bulk + 851 via retry_single.py; bulk hits the package BeforeUpdate NPE, single REST updates mostly work) -> Apex+page (Odoo intake classes are NOT in prod: left out) -> layouts/pages/flows from prod's own copies, flows activated by hand (rbu v37, rac_Opportunity v10, scr_Invoice_Create_Credit v9).
+- 7 prod invoices still not loaded (package NPE even one by one): 5 Strabag Rail Fahrleitungen (DE26706216, DE26707374, DE26708374, DE26709576, DE26710787) + 2 Manuel Guerreiro (NL25001013, NL26001011). They keep the old fields only, so a re-rendered PDF/XML shows no reference.
+- Label split + normalised terms live in accounts_plan_reviewed.csv (Bestellnummer, Vereinbarungsnummer, Auftragsnummer, Referenznummer, Inkoopordernummer, Standort, LE, Vermerk, Bereich).
+- Still to do: delete the 4 old fields at the very end (hasPaymentRemark__c stays); finalize flow never run end to end.
 
 ## Rollout order per org (acc first, then prod only on the user's explicit go)
 1. Snapshot Invoice object settings: `bash .scratch/objectSettingsCheck/objsettings.sh snap <org> Subscription25__Invoice__c before`

@@ -209,6 +209,13 @@
             </value>
         </assignmentItems>
         <assignmentItems>
+            <assignToReference>$Record.Buyer_Reference_Label__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Subscription25__Account__r.Buyer_Reference_Label__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
             <assignToReference>$Record.Sales_Channel__c</assignToReference>
             <operator>Assign</operator>
             <value>

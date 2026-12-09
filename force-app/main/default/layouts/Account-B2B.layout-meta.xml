@@ -483,6 +483,10 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
+                <field>Buyer_Reference_Label__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
                 <field>Buyer_Reference__c</field>
             </layoutItems>
             <layoutItems>
