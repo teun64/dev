@@ -764,3 +764,4 @@ Status per stage (dev / acc / prod):
 - **Direct_Debit_Form_Reference__c 12-10**: debtor number from Account.FinancialDebtorNumber__c (fallback own number); dev ✔ acc ✔ prod ✔ (field only). 34 of 165,075 debtor rows differ from their Account number (replaced numbers), their reference changes. Commit 69ada7b. 416 untracked Account files from the retrieve removed.
 - **Prod deleted fields 12-10**: Historic_Debtor_Number__c Exact_* erased by the user in Setup; Subscription25__Debtor_Number__c had nothing to erase (user checked Setup; describe shows no Exact_*/_del fields on either object). No Erase left.
 - **Open items card prod UI check 12-10**: user confirmed it works on account 0011t00000G7znGAAR (Financial tab). Prod complete.
+- 12-10: ps_miFinancialOpenItems also in prod pg_miFinance (deployed from prod's own group copy, not in repo). Dev stub Batch_FinalizeInvoicesLimited left (ghost job 707bd00000H2Zr7, retry later).
