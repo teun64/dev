@@ -36,7 +36,7 @@ public without sharing class Ctrl_Invoice {
           , Subscription25__VAT_Number__c, Subscription25__Invoice_Number__c
           , Subscription25__Billing_Country__c, Subscription25__Billing_City__c, Subscription25__Billing_Street__c, Subscription25__Billing_Postal_Code__c
           , Subscription25__Contact_Person__c, Subscription25__Contact_Person__r.Name
-          , Language__c, Account_Contract__c, Payment_Method_Result__c, Sales_Channel__c, New_Branding__c, Buyer_Reference__c, Buyer_Reference_Label__c, Invoice_Description__c
+          , Language__c, Account_Contract__c, Payment_Method_Result__c, Sales_Channel__c, New_Branding__c, Buyer_Reference__c, Buyer_Reference_Label__c, Buyer_Accounting_Reference__c, Buyer_Order_Reference__c, Invoice_Description__c
           , Percentage_VAT__c, Amount_VAT__c, Amount_Gross__c, IsPrivate__c
         FROM
           Subscription25__Invoice__c
@@ -174,6 +174,15 @@ public without sharing class Ctrl_Invoice {
 
   public Subscription25__Debtor_Number__c getDebtorNumber() {
     return this.debtorNumber;
+  }
+
+  // Reference shown in the invoice header: buyer reference (BT-10), else the order number (BT-13: the invoice's own PO, else the frozen
+  // buyer order reference), else the buyer accounting reference / cost center (BT-19). Empty when none is filled.
+  public String getHeaderReference() {
+    if (String.isNotBlank(invoice.Buyer_Reference__c)) return invoice.Buyer_Reference__c;
+    if (String.isNotBlank(invoice.Subscription25__Purchase_Order_Number__c)) return invoice.Subscription25__Purchase_Order_Number__c;
+    if (String.isNotBlank(invoice.Buyer_Order_Reference__c)) return invoice.Buyer_Order_Reference__c;
+    return invoice.Buyer_Accounting_Reference__c;
   }
 
   public Subscription25__Invoice__c getInvoice() {

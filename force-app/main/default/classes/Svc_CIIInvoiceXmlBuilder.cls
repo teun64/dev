@@ -114,7 +114,8 @@ public with sharing class Svc_CIIInvoiceXmlBuilder {
     private static void buildHeaderTradeAgreement(Dom.XmlNode tradeTransaction, InvoiceData data) {
         Dom.XmlNode agreement = ram(tradeTransaction, 'ApplicableHeaderTradeAgreement');
 
-        if (String.isNotBlank(data.buyerReference)) {
+        // BT-10 is optional in EN 16931: it is left out when a more specific reference is sent (BT-13 order reference or BT-19 accounting reference).
+        if (String.isNotBlank(data.buyerReference) && String.isBlank(data.purchaseOrderNumber) && String.isBlank(data.buyerAccountingReference)) {
             ramText(agreement, 'BuyerReference', data.buyerReference);
         }
 
@@ -223,6 +224,11 @@ public with sharing class Svc_CIIInvoiceXmlBuilder {
         ramAmount(summation, 'TaxTotalAmount', data.vatAmount, data.currencyCode);
         ramAmount(summation, 'GrandTotalAmount', data.grossAmount, null);
         ramAmount(summation, 'DuePayableAmount', data.grossAmount, null);
+
+        // BT-19 buyer accounting reference: last element of the settlement block in the CII sequence.
+        if (String.isNotBlank(data.buyerAccountingReference)) {
+            ramText(ram(settlement, 'ReceivableSpecifiedTradeAccountingAccount'), 'ID', data.buyerAccountingReference.trim());
+        }
     }
 
     // ---- XML helpers -----------------------------------------------------------------------
@@ -279,7 +285,7 @@ public with sharing class Svc_CIIInvoiceXmlBuilder {
             SELECT
                 Id, Subscription25__Invoice_Number__c, Subscription25__Invoice_Date__c, Subscription25__Due_Date__c,
                 Subscription25__Total_Amount__c, Amount_Gross__c, Amount_VAT__c,
-                Subscription25__Purchase_Order_Number__c, Buyer_Reference__c, Buyer_Reference_Remark__c, Payment_Method_Result__c,
+                Subscription25__Purchase_Order_Number__c, Buyer_Reference__c, Buyer_Reference_Remark__c, Buyer_Accounting_Reference__c, Buyer_Order_Reference__c, Payment_Method_Result__c,
                 Subscription25__Account__c, Subscription25__Administration__c, Reseller__c,
                 Subscription25__VAT_Number__c,
                 Subscription25__Account__r.Name, Subscription25__Account__r.BillingCountryCode,
@@ -398,7 +404,9 @@ public with sharing class Svc_CIIInvoiceXmlBuilder {
         // (rbu_Subscription25_Invoice_c), never read live from the account; empty when not filled
         data.buyerReference = invoice.Buyer_Reference__c;
         data.buyerReferenceRemark = invoice.Buyer_Reference_Remark__c;
-        data.purchaseOrderNumber = invoice.Subscription25__Purchase_Order_Number__c;
+        data.buyerAccountingReference = invoice.Buyer_Accounting_Reference__c;
+        // BT-13: the invoice's own order number wins; otherwise the customer's frozen account-level order reference.
+        data.purchaseOrderNumber = String.isNotBlank(invoice.Subscription25__Purchase_Order_Number__c) ? invoice.Subscription25__Purchase_Order_Number__c : invoice.Buyer_Order_Reference__c;
 
         Subscription25__Administration__c adm = invoice.Subscription25__Administration__r;
         data.sellerName = firstNonBlank(entity.Business_Name__c, adm.Subscription25__Billing_Name__c);
@@ -506,6 +514,7 @@ public with sharing class Svc_CIIInvoiceXmlBuilder {
         String invoiceTypeCode;
         String buyerReference;
         String buyerReferenceRemark;
+        String buyerAccountingReference;
         String purchaseOrderNumber;
         String currencyCode;
         String unclPaymentMeansCode;

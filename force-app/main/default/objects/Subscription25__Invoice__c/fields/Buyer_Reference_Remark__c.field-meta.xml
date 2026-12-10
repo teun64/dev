@@ -4,7 +4,7 @@
     <description>Free text next to the buyer reference (e.g. service recipient), copied from the account when the invoice status changes to finalized and static after that. Printed on the PDF and sent as invoice note (BT-22).</description>
     <externalId>false</externalId>
     <inlineHelpText>Remark next to the buyer reference as it was on the account when this invoice was finalized.</inlineHelpText>
-    <label>Buyer Reference Remark</label>
+    <label>Buyer Invoice Notes</label>
     <required>false</required>
     
     <trackHistory>false</trackHistory>

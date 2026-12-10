@@ -507,6 +507,26 @@
                 <identifier>RecordBuyerReferencecField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Buyer_Accounting_Reference__c</fieldItem>
+                <identifier>RecordBuyerAccountingReferencecField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Buyer_Order_Reference__c</fieldItem>
+                <identifier>RecordBuyerOrderReferencecField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-124bb244-60f7-49c2-b87c-15bccd328fb9</name>
         <type>Facet</type>
     </flexiPageRegions>

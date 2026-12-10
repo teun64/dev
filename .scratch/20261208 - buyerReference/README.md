@@ -31,3 +31,8 @@ Invoice.Cost_Center_invoicing__c, Invoice.Payment_Remark__c. `hasPaymentRemark__
 ## Dry run result (prod, 2026-12-08, read-only)
 Accounts 94: 21 cost center -> Buyer Reference; 19 "Referenzcode/Kostenstelle <code> ..." split; 26 remarks that look like a purchase order (PO?) and 28 other remarks stay as remark only (review).
 Invoices: 1,898 take their own frozen old copy, 360 take the planned account value.
+
+## TO STATE IN THE MANUAL (decided 2026-12-10)
+- XML rule: Buyer Reference (BT-10) is LEFT OUT of the e-invoice XML when BT-13 (order number: the invoice's own PO, else Buyer Order Reference) or BT-19 (Buyer Accounting Reference) is filled. BT-10 is optional in EN 16931.
+- PUBLIC SECTOR EXCEPTION (to be written in the manual): German public bodies (XRechnung, Leitweg-ID) require BT-10. For such customers BT-10 must always be sent, so this suppression rule does not fit them. Not built yet; no such customer today as far as known. Needs a decision (e.g. an account flag) before the first public-sector customer is invoiced.
+- PDF rule: the Referenz line shows BT-10, else BT-13, else BT-19, else empty. The label is no longer printed (Germany agreed to use the reference).

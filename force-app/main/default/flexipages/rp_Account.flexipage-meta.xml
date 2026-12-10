@@ -1465,6 +1465,26 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.Buyer_Accounting_Reference__c</fieldItem>
+                <identifier>RecordBuyer_Accounting_Reference_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Buyer_Order_Reference__c</fieldItem>
+                <identifier>RecordBuyer_Order_Reference_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Buyer_Reference_Remark__c</fieldItem>
                 <identifier>RecordBuyer_Reference_Remark_cField</identifier>
             </fieldInstance>

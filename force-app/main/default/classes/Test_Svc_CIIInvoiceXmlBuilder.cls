@@ -87,6 +87,7 @@ private class Test_Svc_CIIInvoiceXmlBuilder {
         Subscription25__Invoice__c inv = Test_Data.createInvoice(adm.Id, acc.Id, 'DRAFT', false);
         inv.Buyer_Reference__c = costCenter;
         inv.Buyer_Reference_Remark__c = paymentRemark;
+        inv.Subscription25__Purchase_Order_Number__c = null;
         Database.insert(inv, AccessLevel.SYSTEM_MODE);
 
         Order ord = Test_Data.createOrder(acc.Id, adm.Id, Date.today().addDays(-14), false);
@@ -180,6 +181,42 @@ private class Test_Svc_CIIInvoiceXmlBuilder {
         System.assert(!xml.contains('<ram:BuyerReference>CC-9 '), 'The remark is not part of BT-10');
         System.assert(xml.contains('<ram:IncludedNote><ram:Content>Leistungsempfänger: Niederlassung Düsseldorf</ram:Content></ram:IncludedNote>'), 'BT-22 note holds the remark');
         System.assert(xml.indexOf('IssueDateTime') < xml.indexOf('IncludedNote'), 'IncludedNote follows IssueDateTime in the CII sequence');
+    }
+
+    @IsTest
+    private static void test_buyerAccountingReferenceBT19(){
+        Id invId = createInvoiceFixture('PO-1', null, null, null);
+        Database.update(new Subscription25__Invoice__c(Id = invId, Buyer_Accounting_Reference__c = 'KST-4711'), AccessLevel.SYSTEM_MODE);
+        Test.startTest();
+        String xml = Svc_CIIInvoiceXmlBuilder.buildXml(invId);
+        Test.stopTest();
+        System.assert(xml.contains('<ram:ReceivableSpecifiedTradeAccountingAccount><ram:ID>KST-4711</ram:ID></ram:ReceivableSpecifiedTradeAccountingAccount>'), 'BT-19 holds the accounting reference');
+        System.assert(xml.indexOf('DuePayableAmount') < xml.indexOf('ReceivableSpecifiedTradeAccountingAccount'), 'BT-19 follows the monetary summation');
+    }
+
+    @IsTest
+    private static void test_buyerOrderReferenceBT13Fallback(){
+        Id invId = createInvoiceFixture('CC-1', null, null, null);
+        Database.update(new Subscription25__Invoice__c(Id = invId, Subscription25__Purchase_Order_Number__c = null, Buyer_Order_Reference__c = 'PO-4502'), AccessLevel.SYSTEM_MODE);
+        Test.startTest();
+        String xml = Svc_CIIInvoiceXmlBuilder.buildXml(invId);
+        Test.stopTest();
+        System.assert(xml.contains('<ram:BuyerOrderReferencedDocument><ram:IssuerAssignedID>PO-4502</ram:IssuerAssignedID>'), 'BT-13 falls back to the buyer order reference');
+    }
+
+    @IsTest
+    private static void test_buyerReferenceLeftOutWhenBT13OrBT19Filled(){
+        Id invId = createInvoiceFixture('REF-5', null, null, null);
+        Database.update(new Subscription25__Invoice__c(Id = invId, Buyer_Accounting_Reference__c = 'KST-5'), AccessLevel.SYSTEM_MODE);
+        String xml = Svc_CIIInvoiceXmlBuilder.buildXml(invId);
+        System.assert(!xml.contains('<ram:BuyerReference>'), 'BT-10 is left out when BT-19 is filled');
+        Database.update(new Subscription25__Invoice__c(Id = invId, Buyer_Accounting_Reference__c = null, Buyer_Order_Reference__c = 'PO-5'), AccessLevel.SYSTEM_MODE);
+        xml = Svc_CIIInvoiceXmlBuilder.buildXml(invId);
+        System.assert(!xml.contains('<ram:BuyerReference>'), 'BT-10 is left out when BT-13 is filled');
+        System.assert(xml.contains('PO-5'), 'BT-13 is sent');
+        Database.update(new Subscription25__Invoice__c(Id = invId, Buyer_Order_Reference__c = null), AccessLevel.SYSTEM_MODE);
+        xml = Svc_CIIInvoiceXmlBuilder.buildXml(invId);
+        System.assert(xml.contains('<ram:BuyerReference>REF-5</ram:BuyerReference>'), 'BT-10 is sent when it is the only reference');
     }
 
     @IsTest

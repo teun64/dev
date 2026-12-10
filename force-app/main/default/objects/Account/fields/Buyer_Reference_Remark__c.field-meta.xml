@@ -4,7 +4,7 @@
     <description>Free text next to the buyer reference, e.g. the service recipient (Leistungsempfänger) or instructions of the customer. Printed on the PDF and sent as invoice note (BT-22). Copied to the invoice when it is finalized.</description>
     <externalId>false</externalId>
     <inlineHelpText>Extra text that belongs to the buyer reference, e.g. the service recipient (Leistungsempfänger). Printed on the invoice.</inlineHelpText>
-    <label>Buyer Reference Remark</label>
+    <label>Buyer Invoice Notes</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>

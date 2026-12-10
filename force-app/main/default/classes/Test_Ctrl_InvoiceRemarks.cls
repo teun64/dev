@@ -33,4 +33,23 @@ private class Test_Ctrl_InvoiceRemarks {
         contr.getPaymentRemark();
         Test.stopTest();
     }
+    @IsTest
+    private static void test_headerReferenceFallback(){
+        Subscription25__Administration__c adm = Test_Data.createAdministration(true);
+        Account acc = Test_Data.createAccount('CustomerNL', '12345', 'B2B', true);
+        Subscription25__Debtor_Number__c dnr = Test_Data.createDebtorNumber(adm.Id, acc.Id, true);
+        Subscription25__Invoice__c inv = Test_Data.createInvoice(adm.Id, acc.Id, 'DRAFT', true);
+        Test.setCurrentPage(new PageReference('/apex/Invoice'));
+        ApexPages.currentPage().getParameters().put('id', inv.Id);
+
+        Database.update(new Subscription25__Invoice__c(Id = inv.Id, Subscription25__Purchase_Order_Number__c = null,
+            Buyer_Reference__c = null, Buyer_Order_Reference__c = null, Buyer_Accounting_Reference__c = 'KST-1'), AccessLevel.SYSTEM_MODE);
+        System.assertEquals('KST-1', new Ctrl_Invoice().getHeaderReference(), 'BT-19 is the last fallback');
+        Database.update(new Subscription25__Invoice__c(Id = inv.Id, Buyer_Order_Reference__c = 'PO-1'), AccessLevel.SYSTEM_MODE);
+        System.assertEquals('PO-1', new Ctrl_Invoice().getHeaderReference(), 'BT-13 before BT-19');
+        Database.update(new Subscription25__Invoice__c(Id = inv.Id, Buyer_Reference__c = 'REF-1'), AccessLevel.SYSTEM_MODE);
+        System.assertEquals('REF-1', new Ctrl_Invoice().getHeaderReference(), 'BT-10 first');
+        Database.update(new Subscription25__Invoice__c(Id = inv.Id, Buyer_Reference__c = null, Buyer_Order_Reference__c = null, Buyer_Accounting_Reference__c = null), AccessLevel.SYSTEM_MODE);
+        System.assert(String.isBlank(new Ctrl_Invoice().getHeaderReference()), 'empty when none is filled');
+    }
 }

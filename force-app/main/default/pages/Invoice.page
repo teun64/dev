@@ -64,13 +64,13 @@
                                 <apex:outputField value="{!invoice.Subscription25__Invoice_Number__c}" />
                             </th>
                             <th class="invoiceHeaderGeneralCell" colspan="5">
-                                <apex:outputPanel rendered="{!NOT(ISBLANK(invoice.Buyer_Reference__c))}" layout="none">
+                                <apex:outputPanel rendered="{!NOT(ISBLANK(headerReference))}" layout="none">
                                     {!$Label.InvoiceReference}&nbsp;:
                                 </apex:outputPanel>&nbsp;   
                             </th>
                             <th class="invoiceHeaderGeneralCell" colspan="10">
-                                <apex:outputPanel rendered="{!NOT(ISBLANK(invoice.Buyer_Reference__c))}" layout="none">
-                                    <apex:outputText value="{!IF(ISBLANK(invoice.Buyer_Reference_Label__c), '', SUBSTITUTE(invoice.Buyer_Reference_Label__c, ';', '') & ' : ')}{!invoice.Buyer_Reference__c}" />
+                                <apex:outputPanel rendered="{!NOT(ISBLANK(headerReference))}" layout="none">
+                                    <apex:outputText value="{!headerReference}" />
                                 </apex:outputPanel>&nbsp;
                             </th>
                         </tr>
@@ -385,13 +385,13 @@
                                 <apex:outputField value="{!invoice.Subscription25__Invoice_Number__c}" />
                             </th>
                             <th class="invoiceHeaderGeneralCell tLeft" colspan="5">
-                                <apex:outputPanel rendered="{!NOT(ISBLANK(invoice.Buyer_Reference__c))}" layout="none">
+                                <apex:outputPanel rendered="{!NOT(ISBLANK(headerReference))}" layout="none">
                                     {!$Label.InvoiceReference}&nbsp;:
                                 </apex:outputPanel>&nbsp;   
                             </th>
                             <th class="invoiceHeaderGeneralCell pLeft tLeft" colspan="10">
-                                <apex:outputPanel rendered="{!NOT(ISBLANK(invoice.Buyer_Reference__c))}" layout="none">
-                                    <apex:outputText value="{!IF(ISBLANK(invoice.Buyer_Reference_Label__c), '', SUBSTITUTE(invoice.Buyer_Reference_Label__c, ';', '') & ' : ')}{!invoice.Buyer_Reference__c}" />
+                                <apex:outputPanel rendered="{!NOT(ISBLANK(headerReference))}" layout="none">
+                                    <apex:outputText value="{!headerReference}" />
                                 </apex:outputPanel>&nbsp;
                             </th>
                         </tr>

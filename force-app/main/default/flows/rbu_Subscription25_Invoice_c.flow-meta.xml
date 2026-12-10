@@ -216,6 +216,20 @@
             </value>
         </assignmentItems>
         <assignmentItems>
+            <assignToReference>$Record.Buyer_Accounting_Reference__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Subscription25__Account__r.Buyer_Accounting_Reference__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Buyer_Order_Reference__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Subscription25__Account__r.Buyer_Order_Reference__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
             <assignToReference>$Record.Sales_Channel__c</assignToReference>
             <operator>Assign</operator>
             <value>
