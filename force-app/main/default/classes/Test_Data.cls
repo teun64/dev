@@ -467,7 +467,7 @@ public with sharing class Test_Data {
             PermissionSet permission = [
                 SELECT Id
                 FROM PermissionSet
-                WHERE Name = 'ps_miAPISystemIntegration'
+                WHERE Name = 'ps_miAPIPlatformIntegration'
             ];
 
             System.runAs(new User(Id = UserInfo.getUserId())) {
