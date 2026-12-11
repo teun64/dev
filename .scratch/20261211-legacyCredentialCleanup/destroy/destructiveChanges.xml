@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?><Package xmlns="http://soap.sforce.com/2006/04/metadata">
+<types><members>nc_FinancialSystemDE</members><members>nc_FinancialSystemNL</members><name>NamedCredential</name></types>
+<types><members>ec_FinancialSystemDE</members><members>ec_FinancialSystemNL</members><members>FinancialSystemProcessNL</members><name>ExternalCredential</name></types>
+<types><members>Exact_DE</members><members>Exact_NL</members><members>FinancialSystemProcessNL</members><name>AuthProvider</name></types>
+</Package>

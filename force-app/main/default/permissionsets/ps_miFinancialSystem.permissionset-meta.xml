@@ -14,14 +14,6 @@
     </customPermissions>
     <externalCredentialPrincipalAccesses>
         <enabled>true</enabled>
-        <externalCredentialPrincipal>ec_FinancialSystemDE-NamedPrincipalDE</externalCredentialPrincipal>
-    </externalCredentialPrincipalAccesses>
-    <externalCredentialPrincipalAccesses>
-        <enabled>true</enabled>
-        <externalCredentialPrincipal>ec_FinancialSystemNL-NamedPrincipalNL</externalCredentialPrincipal>
-    </externalCredentialPrincipalAccesses>
-    <externalCredentialPrincipalAccesses>
-        <enabled>true</enabled>
         <externalCredentialPrincipal>ec_FinSysFI_UK-np_FinSysFI_UK</externalCredentialPrincipal>
     </externalCredentialPrincipalAccesses>
     <externalCredentialPrincipalAccesses>

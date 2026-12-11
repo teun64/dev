@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>Inv_FinancialSystemAccount</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>Inv_FinancialSystemOrder</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>cp_miFinancialSystemSync</name>
+    </customPermissions>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>ec_FinSysFI_UK-np_FinSysFI_UK</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>ec_FinSysTM_UK-np_FinSysTM_UK</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
+    <description>Financial system (Exact) sync and finalize: Account and Order sync actions (cp_miFinancialSystemSync) and the named principals NL, DE and UK (TM sync, FI finalize). The old Exact sync classes were removed. Backup/subset: ps_miSyncFinancialSystem.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>miFinancialSystem (ps)</label>
+    <objectPermissions>
+        <allowCreate>false</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>false</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>UserExternalCredential</object>
+        <viewAllFields>false</viewAllFields>
+        <viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+</PermissionSet>
