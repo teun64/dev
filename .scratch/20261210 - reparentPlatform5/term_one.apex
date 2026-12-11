@@ -1,0 +1,12 @@
+Id contractId='800AO000000QXohYAG'; Id cpId='a0VAO000001VcnB2AS';
+Date td=Date.newInstance(2026,11,30);
+Contract c=[SELECT Id,StartDate FROM Contract WHERE Id=:contractId];
+Subscription25.Neko_Contract_0.ContractProductCorrectorInput input = new Subscription25.Neko_Contract_0.ContractProductCorrectorInput();
+input.contractProductIds = new Set<Id>{cpId};
+input.createCorrectionsFrom = td.addDays(1);
+input.saveCorrections = true;
+Subscription25.Neko_Contract_0.ContractProductCorrector corr = new Subscription25.Neko_Contract_0.ContractProductCorrector(input);
+corr.runCorrection(); corr.saveCorrection();
+Database.update(new Subscription25__Contract_Product__c(Id=cpId, Service_End_Date__c=td, Subscription25__Termination_Date__c=td, Subscription25__Exclude_From_Corrections__c=true));
+Database.update(new Contract(Id=contractId, Termination_Method__c='Full Credit', Subscription25__Termination_Date__c=td, Service_End_Date__c=td));
+System.debug('DONE');
