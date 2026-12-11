@@ -133,4 +133,17 @@ private class Test_Util_System {
             'Missing label should return NOT_FOUND fallback'
         );
     }
+
+    @IsTest
+    static void cleanIban_removesWhitespaceAndInvisibleCharacters() {
+        String nbsp = String.fromCharArray(new List<Integer>{ 160 });
+        String zeroWidth = String.fromCharArray(new List<Integer>{ 8203 });
+        String bom = String.fromCharArray(new List<Integer>{ 65279 });
+        System.assertEquals('NL59INGB0670948152', Util_System.cleanIban('NL59 INGB 0670 9481 52'));
+        System.assertEquals('NL59INGB0670948152', Util_System.cleanIban('nl59ingb0670948152' + nbsp));
+        System.assertEquals('NL18RABO0118313347', Util_System.cleanIban('NL18RABO0118' + bom + '313347'));
+        System.assertEquals('NL26INGB0679062602', Util_System.cleanIban(' NL26' + zeroWidth + 'INGB0679062602\t\n'));
+        System.assertEquals(null, Util_System.cleanIban(null));
+        System.assertEquals('', Util_System.cleanIban(' ' + nbsp));
+    }
 }

@@ -188,7 +188,7 @@ global with sharing class Rest_UpsertAccountV2 {
             : String.isNotBlank(sfAcc.Bank_Account__c)
                 ? sfAcc.Bank_Account__c
                 : sfAcc.Name;
-        Util_System.setIfNotBlank(sfAcc, Account.Bank_Account_Number__c, extAcc.bankAccountNumber);
+        Util_System.setIfNotBlank(sfAcc, Account.Bank_Account_Number__c, Util_System.cleanIban(extAcc.bankAccountNumber));
         //20260114 - TRi - skip syncing customer BIC
         //Util_System.setIfNotBlank(sfAcc, Account.Bank_BIC__c, extAcc.bankAccountBic);
 
@@ -1027,8 +1027,8 @@ global with sharing class Rest_UpsertAccountV2 {
 
 		// 20221101 - TRi - force all UK - Direct Debits to I0
 		acc.Bank_Account__c = (String.isNotBlank(miAcc.bankAccountHolder)) ? miAcc.bankAccountHolder : ((String.isNotBlank(acc.Bank_Account__c)) ? acc.Bank_Account__c : acc.Name) ;
-		if (String.isNotBlank(miAcc.bankAccountNumber)) {
-			acc.Bank_Account_Number__c = miAcc.bankAccountNumber;
+		if (String.isNotBlank(Util_System.cleanIban(miAcc.bankAccountNumber))) {
+			acc.Bank_Account_Number__c = Util_System.cleanIban(miAcc.bankAccountNumber);
 		}
 		if (String.isNotBlank(miAcc.bankAccountBic)) {
 			acc.Bank_BIC__c = miAcc.bankAccountBic;

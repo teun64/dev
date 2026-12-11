@@ -46,6 +46,18 @@ private class Test_FinancialSystemFlows {
 		System.assertEquals(false, Test_Util_FinancialSystemAccount.account().SyncToFinancialSystem__c, 'No company code: rbb_Account does not flag');
 	}
 
+	@IsTest
+	static void rbbAccount_bankAccountNumber_isCleanedOnSave() {
+		Account acc = Test_Util_FinancialSystemAccount.account();
+		String nbsp = String.fromCharArray(new List<Integer>{ 160 });
+		String zeroWidth = String.fromCharArray(new List<Integer>{ 8203 });
+		Test.startTest();
+		Database.update(new Account(Id = acc.Id, Bank_Account_Number__c = 'nl59 ingb ' + nbsp + '0670 9481' + zeroWidth + ' 52' + nbsp), AccessLevel.SYSTEM_MODE);
+		Test.stopTest();
+		System.assertEquals('NL59INGB0670948152', [SELECT Bank_Account_Number__c FROM Account WHERE Id = :acc.Id WITH SYSTEM_MODE].Bank_Account_Number__c,
+			'rbb_Account strips spaces, hard spaces and invisible characters and uppercases');
+	}
+
 	private static Boolean flaggedAfter(Account change) {
 		Database.update(change, AccessLevel.SYSTEM_MODE);
 		return [SELECT SyncToFinancialSystem__c FROM Account WHERE Id = :change.Id WITH SYSTEM_MODE].SyncToFinancialSystem__c;

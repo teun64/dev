@@ -3342,7 +3342,7 @@ RIGHT((&quot;00000000&quot; + BLANKVALUE({!$Record.Bank_6_Account_Number__c},&ap
     <formulas>
         <name>fBankAccountNumber2Upper</name>
         <dataType>String</dataType>
-        <expression>UPPER({!$Record.Bank_Account_Number__c})</expression>
+        <expression>UPPER(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Bank_Account_Number__c}, &quot; &quot;, &quot;&quot;), &quot;&#160;&quot;, &quot;&quot;), &quot;&#8203;&quot;, &quot;&quot;), &quot;&#8204;&quot;, &quot;&quot;), &quot;&#8205;&quot;, &quot;&quot;), &quot;&#8288;&quot;, &quot;&quot;), &quot;&#65279;&quot;, &quot;&quot;))</expression>
     </formulas>
     <formulas>
         <name>fBankBIC</name>

@@ -195,8 +195,8 @@ global without sharing class Rest_UpsertAccount {
 		// 20221101 - TRi - force all UK - Direct Debits to I0; 20261028 TRi UK direct debit default is now pr (Stripe recurring)
 		acc.Bank_Account__c = (String.isNotBlank(miAcc.bankAccountHolder)) ? miAcc.bankAccountHolder : ((String.isNotBlank(acc.Bank_Account__c)) ? acc.Bank_Account__c : acc.Name);
 		String previousBankNumber = acc.Bank_Account_Number__c;
-		if (String.isNotBlank(miAcc.bankAccountNumber)) {
-			acc.Bank_Account_Number__c = miAcc.bankAccountNumber;
+		if (String.isNotBlank(Util_System.cleanIban(miAcc.bankAccountNumber))) {
+			acc.Bank_Account_Number__c = Util_System.cleanIban(miAcc.bankAccountNumber);
 		}
 		if (String.isNotBlank(miAcc.bankAccountBic)) {
 			acc.Bank_BIC__c = miAcc.bankAccountBic;
@@ -213,8 +213,8 @@ global without sharing class Rest_UpsertAccount {
 		}
 		// 20261125 TRi UK I-code (Exact direct debit) only moves to pr when the bank account changed (the Exact mandate is then invalid) or a Stripe mandate exists; otherwise a pr payment waits for a mandate nobody asked for
 		if (miAcc.resellerId == 6 && previousContractsMethod?.left(1) == 'I' && acc.Payment_Method_Contracts__c == 'pr' && String.isBlank(acc.PayProv_MandateId__c)) {
-			String oldBank = (previousBankNumber == null) ? '' : previousBankNumber.deleteWhitespace().toUpperCase();
-			String newBank = (miAcc.bankAccountNumber == null) ? '' : miAcc.bankAccountNumber.deleteWhitespace().toUpperCase();
+			String oldBank = (previousBankNumber == null) ? '' : Util_System.cleanIban(previousBankNumber);
+			String newBank = (miAcc.bankAccountNumber == null) ? '' : Util_System.cleanIban(miAcc.bankAccountNumber);
 			if (oldBank == newBank || newBank == '') {
 				acc.Payment_Method_Contracts__c = previousContractsMethod;
 			}

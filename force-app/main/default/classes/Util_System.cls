@@ -99,6 +99,15 @@ public with sharing class Util_System {
         return Util_System.adminMap.get(extId);
     }
 
+    /**
+     * Clean bank account number (IBAN): removes all whitespace, hard spaces and invisible characters (zero width space,
+     * word joiner, byte order mark) and uppercases it. A hidden character makes the financial system reject the bank account
+     * (callout fails on an illegal character). Null stays null. Same rule as rbb_Account (fBankAccountNumber2Upper).
+     */
+    public static String cleanIban(String value) {
+        return (value == null) ? null : value.replaceAll('[\\s\\u00A0\\u200B-\\u200D\\u2060\\uFEFF]', '').toUpperCase();
+    }
+
     public static void setIfNotBlank(SObject obj, Schema.SObjectField field, String value) {
         if (!String.isBlank(value)) {
             obj.put(field, value);
