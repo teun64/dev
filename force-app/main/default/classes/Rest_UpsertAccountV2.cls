@@ -360,6 +360,88 @@ global with sharing class Rest_UpsertAccountV2 {
         if (extAcc.billingAddress != null) {
             extAcc.billingAddress.relation = relations.get(extAcc.billingAddress.getId());
         }
+
+        Rest_UpsertAccountV2.matchExistingContacts(extAcc, relations);
+    }
+
+    private static String contactNameKey(String firstName, String middleName, String lastName) {
+        String name = ((firstName == null ? '' : firstName) + ' ' + (middleName == null ? '' : middleName) + ' ' + (lastName == null ? '' : lastName)).normalizeSpace();
+        return name == '' ? null : name.toUpperCase();
+    }
+
+    /**
+     * A contact without a relation on its external id (not yet known by the platform id) is matched to an existing contact
+     * instead of creating a duplicate, same as the V1 endpoint: first on the account (email, then name of a contact without
+     * email), then on another account by email, only when email addresses are unique (data setting Contact_UniqueEmailAddresses).
+     * Contacts that already belong to another external id of this request are never taken.
+     */
+    private static void matchExistingContacts(Rest_UpsertAccountV2.ExtAccount extAcc, Map<String, AccountContactRelation> relations) {
+        List<Rest_UpsertAccountV2.ExtContact> unmatched = new List<Rest_UpsertAccountV2.ExtContact>();
+        for (Rest_UpsertAccountV2.ExtContact dto : extAcc.getContactDTOs()) {
+            if (dto.relation == null) {
+                unmatched.add(dto);
+            }
+        }
+        if (extAcc.visitAddress != null && extAcc.visitAddress.relation == null) {
+            unmatched.add(extAcc.visitAddress);
+        }
+        if (extAcc.billingAddress != null && extAcc.billingAddress.relation == null) {
+            unmatched.add(extAcc.billingAddress);
+        }
+        if (unmatched.isEmpty()) {
+            return;
+        }
+
+        Boolean uniqueEmail = Util_System.getDataSetting('Contact_UniqueEmailAddresses');
+        Set<String> emails = new Set<String>();
+        for (Rest_UpsertAccountV2.ExtContact extCon : unmatched) {
+            String email = Util_System.sanitizeEmail(extCon.email);
+            if (String.isNotBlank(email)) {
+                emails.add(email);
+            }
+        }
+        String extIdField = extAcc.getExternalIdField();
+        String accExtId = extAcc.id;
+        String sSOQL = 'SELECT Id, AccountId, Account.' + extIdField + ', Email, FirstName, MiddleName, LastName FROM Contact WHERE Account.' + extIdField + ' = :accExtId';
+        if (uniqueEmail && !emails.isEmpty()) {
+            sSOQL += ' OR Email IN :emails';
+        }
+        List<Contact> existing = (List<Contact>) Database.queryWithBinds(sSOQL, new Map<String, Object> { 'accExtId' => accExtId, 'emails' => emails }, AccessLevel.SYSTEM_MODE);
+
+        Set<Id> claimed = new Set<Id>();
+        for (AccountContactRelation relation : relations.values()) {
+            claimed.add(relation.ContactId);
+        }
+        Map<String, Contact> accountEmail = new Map<String, Contact>();
+        Map<String, Contact> accountName = new Map<String, Contact>();
+        Map<String, Contact> otherEmail = new Map<String, Contact>();
+        for (Contact con : existing) {
+            if (claimed.contains(con.Id)) {
+                continue;
+            }
+            String email = Util_System.sanitizeEmail(con.Email);
+            Boolean onAccount = con.Account != null && String.valueOf(con.Account.get(extIdField)) == accExtId;
+            if (onAccount) {
+                if (String.isNotBlank(email)) {
+                    accountEmail.put(email, con);
+                } else if (Rest_UpsertAccountV2.contactNameKey(con.FirstName, con.MiddleName, con.LastName) != null) {
+                    accountName.put(Rest_UpsertAccountV2.contactNameKey(con.FirstName, con.MiddleName, con.LastName), con);
+                }
+            } else if (String.isNotBlank(email)) {
+                otherEmail.put(email, con);
+            }
+        }
+
+        for (Rest_UpsertAccountV2.ExtContact extCon : unmatched) {
+            String email = Util_System.sanitizeEmail(extCon.email);
+            String nameKey = Rest_UpsertAccountV2.contactNameKey(extCon.firstName, extCon.insertion, extCon.surName);
+            Contact match = (email != null && accountEmail.containsKey(email)) ? accountEmail.get(email)
+                : (nameKey != null && accountName.containsKey(nameKey)) ? accountName.get(nameKey)
+                : (uniqueEmail && email != null && otherEmail.containsKey(email)) ? otherEmail.get(email) : null;
+            if (match != null) {
+                extCon.relation = new AccountContactRelation(ContactId = match.Id);
+            }
+        }
     }
 
     private static List<Contact> handleContacts(Account sfAcc, Rest_UpsertAccountV2.ExtAccount extAcc) {
