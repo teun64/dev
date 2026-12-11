@@ -56,7 +56,7 @@ public with sharing class Svc_EmailBounce {
 					Database.update(new List<Contact>{ upd }, false, RUNNING_MODE);
 				}
 				// one follow-up case per contact: new, the open one, or reopened when the same address fails again
-				Svc_EmailErrorCase.ensureCase(cid, src.reference, null, null);
+				Svc_EmailErrorCase.ensureCase(cid, src.reference, null);
 			}
 		}
 		List<EmailMessage> release = new List<EmailMessage>();

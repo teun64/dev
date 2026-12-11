@@ -15,10 +15,27 @@ private class Test_Svc_EmailErrorCase {
 	}
 
 	@IsTest
+	static void test_queueFollowsAccountReseller() {
+		Map<String, Id> queues = new Map<String, Id>();
+		for (Group g : [SELECT Id, DeveloperName FROM Group WHERE Type = 'Queue' AND DeveloperName IN ('gqCaseInvoicing1', 'gqCaseInvoicing6')]) {
+			queues.put(g.DeveloperName, g.Id);
+		}
+		System.assert(queues.size() == 2, 'queues gqCaseInvoicing1 and gqCaseInvoicing6 are needed in the org');
+		Contact uk = makeContact('UkQueue', Datetime.now().addDays(-1));
+		update new Account(Id = uk.AccountId, Reseller_Name__c = '6', Payment_Method_Contracts__c = 'C', Payment_Method_Opportunities__c = '30');
+		Contact other = makeContact('NoQueue', Datetime.now().addDays(-1));
+		update new Account(Id = other.AccountId, Reseller_Name__c = '2', Payment_Method_Contracts__c = 'C', Payment_Method_Opportunities__c = '30');
+		Id ukCase = Svc_EmailErrorCase.ensureCase(uk.Id, 'NL26900001', null);
+		Id otherCase = Svc_EmailErrorCase.ensureCase(other.Id, 'NL26900001', null);
+		System.assertEquals(queues.get('gqCaseInvoicing6'), [SELECT OwnerId FROM Case WHERE Id = :ukCase].OwnerId, 'UK account: UK queue');
+		System.assertEquals(queues.get('gqCaseInvoicing1'), [SELECT OwnerId FROM Case WHERE Id = :otherCase].OwnerId, 'no queue for the reseller: NL');
+	}
+
+	@IsTest
 	static void test_oneOpenCaseIsReusedForTheContact() {
 		Contact c = makeContact('Reuse', Datetime.now().addDays(-1));
-		Id first = Svc_EmailErrorCase.ensureCase(c.Id, 'NL26900001', 'detail', '1');
-		Id second = Svc_EmailErrorCase.ensureCase(c.Id, 'NL26900002', null, '1');
+		Id first = Svc_EmailErrorCase.ensureCase(c.Id, 'NL26900001', 'detail');
+		Id second = Svc_EmailErrorCase.ensureCase(c.Id, 'NL26900002', null);
 		System.assertNotEquals(null, first);
 		System.assertEquals(first, second, 'a second failure of the same contact reuses the open case');
 		Case k = reload(first);
@@ -31,7 +48,7 @@ private class Test_Svc_EmailErrorCase {
 	@IsTest
 	static void test_subjectAddsContactNameOnlyWhenItDiffersFromTheAccount() {
 		Contact c = makeContact('Subject', Datetime.now().addDays(-1));
-		Id k = Svc_EmailErrorCase.ensureCase(c.Id, 'NL26900001', null, '1');
+		Id k = Svc_EmailErrorCase.ensureCase(c.Id, 'NL26900001', null);
 		String s = reload(k).Subject;
 		System.assert(s.startsWith('Email error Invoice: subject@example.com.invalid (Mail error account Subject - Mail Subject)'), s);
 		Contact same = [SELECT Id, Name, Email, Email_Error_Source__c, Account.Name FROM Contact WHERE Id = :c.Id];
@@ -43,9 +60,9 @@ private class Test_Svc_EmailErrorCase {
 	@IsTest
 	static void test_closedCaseIsReopenedWhenTheSameAddressFailsAgain() {
 		Contact c = makeContact('Reopen', Datetime.now().addDays(-1));
-		Id first = Svc_EmailErrorCase.ensureCase(c.Id, 'NL26900001', null, '1');
+		Id first = Svc_EmailErrorCase.ensureCase(c.Id, 'NL26900001', null);
 		update new Case(Id = first, Status = 'Closed');
-		System.assertEquals(first, Svc_EmailErrorCase.ensureCase(c.Id, 'NL26900001', null, '1'));
+		System.assertEquals(first, Svc_EmailErrorCase.ensureCase(c.Id, 'NL26900001', null));
 		System.assertEquals('Reopened', reload(first).Status);
 		System.assertEquals(1, [SELECT COUNT() FROM Case WHERE ContactId = :c.Id]);
 	}
@@ -53,10 +70,10 @@ private class Test_Svc_EmailErrorCase {
 	@IsTest
 	static void test_newErrorAfterTheCloseOpensANewCase() {
 		Contact c = makeContact('Newer', Datetime.now().addDays(-1));
-		Id first = Svc_EmailErrorCase.ensureCase(c.Id, 'NL26900001', null, '1');
+		Id first = Svc_EmailErrorCase.ensureCase(c.Id, 'NL26900001', null);
 		update new Case(Id = first, Status = 'Closed');
 		update new Contact(Id = c.Id, Email_Error_Date__c = Datetime.now().addHours(1));
-		Id second = Svc_EmailErrorCase.ensureCase(c.Id, 'NL26900001', null, '1');
+		Id second = Svc_EmailErrorCase.ensureCase(c.Id, 'NL26900001', null);
 		System.assertNotEquals(first, second, 'an error newer than the close = another address / new failure');
 		System.assertEquals(2, [SELECT COUNT() FROM Case WHERE ContactId = :c.Id]);
 	}
@@ -67,13 +84,13 @@ private class Test_Svc_EmailErrorCase {
 		insert a;
 		Contact c = new Contact(AccountId = a.Id, LastName = 'Clean', Email = 'clean@example.com.invalid');
 		insert c;
-		System.assertEquals(null, Svc_EmailErrorCase.ensureCase(c.Id, null, null, '1'));
+		System.assertEquals(null, Svc_EmailErrorCase.ensureCase(c.Id, null, null));
 	}
 
 	@IsTest
 	static void test_closeForClosesTheOpenCase() {
 		Contact c = makeContact('Closing', Datetime.now().addDays(-1));
-		Id k = Svc_EmailErrorCase.ensureCase(c.Id, 'NL26900001', null, '1');
+		Id k = Svc_EmailErrorCase.ensureCase(c.Id, 'NL26900001', null);
 		Svc_EmailErrorCase.closeFor(new Set<Id>{ c.Id });
 		System.assertEquals(true, reload(k).IsClosed);
 	}

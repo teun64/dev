@@ -28,7 +28,7 @@ public with sharing class Svc_EmailErrorCase {
 		}
 		Map<Id, Subscription25__Invoice__c> invoices = new Map<Id, Subscription25__Invoice__c>([
 			SELECT Id, Name, Subscription25__Invoice_Number__c, Subscription25__Email_Status__c, Subscription25__Email_Error_Message__c,
-				Subscription25__Account__c, Subscription25__Contact_Person__c, Subscription25__Administration__r.Reseller__c
+				Subscription25__Account__c, Subscription25__Contact_Person__c
 			FROM Subscription25__Invoice__c WHERE Id IN :ids WITH SYSTEM_MODE]);
 		Set<Id> contactIds = new Set<Id>();
 		for (Subscription25__Invoice__c i : invoices.values()) {
@@ -49,12 +49,11 @@ public with sharing class Svc_EmailErrorCase {
 				continue;
 			}
 			String number0 = String.isNotBlank(inv.Subscription25__Invoice_Number__c) ? inv.Subscription25__Invoice_Number__c : inv.Name;
-			String reseller = inv.Subscription25__Administration__r == null ? null : inv.Subscription25__Administration__r.Reseller__c;
 			Contact c = inv.Subscription25__Contact_Person__c == null ? null : contacts.get(inv.Subscription25__Contact_Person__c);
 			if (c == null || String.isBlank(c.Email)) {
 				// no contact or no address: one open case per account
 				if (!caseOfAccount.containsKey(inv.Subscription25__Account__c)) {
-					caseOfAccount.put(inv.Subscription25__Account__c, accountCase(inv.Subscription25__Account__c, c, number0, reseller));
+					caseOfAccount.put(inv.Subscription25__Account__c, accountCase(inv.Subscription25__Account__c, c, number0));
 				}
 				res.caseId = caseOfAccount.get(inv.Subscription25__Account__c);
 				continue;
@@ -68,7 +67,7 @@ public with sharing class Svc_EmailErrorCase {
 				if (upd != null) {
 					Database.update(new List<Contact>{ upd }, false, RUNNING_MODE);
 				}
-				caseOfContact.put(c.Id, ensureCase(c.Id, number0, inv.Subscription25__Email_Error_Message__c, reseller));
+				caseOfContact.put(c.Id, ensureCase(c.Id, number0, inv.Subscription25__Email_Error_Message__c));
 			}
 			res.caseId = caseOfContact.get(c.Id);
 		}
@@ -105,7 +104,7 @@ public with sharing class Svc_EmailErrorCase {
 	}
 
 	// the follow-up case of the contact: the open one, a reopened closed one (same address failed again) or a new one. Returns its id.
-	public static Id ensureCase(Id contactId, String reference, String detail, String reseller) {
+	public static Id ensureCase(Id contactId, String reference, String detail) {
 		Contact c = loadContacts(new Set<Id>{ contactId }).get(contactId);
 		if (c == null || String.isBlank(c.Email) || c.Email_Error_Date__c == null) {
 			return null;
@@ -130,7 +129,7 @@ public with sharing class Svc_EmailErrorCase {
 			Description = 'The email address ' + c.Email + ' of ' + c.Name + ' failed (source: ' + c.Email_Error_Source__c + ', reference: ' + c.Email_Error_Reference__c
 				+ ', first failure: ' + c.Email_Error_Date__c.format('yyyy-MM-dd HH:mm') + ').' + (String.isBlank(detail) ? '' : '\n\n' + detail),
 			Classification_Type__c = 'Invoicing', Classification_Sub_Type__c = 'Email', Classification_Reason__c = 'Delivery Failure',
-			OwnerId = queueId(reseller));
+			OwnerId = queueId(c.Account.Reseller_Name__c));
 		Database.SaveResult sr = Database.insert(n, false, RUNNING_MODE);
 		if (!sr.isSuccess()) {
 			System.debug(LoggingLevel.ERROR, 'Svc_EmailErrorCase: case not created: ' + sr.getErrors()[0].getMessage());
@@ -141,7 +140,7 @@ public with sharing class Svc_EmailErrorCase {
 	}
 
 	// no usable contact or address: one open case per account
-	private static Id accountCase(Id accountId, Contact c, String reference, String reseller) {
+	private static Id accountCase(Id accountId, Contact c, String reference) {
 		List<Case> open = [SELECT Id FROM Case WHERE AccountId = :accountId AND IsClosed = false AND Classification_Type__c = 'Invoicing'
 			AND Classification_Sub_Type__c = 'Email' AND Classification_Reason__c = 'Missing Email Address' WITH SYSTEM_MODE LIMIT 1];
 		if (!open.isEmpty()) {
@@ -150,7 +149,7 @@ public with sharing class Svc_EmailErrorCase {
 		Case n = new Case(AccountId = accountId, ContactId = c == null ? null : c.Id, Origin = 'Automated', Status = 'New',
 			Subject = 'Invoice missing email address: ' + reference,
 			Description = 'The invoice ' + reference + ' could not be mailed: no billing contact or no email address on the contact. Please investigate.',
-			Classification_Type__c = 'Invoicing', Classification_Sub_Type__c = 'Email', Classification_Reason__c = 'Missing Email Address', OwnerId = queueId(reseller));
+			Classification_Type__c = 'Invoicing', Classification_Sub_Type__c = 'Email', Classification_Reason__c = 'Missing Email Address', OwnerId = queueId(accountResellerOf(accountId)));
 		Database.SaveResult sr = Database.insert(n, false, RUNNING_MODE);
 		return sr.isSuccess() ? n.Id : null;
 	}
@@ -175,14 +174,24 @@ public with sharing class Svc_EmailErrorCase {
 	}
 
 	private static Map<Id, Contact> loadContacts(Set<Id> ids) {
-		return new Map<Id, Contact>([SELECT Id, Name, Email, AccountId, Account.Name, Email_Error_Source__c, Email_Error_Date__c, Email_Error_Address__c, Email_Error_Reference__c,
+		return new Map<Id, Contact>([SELECT Id, Name, Email, AccountId, Account.Name, Account.Reseller_Name__c, Email_Error_Source__c, Email_Error_Date__c, Email_Error_Address__c, Email_Error_Reference__c,
 			Email_Error_Followup_Case__c FROM Contact WHERE Id IN :ids WITH SYSTEM_MODE]);
 	}
 
+	private static String accountResellerOf(Id accountId) {
+		List<Account> a = [SELECT Reseller_Name__c FROM Account WHERE Id = :accountId WITH SYSTEM_MODE];
+		return a.isEmpty() ? null : a[0].Reseller_Name__c;
+	}
+
+	// One rule for every case: the queue follows Account.Reseller_Name__c (gqCaseInvoicing<code>). No queue for the code
+	// (blank, 2, 3) falls back to NL (1) and is logged, so a wrong queue is not silent.
 	private static Map<String, Id> queueCache = new Map<String, Id>();
 
 	private static Id queueId(String reseller) {
 		String r = String.isBlank(reseller) || reseller == '2' || reseller == '3' ? '1' : reseller;
+		if (r != reseller) {
+			System.debug(LoggingLevel.WARN, 'Svc_EmailErrorCase: no invoicing queue for reseller ' + reseller + ', using NL');
+		}
 		if (!queueCache.containsKey(r)) {
 			List<Group> g = [SELECT Id FROM Group WHERE Type = 'Queue' AND DeveloperName = :(QUEUE_BASE + r) WITH SYSTEM_MODE LIMIT 1];
 			queueCache.put(r, g.isEmpty() ? UserInfo.getUserId() : g[0].Id);

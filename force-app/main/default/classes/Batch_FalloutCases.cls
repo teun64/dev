@@ -32,7 +32,7 @@ global class Batch_FalloutCases implements Database.Batchable<SObject>, Database
 		for (Id cid : ids) {
 			List<String> names = missed.get(cid);
 			String detail = names == null ? null : 'The marketing mail could not be delivered. Missed campaigns:\n- ' + String.join(names, '\n- ');
-			if (Svc_EmailErrorCase.ensureCase(cid, null, detail, null) != null) {
+			if (Svc_EmailErrorCase.ensureCase(cid, null, detail) != null) {
 				created++;
 			}
 		}

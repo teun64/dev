@@ -124,7 +124,7 @@ public with sharing class Svc_CampaignFallout {
 				continue;
 			}
 			String note = 'The Fallback mail to ' + m.Contact.Email + ' (' + m.Contact.Name + ', invoice contact) also bounced (' + b.bounceType + '). The customer is still not reached.';
-			Id caseId = Svc_EmailErrorCase.ensureCase(m.Original_Contact__c, null, note, null);
+			Id caseId = Svc_EmailErrorCase.ensureCase(m.Original_Contact__c, null, note);
 			if (caseId == null) {
 				continue;
 			}
