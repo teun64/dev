@@ -236,8 +236,7 @@ public without sharing class Util_FinancialSystemAccount {
 			Account acct = accounts.get(accountId);
 			List<AccountContactRelation> acrs = toSendByAccount.get(accountId);
 			Subscription25__Administration__c admin = Util_FinancialSystem.getAdministrationForReseller(acct.Reseller_Name__c);
-			if (admin == null || admin.Subscription25__Synchronisation__c != Util_FinancialSystem.SYNC_EXACT || !admin.Subscription25__Active__c
-					|| !Util_System.isFinancialSyncAllowed(admin)) {
+			if (admin == null || admin.FinSysSyncEnabled__c != true || !Util_System.isFinancialSyncAllowed(admin)) {
 				// the account sync reports why this account cannot be synchronised
 				accountsToFlag.add(accountId);
 				continue;
@@ -452,7 +451,7 @@ public without sharing class Util_FinancialSystemAccount {
 		}
 
 		Subscription25__Administration__c admin = Util_FinancialSystem.getAdministrationForReseller(acct.Reseller_Name__c);
-		if (admin == null || admin.Subscription25__Synchronisation__c != Util_FinancialSystem.SYNC_EXACT || !admin.Subscription25__Active__c) {
+		if (admin == null || admin.FinSysSyncEnabled__c != true) {
 			throw new Util_System.CustomException('This accounts reseller does not synchronize with Exact');
 		}
 		ctx.admin = admin;

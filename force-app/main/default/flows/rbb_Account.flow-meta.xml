@@ -1547,7 +1547,7 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>dec_01_FinancialSystemSync</targetReference>
+            <targetReference>dgr_02_FinSysAdministration</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -2295,7 +2295,7 @@
         <defaultConnectorLabel>No</defaultConnectorLabel>
         <rules>
             <name>dec_01_FinancialSystemSync_Yes</name>
-            <conditionLogic>(1 AND 2) OR (30 AND (3 OR 4 OR 5 OR 6 OR 7 OR 8 OR 9 OR 10 OR 11 OR 12 OR 13 OR 14 OR 15 OR 16 OR 17 OR 18 OR 24 OR (23 AND (19 OR 20 OR 21 OR 22)) OR (29 AND (25 OR 26 OR 27 OR 28))))</conditionLogic>
+            <conditionLogic>31 AND ((1 AND 2) OR (30 AND (3 OR 4 OR 5 OR 6 OR 7 OR 8 OR 9 OR 10 OR 11 OR 12 OR 13 OR 14 OR 15 OR 16 OR 17 OR 18 OR 24 OR (23 AND (19 OR 20 OR 21 OR 22)) OR (29 AND (25 OR 26 OR 27 OR 28)))))</conditionLogic>
             <conditions>
                 <leftValueReference>$Record.Id</leftValueReference>
                 <operator>IsBlank</operator>
@@ -2504,6 +2504,13 @@
                 <operator>IsBlank</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>vFinSysSyncEnabled</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -3624,6 +3631,30 @@ TEXT({!$Record.BillingCountryCode})
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
+        <description>Gets the administration of the account's reseller and reads whether it synchronises with the financial system (formula FinSysSyncEnabled__c: active, Synchronisation = Exact, company code filled)</description>
+        <name>dgr_02_FinSysAdministration</name>
+        <label>2. Financial System Administration</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>dec_01_FinancialSystemSync</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Reseller__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Reseller_Name__c</elementReference>
+            </value>
+        </filters>
+        <object>Subscription25__Administration__c</object>
+        <outputAssignments>
+            <assignToReference>vFinSysSyncEnabled</assignToReference>
+            <field>FinSysSyncEnabled__c</field>
+        </outputAssignments>
+    </recordLookups>
+    <recordLookups>
         <description>Gets the primary SBI Look Up</description>
         <name>dgr_01_Primary_SBI</name>
         <label>1. Primary SBI</label>
@@ -3734,6 +3765,17 @@ TEXT({!$Record.BillingCountryCode})
     </start>
     <status>Active</status>
     <triggerOrder>1</triggerOrder>
+    <variables>
+        <description>FinSysSyncEnabled__c of the administration of the account's reseller (dgr_02_FinSysAdministration)</description>
+        <name>vFinSysSyncEnabled</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
     <variables>
         <name>vCommit</name>
         <dataType>Number</dataType>

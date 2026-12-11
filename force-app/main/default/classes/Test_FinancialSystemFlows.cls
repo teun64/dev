@@ -31,6 +31,21 @@ private class Test_FinancialSystemFlows {
 		System.assertEquals(0, after.FinancialSyncAttempts__c, 'Back-off reset by a new change');
 	}
 
+	@IsTest
+	static void rbbAccount_resellerWithoutSync_doesNotFlag() {
+		Account acc = Test_Util_FinancialSystemAccount.account();
+		Database.update(new Account(Id = acc.Id, FinancialIdAccount__c = 'acc-guid-flow', SyncToFinancialSystem__c = false), AccessLevel.SYSTEM_MODE);
+		// the administration of the reseller does not synchronise (no company code): FinSysSyncEnabled__c is false
+		Subscription25__Administration__c admin = [SELECT Id, FinSysSyncEnabled__c FROM Subscription25__Administration__c WITH SYSTEM_MODE LIMIT 1];
+		System.assertEquals(true, admin.FinSysSyncEnabled__c, 'test administration syncs');
+		Database.update(new Subscription25__Administration__c(Id = admin.Id, Subscription25__Twinfield_Company_Code__c = null), AccessLevel.SYSTEM_MODE);
+		System.assertEquals(false, [SELECT FinSysSyncEnabled__c FROM Subscription25__Administration__c WHERE Id = :admin.Id WITH SYSTEM_MODE].FinSysSyncEnabled__c);
+		Test.startTest();
+		Database.update(new Account(Id = acc.Id, Name = 'Sync Account No Sync'), AccessLevel.SYSTEM_MODE);
+		Test.stopTest();
+		System.assertEquals(false, Test_Util_FinancialSystemAccount.account().SyncToFinancialSystem__c, 'No company code: rbb_Account does not flag');
+	}
+
 	private static Boolean flaggedAfter(Account change) {
 		Database.update(change, AccessLevel.SYSTEM_MODE);
 		return [SELECT SyncToFinancialSystem__c FROM Account WHERE Id = :change.Id WITH SYSTEM_MODE].SyncToFinancialSystem__c;

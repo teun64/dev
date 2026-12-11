@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FinSysSyncEnabled__c</fullName>
+    <description>True when this administration synchronises with the financial system (Exact): active, Synchronisation = Exact and a company code (Exact division) is filled. The account flow and the account sync use this to decide whether an account of this reseller is synchronised.</description>
+    <externalId>false</externalId>
+    <formula>AND(Subscription25__Active__c, ISPICKVAL(Subscription25__Synchronisation__c, &apos;Exact&apos;), NOT(ISBLANK(Subscription25__Twinfield_Company_Code__c)))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Financial System Sync Enabled</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>
