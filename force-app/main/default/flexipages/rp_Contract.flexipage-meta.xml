@@ -1253,6 +1253,78 @@
     </flexiPageRegions>
     <flexiPageRegions>
         <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Subscription25__Hold_Start_Date__c</fieldItem>
+                <identifier>RecordSubscription25_Hold_Start_Date_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Subscription25__Hold_End_Date__c</fieldItem>
+                <identifier>RecordSubscription25_Hold_End_Date_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-f2562428-68a5-46eb-89fa-5057c86afe42</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Subscription25__Order_Behaviour_After_Hold__c</fieldItem>
+                <identifier>RecordSubscription25_Order_Behaviour_After_Hold_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Subscription25__Should_Update_On_Hold__c</fieldItem>
+                <identifier>RecordSubscription25_Should_Update_On_Hold_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-23b682ae-9f49-4632-98ff-dcf7e439c5cb</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-f2562428-68a5-46eb-89fa-5057c86afe42</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column_hold1</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-23b682ae-9f49-4632-98ff-dcf7e439c5cb</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column_hold2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-c02dab68-87e4-4821-9778-7af41a1b53db</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
@@ -1358,6 +1430,24 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection6</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-c02dab68-87e4-4821-9778-7af41a1b53db</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Suspend / Hold</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSectionHold</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>

@@ -56,6 +56,11 @@
         <label>Free of charge</label>
     </customValue>
     <customValue>
+        <fullName>00</fullName>
+        <default>false</default>
+        <label>Free of charge (DE)</label>
+    </customValue>
+    <customValue>
         <fullName>p1</fullName>
         <default>false</default>
         <label>Payment by (credit)Card (Opayo - UK Only)</label>

@@ -77,6 +77,10 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
+                <field>Subscription25__Exact_Invoice_Number__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
                 <field>Financial_Invoice_Is_Paid__c</field>
             </layoutItems>
         </layoutColumns>

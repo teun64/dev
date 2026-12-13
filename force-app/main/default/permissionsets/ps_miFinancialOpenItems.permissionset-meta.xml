@@ -8,10 +8,14 @@
         <enabled>true</enabled>
         <name>cp_miFinancialOpenItems</name>
     </customPermissions>
-    <description>Live open items (outstanding invoices) of an account from the financial system on the Account page, without an Exact licence. Includes principal access to the TM credentials (NL, DE, UK); add RO principals when FinSys_RO__c is used.</description>
+    <description>Live open items (outstanding invoices) of an account from the financial system on the Account page, without an Exact licence. Principal access: TM (NL, DE, UK) and RO (NL; add DE/UK when used).</description>
     <externalCredentialPrincipalAccesses>
         <enabled>true</enabled>
         <externalCredentialPrincipal>ec_FinSysTM_NL-np_FinSysTM_NL</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>ec_FinSysRO_NL-np_FinSysRO_NL</externalCredentialPrincipal>
     </externalCredentialPrincipalAccesses>
     <externalCredentialPrincipalAccesses>
         <enabled>true</enabled>

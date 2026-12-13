@@ -159,6 +159,16 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.Subscription25__Exact_Invoice_Number__c</fieldItem>
+                <identifier>RecordSubscription25ExactInvoiceNumbercField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Financial_Invoice_Is_Paid__c</fieldItem>
                 <identifier>RecordFinancialInvoiceIsPaidcField</identifier>
             </fieldInstance>

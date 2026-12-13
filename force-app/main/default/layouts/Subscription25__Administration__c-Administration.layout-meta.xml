@@ -390,6 +390,10 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
+                <field>Subscription25__Exact_Authentication_Method__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
                 <field>Subscription25__Named_Credential__c</field>
             </layoutItems>
             <layoutItems>

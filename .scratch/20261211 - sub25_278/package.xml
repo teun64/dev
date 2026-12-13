@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types><members>Payment_Method</members><name>GlobalValueSet</name></types>
+    <types><members>Account.B2B</members><members>Account.B2C</members><members>Opportunity.Standard_Opportunity</members><members>Opportunity.Insurance_Opportunity</members><members>Opportunity.Webshop</members><members>Opportunity.Framework_Agreement</members><name>RecordType</name></types>
+    <types><members>Account.Payment_Method_Contracts__c</members><members>Account.Payment_Method_Opportunities__c</members><name>CustomField</name></types>
+    <types><members>Contract-Contract</members><members>Subscription25__Contract_Product__c-Contract Product</members><members>Subscription25__Invoice__c-Invoice</members><members>Subscription25__Administration__c-Administration</members><name>Layout</name></types>
+    <types><members>rp_Contract</members><members>rp_Invoice</members><members>rp_Administration</members><name>FlexiPage</name></types>
+    <version>68.0</version>
+</Package>

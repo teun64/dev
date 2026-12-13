@@ -543,6 +543,10 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>00</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>GR</fullName>
             <default>false</default>
         </values>
@@ -599,6 +603,10 @@
         </values>
         <values>
             <fullName>C</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>00</fullName>
             <default>false</default>
         </values>
         <values>
