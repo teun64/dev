@@ -32,6 +32,7 @@ Command (when told): `sf project deploy start -o prod -x ".scratch/20261211 - su
 After: open a Contract, Contract Product, Invoice, Administration and an Account (DE + NL) in prod and check the sections/dependency; check `00` is selectable for DE only.
 
 ## 5. Open
+- **OPEN GoMeddo issue (2026-12-14): GS via Named Credential fails on the Exact POST ("Content-Length header already present"), see 6b.** Report ready: `GoMeddo_report_ContentLength.md` in this folder (not yet sent to GoMeddo; status: waiting for a package fix/patch for 2.78). Go-live stays on Default authentication for GS until it is fixed and retested in dev (run Job_Synchronisation on a SCHEDULED test invoice, expect InsertInvoices = Success).
 - Existing prod Account values that become invalid under the dependency (e.g. NL accounts with a value not in the allowed set) stay as stored; they only block when edited in the UI.
 - Decide whether to add Contract.On Hold next to the Suspend / Hold section.
 
@@ -48,6 +49,7 @@ Four Exact connections (see memory reference-exact-connections-four): TM = Accou
 ### 6b. BLOCKER: GS via Named Credential fails on the Exact POST (found dev 2026-12-14)
 - Administration Exact Authentication Method = Named Credential: Job_Synchronisation/Job_ExactQueue GETs (LookupByCode, RestCall) succeed, but Int_Exact_Action.InsertInvoices fails with "Content-Length header already present" (the package sets Content-Length itself; Salesforce rejects it on a named credential callout; reproduced in Apex). Not a permission/namespace problem; no named credential setting fixes it.
 - Method = Default (old auth) on the NL Administration: same invoice synced (Alpha test invoice I-2612-00443893 COMPLETE, Exact order number 22369).
+- Status: OPEN at GoMeddo. Report: `GoMeddo_report_ContentLength.md` (includes repro Apex and our own precedent: we fixed the same thing in Util_OAuth by removing the Content-Length header).
 - Decision: keep GS on Default in dev/acc/prod. Do NOT switch the prod Administration to Named Credential until GoMeddo fixes it (report to GoMeddo with the log line + probe). FI/RO/TM named credentials are unaffected (own Apex).
 - Memory: project-sub25-278-gs-content-length-bug.
 
