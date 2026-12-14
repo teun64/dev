@@ -43,6 +43,16 @@ Salesforce adds `Content-Length` itself on callouts to a Named Credential and re
 
 GET requests have no body and therefore no manually set Content-Length, which is why the lookups work. We therefore suspect the package sets `Content-Length` on requests with a body (the Insert Invoices POST). Please check the HTTP request builder used when the authentication method is Named Credential; the header must not be set in that path.
 
+## Precedent in our own code
+Our own Apex had the same problem when we moved our Exact calls to Named Credentials. The fix was to delete the single line that sets `Content-Length` and only call `setBody(...)`:
+
+    if (!String.isBlank(content)) {
+        // removed: request.setHeader('Content-Length', String.valueOf(content.length()));
+        request.setBody(content);
+    }
+
+After that, POST/PATCH calls through the Named Credential work. The package most likely needs the same one-line change in its request builder.
+
 ## What we ruled out
 - Named credential exists and is enabled (`nc_FinSysGS_NL`, SecuredEndpoint, generate authorization header = true).
 - External credential principal authenticated: GET lookups return HTTP 200 with the same credential (account lookup by debtor code returns the expected Exact account).
