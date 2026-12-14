@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>System administrators. Granted by profile = System Administrator.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>miSysAdmins (pg)</label>
+    <permissionSets>ps_miSysAdminUserAttributes</permissionSets>
+    <permissionSets>ps_miFinancialSystem</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>
