@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <classAccesses>
-        <apexClass>Batch_FinalizeInvoices</apexClass>
-        <enabled>true</enabled>
-    </classAccesses>
-    <classAccesses>
         <apexClass>Batch_FinalizeInvoicesLimited</apexClass>
         <enabled>true</enabled>
     </classAccesses>
@@ -126,14 +122,6 @@
     </classAccesses>
     <classAccesses>
         <apexClass>Inv_signOpportunityOffer</apexClass>
-        <enabled>true</enabled>
-    </classAccesses>
-    <classAccesses>
-        <apexClass>Inv_syncAccountToFinancialSystem</apexClass>
-        <enabled>true</enabled>
-    </classAccesses>
-    <classAccesses>
-        <apexClass>Inv_syncOrderToFinancialSystem</apexClass>
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
@@ -866,10 +854,6 @@
     </classAccesses>
     <classAccesses>
         <apexClass>Util_Event</apexClass>
-        <enabled>true</enabled>
-    </classAccesses>
-    <classAccesses>
-        <apexClass>Util_Exact</apexClass>
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
