@@ -15,18 +15,30 @@
         <valueSetName>Payment_Method</valueSetName>
         <valueSettings>
             <controllingFieldValue>1</controllingFieldValue>
+            <controllingFieldValue>5</controllingFieldValue>
+            <controllingFieldValue>6</controllingFieldValue>
             <valueName>14</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>1</controllingFieldValue>
+            <controllingFieldValue>3</controllingFieldValue>
+            <controllingFieldValue>5</controllingFieldValue>
+            <controllingFieldValue>6</controllingFieldValue>
             <valueName>30</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>1</controllingFieldValue>
+            <controllingFieldValue>5</controllingFieldValue>
+            <controllingFieldValue>6</controllingFieldValue>
             <valueName>60</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>1</controllingFieldValue>
+            <controllingFieldValue>2</controllingFieldValue>
+            <controllingFieldValue>3</controllingFieldValue>
+            <controllingFieldValue>4</controllingFieldValue>
+            <controllingFieldValue>5</controllingFieldValue>
+            <controllingFieldValue>6</controllingFieldValue>
             <valueName>08</valueName>
         </valueSettings>
         <valueSettings>
@@ -35,75 +47,35 @@
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>1</controllingFieldValue>
+            <controllingFieldValue>6</controllingFieldValue>
             <valueName>I3</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>1</controllingFieldValue>
+            <controllingFieldValue>3</controllingFieldValue>
+            <controllingFieldValue>5</controllingFieldValue>
             <valueName>I8</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>1</controllingFieldValue>
+            <controllingFieldValue>3</controllingFieldValue>
+            <controllingFieldValue>5</controllingFieldValue>
+            <controllingFieldValue>6</controllingFieldValue>
             <valueName>p0</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>1</controllingFieldValue>
+            <controllingFieldValue>6</controllingFieldValue>
             <valueName>C</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>1</controllingFieldValue>
+            <controllingFieldValue>6</controllingFieldValue>
             <valueName>I0</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>2</controllingFieldValue>
-            <valueName>08</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>2</controllingFieldValue>
             <valueName>GR</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>3</controllingFieldValue>
-            <valueName>30</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>3</controllingFieldValue>
-            <valueName>08</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>3</controllingFieldValue>
-            <valueName>I8</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>3</controllingFieldValue>
-            <valueName>p0</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>4</controllingFieldValue>
-            <valueName>08</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>5</controllingFieldValue>
-            <valueName>14</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>5</controllingFieldValue>
-            <valueName>30</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>5</controllingFieldValue>
-            <valueName>60</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>5</controllingFieldValue>
-            <valueName>08</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>5</controllingFieldValue>
-            <valueName>I8</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>5</controllingFieldValue>
-            <valueName>p0</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>5</controllingFieldValue>
@@ -111,43 +83,11 @@
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>6</controllingFieldValue>
-            <valueName>14</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>6</controllingFieldValue>
-            <valueName>30</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>6</controllingFieldValue>
-            <valueName>60</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>6</controllingFieldValue>
-            <valueName>08</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>6</controllingFieldValue>
-            <valueName>I3</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>6</controllingFieldValue>
-            <valueName>p0</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>6</controllingFieldValue>
             <valueName>pr</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>6</controllingFieldValue>
-            <valueName>C</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>6</controllingFieldValue>
             <valueName>p1</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>6</controllingFieldValue>
-            <valueName>I0</valueName>
         </valueSettings>
     </valueSet>
 </CustomField>
