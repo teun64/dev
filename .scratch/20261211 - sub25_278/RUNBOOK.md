@@ -35,14 +35,29 @@ After: open a Contract, Contract Product, Invoice, Administration and an Account
 - Existing prod Account values that become invalid under the dependency (e.g. NL accounts with a value not in the allowed set) stay as stored; they only block when edited in the UI.
 - Decide whether to add Contract.On Hold next to the Suspend / Hold section.
 
-## 6. Exact connections for prod go-live (dev+acc set up 2026-12-13, prod NOT yet)
+## 6. Exact connections for prod go-live (dev+acc set up 2026-12-13; prod credentials created 2026-12-14)
 Four Exact connections (see memory reference-exact-connections-four): TM = Account/Order sync, FI = finalize batch, RO = read-only open amounts (all three named on Business_Entities__c), GS = exclusively Subscription25 (named on the Administration, Named Credential field).
-Prod state: nc/ec for FI, TM exist (NL/DE/UK); auth providers FinSysGS_NL/DE/UK exist (keep, not in repo); NO ec_/nc_FinSysGS_* and NO FinSysRO_* in prod.
-To do in prod (only on explicit command):
-- [ ] Create ec_FinSysGS_<NL|DE|UK> + nc_FinSysGS_<NL|DE|UK> (repo files; modelled on FI, auth provider = existing prod FinSysGS_*). Do NOT deploy the repo authproviders FinSysGS_* to prod: they hold Placeholder_Value and would overwrite the real key/secret.
-- [ ] Create FinSysRO_NL auth provider + ec_/nc_FinSysRO_NL (RO already exists in dev/acc; auth provider in repo has Placeholder_Value, enter the prod RO key/secret in Setup after the deploy). Authenticate the principals (GS and RO) per country.
-- [ ] Administration NL: Named Credential = nc_FinSysGS_NL and Exact Authentication Method = Named Credential (dev+acc done for NL only). The package's Exact calls break until the GS principal is authenticated: authenticate first, then switch the Administration fields. Currently prod NL Administration points at nc_FinSysTM_NL (check before changing).
+
+### 6a. Done 2026-12-14
+- Prod: created authproviders FinSysRO_NL/DE/UK (Placeholder_Value key/secret: enter the real values in Setup) + ec_/nc_FinSysGS_* and ec_/nc_FinSysRO_* for NL/DE/UK (15 components). Prod GS auth providers left alone (not in repo, real key/secret). Principals NOT authenticated yet (acc and prod: user does this).
+- RO external credentials: scope `read` instead of `read write` (dev, acc NL, prod NL/DE/UK). Commit d7227c9.
+- GS named credentials: parameter AllowedManagedPackageNamespaces = Subscription25 (a managed-package callout fails with "couldn't access the endpoint" without it). Deployed dev, acc NL, prod NL/DE/UK. Commit ca4155a. Unmanaged Apex needs no entry (no namespace).
+- Permission sets: ps_miFinancialSystem has GS principals NL/DE/UK in the repo and dev (commit ceb203d); acc got GS NL only (from acc's own copy). Prod ps_miFinancialSystem still has only TM_UK and FI_UK: extend FI/GS/RO/TM NL/DE/UK from prod's own retrieved copy (deploy replaces the whole set). Package jobs call Exact as the scheduling user, so that user needs the principals (pg_miSysAdmins now includes ps_miFinancialSystem in dev (commit 61eb7b2) and prod (deployed from prod's own copy)).
+- Payment method dependency fix (valueSettings grouped, one block per value) deployed dev + acc, NOT prod (commit f483eab). Run before prod: describe/validFor check, see memory reference-dependent-picklist-valuesettings-grouping.
+
+### 6b. BLOCKER: GS via Named Credential fails on the Exact POST (found dev 2026-12-14)
+- Administration Exact Authentication Method = Named Credential: Job_Synchronisation/Job_ExactQueue GETs (LookupByCode, RestCall) succeed, but Int_Exact_Action.InsertInvoices fails with "Content-Length header already present" (the package sets Content-Length itself; Salesforce rejects it on a named credential callout; reproduced in Apex). Not a permission/namespace problem; no named credential setting fixes it.
+- Method = Default (old auth) on the NL Administration: same invoice synced (Alpha test invoice I-2612-00443893 COMPLETE, Exact order number 22369).
+- Decision: keep GS on Default in dev/acc/prod. Do NOT switch the prod Administration to Named Credential until GoMeddo fixes it (report to GoMeddo with the log line + probe). FI/RO/TM named credentials are unaffected (own Apex).
+- Memory: project-sub25-278-gs-content-length-bug.
+
+### 6c. To do in prod (only on explicit command)
+- [ ] Enter real key/secret on prod RO auth providers; authenticate principals GS and RO per country.
+- [ ] Administration NL: stays on Default (see 6b). Currently prod NL Administration points at nc_FinSysTM_NL (check before changing).
 - [ ] Business Entity NL: FinSys_RO__c = nc_FinSysRO_NL (value is the Named Credential name, not ap_...).
-- [ ] ps_miFinancialOpenItems: RO principal ec_FinSysRO_NL-np_FinSysRO_NL (deployed dev+acc; deploy from prod's own retrieved copy, a permission set deploy replaces the whole set). Add DE/UK principals when RO is used there.
-- [ ] DE/UK GS and RO: not done anywhere except dev GS DE/UK (placeholders), decide per country when needed.
+- [ ] ps_miFinancialSystem (system): FI+GS+RO+TM NL/DE/UK; ps_miFinancialOpenItems (user-facing): TM+RO NL/DE/UK (RO added, TM removed later). Deploy from prod's own retrieved copy.
+- [ ] DE/UK GS and RO: decide per country when needed (dev GS DE/UK still placeholders).
 - LATER (not now): Exact messages in the Salesforce communication feed (memory project-exact-messages-communication-feed).
+
+### 6d. Test customers (dev only)
+Masked NL Black.12 customers Alpha/Charlie/Echo (extId_1__c 91001/91003/91005) built with `.scratch/20261214 - testCustomers/create.apex` (memory project-sub25-test-customers-dev-2026-12-14). Findings: contract Current_End_Date__c rolls forward at insert and cannot be edited; deleting test accounts needs the Account contact lookups + Digital_Invoicing nulled first; the 68 Jan Elbertsen invoices (copied from prod) stay SCHEDULED (cannot be deleted: 275 orders + 1 payment; the Sync_State update NPE-s in bulk, a single invoice can be set to RESCHEDULE).
