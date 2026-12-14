@@ -12,6 +12,7 @@
         <enabled>true</enabled>
         <name>cp_miFinancialSystemSync</name>
     </customPermissions>
+    <description>Financial system (Exact) sync and finalize: Account and Order sync actions (cp_miFinancialSystemSync) and the named principals NL, DE and UK (TM sync, FI finalize). The old Exact sync classes were removed. Backup/subset: ps_miSyncFinancialSystem.</description>
     <externalCredentialPrincipalAccesses>
         <enabled>true</enabled>
         <externalCredentialPrincipal>ec_FinSysFI_UK-np_FinSysFI_UK</externalCredentialPrincipal>
@@ -20,7 +21,18 @@
         <enabled>true</enabled>
         <externalCredentialPrincipal>ec_FinSysTM_UK-np_FinSysTM_UK</externalCredentialPrincipal>
     </externalCredentialPrincipalAccesses>
-    <description>Financial system (Exact) sync and finalize: Account and Order sync actions (cp_miFinancialSystemSync) and the named principals NL, DE and UK (TM sync, FI finalize). The old Exact sync classes were removed. Backup/subset: ps_miSyncFinancialSystem.</description>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>ec_FinSysGS_NL-np_FinSysGS_NL</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>ec_FinSysGS_DE-np_FinSysGS_DE</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>ec_FinSysGS_UK-np_FinSysGS_UK</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>miFinancialSystem (ps)</label>
     <objectPermissions>
