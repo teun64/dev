@@ -115,6 +115,19 @@ public with sharing class Util_FinancialSystemActivity {
 		return res;
 	}
 
+	/**
+	 * Test seam: imports the given note rows (same shape as the API rows) without a callout. Sandbox only, so test scenarios
+	 * can be played in acc (acc may not read the production division) with synthetic notes on real accounts and users.
+	 */
+	public static Result importRows(Subscription25__Administration__c admin, List<Map<String, Object>> rows, Boolean dryRun) {
+		if (!Util_System.isSandbox() && !Test.isRunningTest()) {
+			throw new Util_System.FinancialSyncException('importRows is for sandboxes only.');
+		}
+		Result res = new Result();
+		Util_FinancialSystemActivity.processPage(admin, rows, dryRun == true, null, res);
+		return res;
+	}
+
 	private static List<Map<String, Object>> slice(List<Map<String, Object>> rows, Integer start, Integer size) {
 		List<Map<String, Object>> part = new List<Map<String, Object>>();
 		for (Integer i = start; i < Math.min(start + size, rows.size()); i++) {
