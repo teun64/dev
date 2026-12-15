@@ -50,6 +50,7 @@ Four Exact connections (see memory reference-exact-connections-four): TM = Accou
 - Administration Exact Authentication Method = Named Credential: Job_Synchronisation/Job_ExactQueue GETs (LookupByCode, RestCall) succeed, but Int_Exact_Action.InsertInvoices fails with "Content-Length header already present" (the package sets Content-Length itself; Salesforce rejects it on a named credential callout; reproduced in Apex). Not a permission/namespace problem; no named credential setting fixes it.
 - Method = Default (old auth) on the NL Administration: same invoice synced (Alpha test invoice I-2612-00443893 COMPLETE, Exact order number 22369).
 - Status: OPEN at GoMeddo. Report: `GoMeddo_report_ContentLength.md` (includes repro Apex and our own precedent: we fixed the same thing in Util_OAuth by removing the Content-Length header).
+- Prod (2026-12-14): FI NL, TM NL and RO NL verified with the new keys (GET /Me = 200). GS in prod stays as it is until a new Sub25 version fixes the Content-Length bug; no GS change in prod before that.
 - Decision: keep GS on Default in dev/acc/prod. Do NOT switch the prod Administration to Named Credential until GoMeddo fixes it (report to GoMeddo with the log line + probe). FI/RO/TM named credentials are unaffected (own Apex).
 - Memory: project-sub25-278-gs-content-length-bug.
 
