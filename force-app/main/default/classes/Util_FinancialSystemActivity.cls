@@ -1,0 +1,289 @@
+/**
+ * 20261215 TRi Takes over the activities of the financial system (Exact "Activiteiten", entity CommunicationNotes =
+ * Gespreksnotitie) into the Salesforce feed of the account.
+ *  - read only: GET on activities/CommunicationNotes through Util_FinancialSystem.doRequest (READ credential)
+ *  - one LinkPost per note: ParentId = Account (Account.FinancialIdAccount__c), CreatedDate = Created of the note,
+ *    CreatedById = User.FinancialIdUser__c of the creator (else the running user; the creator name is always in the body),
+ *    Title = TITLE_PREFIX + subject, LinkUrl = the API uri of the note (unique per note, used for the duplicate check),
+ *    Body = notes + contact (AccountContactRelation.FinancialIdContact__c) + status + creator
+ *  - no watermark field: the newest FeedItem with the title prefix gives the start date (minus OVERLAP_HOURS); duplicates are
+ *    skipped by LinkUrl (Body and LinkUrl cannot be filtered in SOQL, so the check is made in memory per page)
+ *  - dryRun: everything except the insert; the result tells what would be posted
+ * Needs "Set Audit Fields upon Record Creation" for the running user (CreatedDate / CreatedById on FeedItem).
+ */
+public with sharing class Util_FinancialSystemActivity {
+	public static final String TITLE_PREFIX = 'Gespreksnotitie: ';
+	public static final Integer MAX_PAGES = 40;
+	public static final Integer OVERLAP_HOURS = 24;
+	public static final Integer BACKFILL_DAYS = 90;
+	private static final String ENDPOINT = 'api/v1/{0}/activities/CommunicationNotes';
+	private static final String SELECT_FIELDS = 'ID,Created,Creator,CreatorFullName,Account,AccountName,Contact,ContactFullName,Subject,Notes,Status,StatusDescription';
+
+	public class Result {
+		public Integer pages = 0;
+		public Integer fetched = 0;
+		public Integer posted = 0;
+		public Integer duplicates = 0;
+		public Integer noAccount = 0;
+		public Integer noUser = 0;
+		public Integer withContact = 0;
+		public Integer noContact = 0;
+		public Integer errors = 0;
+		public Boolean hasMore = false;
+		public Datetime lastCreated;
+		public Set<String> unmatchedAccounts = new Set<String>();
+		public Set<String> unmatchedUsers = new Set<String>();
+		public List<String> saveErrors = new List<String>();
+
+		public override String toString() {
+			return 'pages=' + pages + ' fetched=' + fetched + ' posted=' + posted + ' duplicates=' + duplicates
+				+ ' noAccount=' + noAccount + ' noUser=' + noUser + ' withContact=' + withContact + ' noContact=' + noContact
+				+ ' errors=' + errors + ' hasMore=' + hasMore + ' lastCreated=' + lastCreated;
+		}
+	}
+
+	/** Start date of a normal run: newest imported note minus the overlap, else the backfill window. */
+	public static Datetime startDate() {
+		List<FeedItem> newest = [
+			SELECT CreatedDate FROM FeedItem WHERE Title LIKE :(TITLE_PREFIX + '%') ORDER BY CreatedDate DESC LIMIT 1
+		];
+		if (newest.isEmpty()) {
+			return System.now().addDays(-BACKFILL_DAYS);
+		}
+		return newest[0].CreatedDate.addHours(-OVERLAP_HOURS);
+	}
+
+	/**
+	 * One administration. since = null: startDate(). onlyAccountGuids: restricts the run to those accounts (tests in acc).
+	 * Throws RateLimitException / FinancialSyncException from the callout; the caller logs them.
+	 */
+	public static Result run(Subscription25__Administration__c admin, Datetime since, Boolean dryRun, Integer maxPages, Set<String> onlyAccountGuids, String logGuid) {
+		Result res = new Result();
+		Datetime startAt = since == null ? Util_FinancialSystemActivity.startDate() : since;
+		String endpoint = String.format(ENDPOINT, new List<String>{ admin.Subscription25__Twinfield_Company_Code__c });
+		Map<String, String> params = new Map<String, String>{
+			'$select' => SELECT_FIELDS,
+			'$filter' => 'Created ge datetime\'' + startAt.formatGmt('yyyy-MM-dd\'T\'HH:mm:ss') + '\'',
+			'$orderby' => 'Created asc'
+		};
+
+		// all callouts first, DML only after the last one (no callout is allowed after uncommitted work)
+		List<Map<String, Object>> allRows = new List<Map<String, Object>>();
+		Integer cap = maxPages == null ? MAX_PAGES : maxPages;
+		while (res.pages < cap) {
+			String body = Util_FinancialSystem.doRequest(admin, Util_FinancialSystem.CredentialPurpose.READ, endpoint, params, 'GET', null, logGuid);
+			res.pages++;
+			List<Map<String, Object>> rows = new List<Map<String, Object>>();
+			String next = null;
+			if (String.isNotBlank(body)) {
+				Object parsed = JSON.deserializeUntyped(body);
+				List<Object> raw;
+				if (parsed instanceof List<Object>) {
+					raw = (List<Object>) parsed;
+				} else {
+					Map<String, Object> m = (Map<String, Object>) parsed;
+					raw = (List<Object>) m.get('results');
+					next = (String) m.get('__next');
+				}
+				if (raw != null) {
+					for (Object o : raw) {
+						rows.add((Map<String, Object>) o);
+					}
+				}
+			}
+			allRows.addAll(rows);
+			if (String.isBlank(next)) {
+				break;
+			}
+			// the next link carries the whole query: split it into endpoint and parameters
+			endpoint = 'api/v1/' + next.substringAfter('/api/v1/').substringBefore('?');
+			params = new Map<String, String>();
+			if (next.contains('?')) {
+				for (String kv : next.substringAfter('?').split('&')) {
+					List<String> parts = kv.split('=', 2);
+					params.put(EncodingUtil.urlDecode(parts[0], 'UTF-8'), parts.size() > 1 ? EncodingUtil.urlDecode(parts[1], 'UTF-8') : '');
+				}
+			}
+			if (res.pages >= cap) {
+				res.hasMore = true;
+			}
+		}
+		// in page-sized chunks (oldest first): keeps the IN lists of the lookups small
+		for (Integer i = 0; i < allRows.size(); i += 200) {
+			Util_FinancialSystemActivity.processPage(admin, slice(allRows, i, 200), dryRun == true, onlyAccountGuids, res);
+		}
+		return res;
+	}
+
+	private static List<Map<String, Object>> slice(List<Map<String, Object>> rows, Integer start, Integer size) {
+		List<Map<String, Object>> part = new List<Map<String, Object>>();
+		for (Integer i = start; i < Math.min(start + size, rows.size()); i++) {
+			part.add(rows[i]);
+		}
+		return part;
+	}
+
+	private static void processPage(Subscription25__Administration__c admin, List<Map<String, Object>> rows, Boolean dryRun, Set<String> onlyAccountGuids, Result res) {
+		if (rows.isEmpty()) {
+			return;
+		}
+		Set<String> accountGuids = new Set<String>();
+		Set<String> contactGuids = new Set<String>();
+		Set<String> userGuids = new Set<String>();
+		Datetime minCreated;
+		for (Map<String, Object> r : rows) {
+			addGuid(accountGuids, r.get('Account'));
+			addGuid(contactGuids, r.get('Contact'));
+			addGuid(userGuids, r.get('Creator'));
+			Datetime created = parseDate(r.get('Created'));
+			if (created != null && (minCreated == null || created < minCreated)) {
+				minCreated = created;
+			}
+		}
+
+		Map<String, Id> accountIds = new Map<String, Id>();
+		for (Account a : [SELECT Id, FinancialIdAccount__c FROM Account WHERE FinancialIdAccount__c IN :accountGuids WITH SYSTEM_MODE]) {
+			accountIds.put(a.FinancialIdAccount__c.toLowerCase(), a.Id);
+		}
+		Map<String, String> contactNames = new Map<String, String>();
+		for (AccountContactRelation acr : [
+				SELECT FinancialIdContact__c, Contact.Name FROM AccountContactRelation WHERE FinancialIdContact__c IN :contactGuids WITH SYSTEM_MODE]) {
+			contactNames.put(acr.FinancialIdContact__c.toLowerCase(), acr.Contact.Name);
+		}
+		Map<String, Id> userIds = new Map<String, Id>();
+		for (User u : [SELECT Id, FinancialIdUser__c FROM User WHERE FinancialIdUser__c IN :userGuids WITH SYSTEM_MODE]) {
+			userIds.put(u.FinancialIdUser__c.toLowerCase(), u.Id);
+		}
+
+		// duplicates: links of the notes already in the feed of these accounts since the oldest note of the page
+		Set<String> knownLinks = new Set<String>();
+		if (!accountIds.isEmpty() && minCreated != null) {
+			Datetime floor = minCreated.addMinutes(-1);
+			for (FeedItem f : [
+					SELECT LinkUrl FROM FeedItem
+					WHERE ParentId IN :accountIds.values() AND Title LIKE :(TITLE_PREFIX + '%') AND CreatedDate >= :floor
+					WITH SYSTEM_MODE]) {
+				knownLinks.add(f.LinkUrl);
+			}
+		}
+
+		List<FeedItem> toInsert = new List<FeedItem>();
+		for (Map<String, Object> r : rows) {
+			res.fetched++;
+			String accountGuid = r.get('Account') == null ? null : String.valueOf(r.get('Account')).toLowerCase();
+			Datetime created = parseDate(r.get('Created'));
+			if (created != null && (res.lastCreated == null || created > res.lastCreated)) {
+				res.lastCreated = created;
+			}
+			if (onlyAccountGuids != null && (accountGuid == null || !onlyAccountGuids.contains(accountGuid))) {
+				continue;
+			}
+			Id accountId = accountGuid == null ? null : accountIds.get(accountGuid);
+			if (accountId == null) {
+				res.noAccount++;
+				if (res.unmatchedAccounts.size() < 20) {
+					res.unmatchedAccounts.add(String.valueOf(r.get('AccountName')) + ' ' + accountGuid);
+				}
+				continue;
+			}
+			String link = String.format(ENDPOINT, new List<String>{ admin.Subscription25__Twinfield_Company_Code__c }) + '(guid\'' + r.get('ID') + '\')';
+			link = 'https://start.exactonline.nl/' + link;
+			if (knownLinks.contains(link)) {
+				res.duplicates++;
+				continue;
+			}
+			String creatorGuid = r.get('Creator') == null ? null : String.valueOf(r.get('Creator')).toLowerCase();
+			Id creatorId = creatorGuid == null ? null : userIds.get(creatorGuid);
+			if (creatorId == null) {
+				res.noUser++;
+				if (res.unmatchedUsers.size() < 20) {
+					res.unmatchedUsers.add(String.valueOf(r.get('CreatorFullName')) + ' ' + creatorGuid);
+				}
+			}
+			String contactGuid = r.get('Contact') == null ? null : String.valueOf(r.get('Contact')).toLowerCase();
+			String contactName = contactGuid == null ? null : contactNames.get(contactGuid);
+			if (contactName != null) res.withContact++; else res.noContact++;
+
+			FeedItem f = new FeedItem(
+				ParentId = accountId,
+				Type = 'LinkPost',
+				Title = (TITLE_PREFIX + (r.get('Subject') == null ? '' : String.valueOf(r.get('Subject')))).left(255),
+				LinkUrl = link,
+				Body = buildBody(r, contactName),
+				CreatedDate = created,
+				CreatedById = creatorId == null ? UserInfo.getUserId() : creatorId
+			);
+			toInsert.add(f);
+			knownLinks.add(link);
+		}
+
+		if (dryRun || toInsert.isEmpty()) {
+			return;
+		}
+		List<Database.SaveResult> saved = Database.insert(toInsert, false, AccessLevel.SYSTEM_MODE);
+		List<FeedItem> retry = new List<FeedItem>();
+		for (Integer i = 0; i < saved.size(); i++) {
+			if (saved[i].isSuccess()) {
+				res.posted++;
+			} else if (toInsert[i].CreatedById != UserInfo.getUserId()) {
+				// e.g. an inactive creator: post as the running user, the creator name stays in the body
+				toInsert[i].CreatedById = UserInfo.getUserId();
+				retry.add(toInsert[i]);
+			} else {
+				res.errors++;
+				addError(res, saved[i]);
+			}
+		}
+		if (!retry.isEmpty()) {
+			List<Database.SaveResult> again = Database.insert(retry, false, AccessLevel.SYSTEM_MODE);
+			for (Integer i = 0; i < again.size(); i++) {
+				if (again[i].isSuccess()) {
+					res.posted++;
+				} else {
+					res.errors++;
+					addError(res, again[i]);
+				}
+			}
+		}
+	}
+
+	private static void addError(Result res, Database.SaveResult sr) {
+		if (res.saveErrors.size() < 10) {
+			res.saveErrors.add(sr.getErrors()[0].getStatusCode() + ': ' + sr.getErrors()[0].getMessage());
+		}
+	}
+
+	@TestVisible
+	private static String buildBody(Map<String, Object> r, String contactName) {
+		List<String> lines = new List<String>();
+		if (r.get('Notes') != null && String.isNotBlank(String.valueOf(r.get('Notes')))) {
+			lines.add(String.valueOf(r.get('Notes')));
+		}
+		lines.add('');
+		lines.add('Financial System • Gespreksnotitie');
+		if (r.get('CreatorFullName') != null) lines.add('Aangemaakt door: ' + r.get('CreatorFullName'));
+		if (contactName != null) lines.add('Contact: ' + contactName);
+		else if (r.get('ContactFullName') != null) lines.add('Contact: ' + r.get('ContactFullName'));
+		if (r.get('StatusDescription') != null) lines.add('Status: ' + r.get('StatusDescription'));
+		return String.join(lines, '\n').left(10000);
+	}
+
+	private static void addGuid(Set<String> target, Object guid) {
+		if (guid != null && String.isNotBlank(String.valueOf(guid))) {
+			target.add(String.valueOf(guid).toLowerCase());
+		}
+	}
+
+	/** "/Date(1767973744583)/" to Datetime. */
+	@TestVisible
+	private static Datetime parseDate(Object value) {
+		if (value == null) {
+			return null;
+		}
+		String s = String.valueOf(value).substringBetween('/Date(', ')/');
+		if (String.isBlank(s)) {
+			return null;
+		}
+		return Datetime.newInstance(Long.valueOf(s.substringBefore('+')));
+	}
+}

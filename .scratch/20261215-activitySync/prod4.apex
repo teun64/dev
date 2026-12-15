@@ -1,0 +1,1 @@
+for (User u : [SELECT Name, IsActive, Email FROM User WHERE Name LIKE 'Anneke%' OR Name LIKE 'Corn%' OR LastName = 'Helten' OR LastName LIKE 'Schenkhof%']) System.debug('R user ' + u.Name + ' active=' + u.IsActive);
