@@ -1,0 +1,45 @@
+<template>
+    <div class="slds-var-p-around_small">
+        <div class="slds-grid slds-grid_vertical-align-center slds-var-m-bottom_small">
+            <p class="slds-col slds-text-color_weak">Conversation notes from the financial system</p>
+            <lightning-button-icon icon-name="utility:refresh" variant="border-filled" alternative-text="Refresh" title="Refresh" onclick={handleRefresh} disabled={loading}></lightning-button-icon>
+        </div>
+        <template lwc:if={error}>
+            <p class="slds-text-color_error">{error}</p>
+        </template>
+        <template lwc:if={isEmpty}>
+            <p class="slds-text-color_weak">No notes from the financial system for this account.</p>
+        </template>
+        <template for:each={notes} for:item="note">
+            <article key={note.id} class="slds-box slds-var-m-bottom_small">
+                <div class="slds-grid slds-grid_align-spread">
+                    <h3 class="slds-text-heading_small slds-truncate" title={note.subject}>{note.subject}</h3>
+                    <lightning-formatted-date-time class="slds-text-color_weak slds-no-flex slds-var-m-left_small" value={note.createdDate} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                </div>
+                <p class="slds-text-body_small slds-text-color_weak slds-var-m-bottom_x-small">{note.createdBy}</p>
+                <div class="notetext">
+                    <template for:each={note.paragraphs} for:item="line">
+                        <p key={line.key}>{line.t}</p>
+                    </template>
+                </div>
+                <template lwc:if={note.hasMeta}>
+                    <p class="slds-text-body_small slds-text-color_weak slds-var-m-top_x-small">
+                        <template lwc:if={note.contact}>Contact: {note.contact}</template>
+                        <template lwc:if={note.status}> &middot; Status: {note.status}</template>
+                    </p>
+                </template>
+                <template lwc:if={note.linkUrl}>
+                    <p class="slds-var-m-top_x-small">
+                        <a href={note.linkUrl} target="_blank" rel="noopener noreferrer">Open in financial system</a>
+                    </p>
+                </template>
+            </article>
+        </template>
+        <template lwc:if={loading}>
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </template>
+        <template lwc:if={hasMore}>
+            <lightning-button label="Show more" onclick={handleMore} disabled={loading}></lightning-button>
+        </template>
+    </div>
+</template>

@@ -5323,6 +5323,16 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentName>c:financialNotes</componentName>
+                <identifier>c_financialNotes</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>financialNotesTabContent</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
                 <componentInstanceProperties>
                     <name>active</name>
                     <value>true</value>
@@ -5351,6 +5361,20 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
                 <identifier>collaborateTab</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>financialNotesTabContent</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Financial Notes</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>financialNotesTab</identifier>
             </componentInstance>
         </itemInstances>
         <name>sidebartabs</name>
