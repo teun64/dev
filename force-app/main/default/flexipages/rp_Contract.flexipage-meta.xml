@@ -156,28 +156,8 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Active_Contract_Products__c</fieldItem>
-                <identifier>RecordActiveContractProductscField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
                 <fieldItem>Record.Quantity_Contract_Products__c</fieldItem>
                 <identifier>RecordQuantityContractProductscField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.ProductDiscountKey__c</fieldItem>
-                <identifier>RecordProductDiscountKeycField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -189,6 +169,18 @@
                 <fieldItem>Record.Duration_in_Months__c</fieldItem>
                 <identifier>RecordDurationinMonthscField</identifier>
             </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>flexipage:blankSpace</componentName>
+                <identifier>flexipage_blankSpace</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>flexipage:blankSpace</componentName>
+                <identifier>flexipage_blankSpace2</identifier>
+            </componentInstance>
         </itemInstances>
         <name>Facet-6552beb5-4936-45f8-9275-59d63ce2f40c</name>
         <type>Facet</type>
@@ -202,6 +194,36 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Status</fieldItem>
                 <identifier>RecordStatusField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Active__c</fieldItem>
+                <identifier>RecordActive_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.PlatformOperational__c</fieldItem>
+                <identifier>RecordPlatformOperational__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Active_Contract_Products__c</fieldItem>
+                <identifier>RecordActiveContractProductscField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -242,16 +264,6 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Equals_Account_Payment_Method__c</fieldItem>
                 <identifier>RecordEqualsAccountPaymentMethodcField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.isPrepaid__c</fieldItem>
-                <identifier>RecordisPrepaidcField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-51416a5a-eb7b-4c93-a25b-cb302ddf34b1</name>
@@ -1210,6 +1222,16 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.ProductDiscountKey__c</fieldItem>
+                <identifier>RecordProductDiscountKeycField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Active_BaseServices__c</fieldItem>
                 <identifier>RecordActiveBaseServicescField</identifier>
             </fieldInstance>
@@ -1249,78 +1271,6 @@
             </componentInstance>
         </itemInstances>
         <name>Facet-88f49bac-a02a-4cac-83fc-2000b7664579</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Subscription25__Hold_Start_Date__c</fieldItem>
-                <identifier>RecordSubscription25_Hold_Start_Date_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Subscription25__Hold_End_Date__c</fieldItem>
-                <identifier>RecordSubscription25_Hold_End_Date_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-f2562428-68a5-46eb-89fa-5057c86afe42</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Subscription25__Order_Behaviour_After_Hold__c</fieldItem>
-                <identifier>RecordSubscription25_Order_Behaviour_After_Hold_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Subscription25__Should_Update_On_Hold__c</fieldItem>
-                <identifier>RecordSubscription25_Should_Update_On_Hold_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-23b682ae-9f49-4632-98ff-dcf7e439c5cb</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-f2562428-68a5-46eb-89fa-5057c86afe42</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column_hold1</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-23b682ae-9f49-4632-98ff-dcf7e439c5cb</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column_hold2</identifier>
-            </componentInstance>
-        </itemInstances>
-        <name>Facet-c02dab68-87e4-4821-9778-7af41a1b53db</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -1430,24 +1380,6 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection6</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>columns</name>
-                    <value>Facet-c02dab68-87e4-4821-9778-7af41a1b53db</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>horizontalAlignment</name>
-                    <value>false</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>label</name>
-                    <value>Suspend / Hold</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSectionHold</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>

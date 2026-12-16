@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PlatformOperational__c</fullName>
+    <description>Is the Contract Operational, Status is Activated or the Status is Closed and the Service End date is Greater or Equals on Today()</description>
+    <formula>OR( ISPICKVAL(Status, &apos;Activated&apos;),AND( ISPICKVAL(Status, &apos;Closed&apos;), (Service_End_Date__c &gt;= TODAY())))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Operational (Platform)</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Discount__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Does the contract have a Price Agreement (temporary solution)</description>
+    <inlineHelpText>Does the contract have a Price Agreement (temporary solution)</inlineHelpText>
+    <label>Product Discount</label>
+    <referenceTo>Product_Discount__c</referenceTo>
+    <relationshipLabel>Contracts</relationshipLabel>
+    <relationshipName>Contracts_Product_Discount</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>
