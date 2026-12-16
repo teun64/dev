@@ -4,7 +4,7 @@
  *  - read only: GET on activities/CommunicationNotes through Util_FinancialSystem.doRequest (READ credential)
  *  - one LinkPost per note: ParentId = Account (Account.FinancialIdAccount__c), CreatedDate = Created of the note,
  *    CreatedById = User.FinancialIdUser__c of the creator (else the running user; the creator name is always in the body),
- *    Title = TITLE_PREFIX + subject, LinkUrl = the API uri of the note (unique per note, used for the duplicate check),
+ *    Title = TITLE_PREFIX + subject, LinkUrl = link to the note in the financial system (MenuPortal WflRequest, unique per note, used for the duplicate check),
  *    Body = notes + contact (AccountContactRelation.FinancialIdContact__c) + status + creator
  *  - no watermark field: the newest FeedItem with the title prefix gives the start date (minus OVERLAP_HOURS); duplicates are
  *    skipped by LinkUrl (Body and LinkUrl cannot be filtered in SOQL, so the check is made in memory per page)
@@ -199,8 +199,7 @@ public with sharing class Util_FinancialSystemActivity {
 				}
 				continue;
 			}
-			String link = String.format(ENDPOINT, new List<String>{ admin.Subscription25__Twinfield_Company_Code__c }) + '(guid\'' + r.get('ID') + '\')';
-			link = 'https://start.exactonline.nl/' + link;
+			String link = noteLink(admin, String.valueOf(r.get('ID')));
 			if (knownLinks.contains(link)) {
 				res.duplicates++;
 				continue;
@@ -258,6 +257,22 @@ public with sharing class Util_FinancialSystemActivity {
 				}
 			}
 		}
+	}
+
+	private static Map<Id, String> adminUrls = new Map<Id, String>();
+
+	/**
+	 * Link of the post: opens the note itself in the financial system (docs/MenuPortal -> WflRequest.aspx, the request id is the
+	 * note id; double-encoded braces as the web client builds them). Unique per note, so it is also the duplicate key.
+	 */
+	@TestVisible
+	private static String noteLink(Subscription25__Administration__c admin, String noteId) {
+		if (!adminUrls.containsKey(admin.Id)) {
+			String base = [SELECT Administration_URL__c FROM Subscription25__Administration__c WHERE Id = :admin.Id WITH SYSTEM_MODE].Administration_URL__c;
+			adminUrls.put(admin.Id, String.isBlank(base) ? 'https://start.exactonline.nl' : base.removeEnd('/'));
+		}
+		return adminUrls.get(admin.Id) + '/docs/MenuPortal.aspx?_Division_=' + admin.Subscription25__Twinfield_Company_Code__c
+			+ '&gopage=WflRequest.aspx%3FID%3D%257b' + noteId.toLowerCase() + '%257d';
 	}
 
 	private static void addError(Result res, Database.SaveResult sr) {

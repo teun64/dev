@@ -88,7 +88,7 @@ private class Test_Util_FinancialSystemActivity {
 		System.assertEquals('Gespreksnotitie: Terugbetaald', a.Title);
 		System.assertEquals(Datetime.newInstance(CREATED_MS), a.CreatedDate, 'created date of the note');
 		System.assertEquals(UserInfo.getUserId(), a.CreatedById);
-		System.assert(a.LinkUrl.contains('aaaaaaaa-0000-4000-8000-00000000000a'));
+		System.assert(a.LinkUrl.endsWith('/docs/MenuPortal.aspx?_Division_=1234509876&gopage=WflRequest.aspx%3FID%3D%257baaaaaaaa-0000-4000-8000-00000000000a%257d'), a.LinkUrl);
 		System.assert(a.Body.contains('Notitie A'));
 		System.assert(a.Body.contains('Contact: Notitie, Contact') || a.Body.contains('Contact: Contact Notitie'), a.Body);
 		System.assert(a.Body.contains('Aangemaakt door: Creator Name'));
