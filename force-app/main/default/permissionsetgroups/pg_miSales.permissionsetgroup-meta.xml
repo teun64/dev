@@ -4,7 +4,9 @@
     <label>miSales (pg)</label>
     <permissionSets>ps_miAPEXOperationalClasses</permissionSets>
     <permissionSets>ps_miDealerShopInternal</permissionSets>
+    <permissionSets>ps_miFinancialNotes</permissionSets>
     <permissionSets>ps_miLeadIntegrationUser</permissionSets>
+    <permissionSets>ps_miSyncFinancialSystem</permissionSets>
     <permissionSets>trailheadapp__Th_Badge_User</permissionSets>
     <status>Updated</status>
 </PermissionSetGroup>
