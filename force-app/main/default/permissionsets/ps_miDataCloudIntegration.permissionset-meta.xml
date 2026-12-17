@@ -3,6 +3,11 @@
     <description>Read access for the Data Cloud CRM sync user (Platform Integration User) on objects ingested via data streams. Product_Discount__c: all custom fields.</description>
     <fieldPermissions>
         <editable>false</editable>
+        <field>AccountContactRelation.Language__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>Contract.PlatformOperational__c</field>
         <readable>true</readable>
     </fieldPermissions>
