@@ -81,10 +81,11 @@ private class Test_Util_FinancialSystemActivity {
 		System.assertEquals(1, res.withContact);
 		System.assertEquals(1, res.noContact);
 
-		List<FeedItem> items = [SELECT ParentId, Title, Body, LinkUrl, CreatedDate, CreatedById, Type FROM FeedItem WHERE Title LIKE 'Gespreksnotitie:%' ORDER BY CreatedDate];
+		List<FeedItem> items = [SELECT ParentId, Title, Body, LinkUrl, CreatedDate, CreatedById, Type, Visibility FROM FeedItem WHERE Title LIKE 'Gespreksnotitie:%' ORDER BY CreatedDate];
 		System.assertEquals(2, items.size());
 		FeedItem a = items[0];
 		System.assertEquals('LinkPost', a.Type);
+		System.assertEquals('InternalUsers', a.Visibility, 'financial notes are internal');
 		System.assertEquals('Gespreksnotitie: Terugbetaald', a.Title);
 		System.assertEquals(Datetime.newInstance(CREATED_MS - 3600000L), a.CreatedDate, 'created date of the note (Amsterdam wall-clock converted to UTC)');
 		System.assertEquals(UserInfo.getUserId(), a.CreatedById);

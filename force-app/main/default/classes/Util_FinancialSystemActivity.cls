@@ -219,6 +219,7 @@ public with sharing class Util_FinancialSystemActivity {
 			FeedItem f = new FeedItem(
 				ParentId = accountId,
 				Type = 'LinkPost',
+				Visibility = 'InternalUsers', // internal communication: never visible to external (portal / site) users
 				Title = (TITLE_PREFIX + (r.get('Subject') == null ? '' : String.valueOf(r.get('Subject')))).left(255),
 				LinkUrl = link,
 				Body = buildBody(r, contactName),
