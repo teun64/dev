@@ -63,7 +63,7 @@ public with sharing class Util_FinancialSystemActivity {
 		String endpoint = String.format(ENDPOINT, new List<String>{ admin.Subscription25__Twinfield_Company_Code__c });
 		Map<String, String> params = new Map<String, String>{
 			'$select' => SELECT_FIELDS,
-			'$filter' => 'Created ge datetime\'' + startAt.formatGmt('yyyy-MM-dd\'T\'HH:mm:ss') + '\'',
+			'$filter' => 'Created ge datetime\'' + toExactWallClock(startAt).formatGmt('yyyy-MM-dd\'T\'HH:mm:ss') + '\'',
 			'$orderby' => 'Created asc'
 		};
 
@@ -302,7 +302,23 @@ public with sharing class Util_FinancialSystemActivity {
 		}
 	}
 
-	/** "/Date(1767973744583)/" to Datetime. */
+	/**
+	 * Exact returns (and filters on) Created as Amsterdam wall-clock time written as if it were UTC (verified in prod:
+	 * the newest note was 47 minutes "in the future"). These two helpers convert between that and a real Datetime.
+	 */
+	private static final TimeZone EXACT_TZ = TimeZone.getTimeZone('Europe/Amsterdam');
+
+	@TestVisible
+	private static Datetime fromExactWallClock(Datetime wall) {
+		return Datetime.newInstance(wall.getTime() - EXACT_TZ.getOffset(wall));
+	}
+
+	@TestVisible
+	private static Datetime toExactWallClock(Datetime real) {
+		return Datetime.newInstance(real.getTime() + EXACT_TZ.getOffset(real));
+	}
+
+	/** "/Date(1767973744583)/" (Amsterdam wall-clock as UTC) to a real Datetime. */
 	@TestVisible
 	private static Datetime parseDate(Object value) {
 		if (value == null) {
@@ -312,6 +328,6 @@ public with sharing class Util_FinancialSystemActivity {
 		if (String.isBlank(s)) {
 			return null;
 		}
-		return Datetime.newInstance(Long.valueOf(s.substringBefore('+')));
+		return fromExactWallClock(Datetime.newInstance(Long.valueOf(s.substringBefore('+'))));
 	}
 }

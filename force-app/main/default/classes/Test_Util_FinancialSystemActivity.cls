@@ -86,7 +86,7 @@ private class Test_Util_FinancialSystemActivity {
 		FeedItem a = items[0];
 		System.assertEquals('LinkPost', a.Type);
 		System.assertEquals('Gespreksnotitie: Terugbetaald', a.Title);
-		System.assertEquals(Datetime.newInstance(CREATED_MS), a.CreatedDate, 'created date of the note');
+		System.assertEquals(Datetime.newInstance(CREATED_MS - 3600000L), a.CreatedDate, 'created date of the note (Amsterdam wall-clock converted to UTC)');
 		System.assertEquals(UserInfo.getUserId(), a.CreatedById);
 		System.assert(a.LinkUrl.endsWith('/docs/MenuPortal.aspx?_Division_=1234509876&gopage=WflRequest.aspx%3FID%3D%257baaaaaaaa-0000-4000-8000-00000000000a%257d'), a.LinkUrl);
 		System.assert(a.Body.contains('Notitie A'));
@@ -185,7 +185,12 @@ private class Test_Util_FinancialSystemActivity {
 
 	@IsTest
 	static void parseDate_andBody() {
-		System.assertEquals(Datetime.newInstance(CREATED_MS), Util_FinancialSystemActivity.parseDate('/Date(' + CREATED_MS + ')/'));
+		// 2026-11-01 is winter time in Amsterdam: the wall-clock value is one hour ahead of real UTC
+		System.assertEquals(Datetime.newInstance(CREATED_MS - 3600000L), Util_FinancialSystemActivity.parseDate('/Date(' + CREATED_MS + ')/'));
+		// and back again (summer: two hours)
+		Datetime summer = Datetime.newInstanceGmt(2026, 7, 1, 8, 0, 0);
+		System.assertEquals(Datetime.newInstanceGmt(2026, 7, 1, 10, 0, 0), Util_FinancialSystemActivity.toExactWallClock(summer));
+		System.assertEquals(summer, Util_FinancialSystemActivity.fromExactWallClock(Util_FinancialSystemActivity.toExactWallClock(summer)));
 		System.assertEquals(null, Util_FinancialSystemActivity.parseDate(null));
 		String body = Util_FinancialSystemActivity.buildBody(new Map<String, Object>{ 'Notes' => 'Tekst', 'CreatorFullName' => 'X', 'StatusDescription' => 'Open' }, null);
 		System.assert(body.startsWith('Tekst'));
