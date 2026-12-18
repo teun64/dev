@@ -3,5 +3,6 @@
     <hasActivationRequired>false</hasActivationRequired>
     <label>miWorkSpace (pg)</label>
     <permissionSets>ps_miFinancialSystem</permissionSets>
+    <permissionSets>ps_miFinancialNotes</permissionSets>
     <status>Updated</status>
 </PermissionSetGroup>

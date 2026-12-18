@@ -3,7 +3,6 @@
     <description>System administrators. Granted by profile = System Administrator.</description>
     <hasActivationRequired>false</hasActivationRequired>
     <label>miSysAdmins (pg)</label>
-    <permissionSets>ps_miFinancialNotes</permissionSets>
     <permissionSets>ps_miFinancialSystem</permissionSets>
     <permissionSets>ps_miSysAdminUserAttributes</permissionSets>
     <status>Updated</status>

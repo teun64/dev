@@ -11,7 +11,6 @@
     <permissionSets>ps_Subscription25_VisualForce</permissionSets>
     <permissionSets>ps_miAPEXOperationalClasses</permissionSets>
     <permissionSets>ps_miCommunicationPreferences</permissionSets>
-    <permissionSets>ps_miFinancialNotes</permissionSets>
     <permissionSets>ps_miFinancialOpenItems</permissionSets>
     <permissionSets>ps_miServiceCloudVoice</permissionSets>
     <permissionSets>ps_miServiceMarkEmail</permissionSets>
