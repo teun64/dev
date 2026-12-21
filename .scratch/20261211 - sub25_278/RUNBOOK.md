@@ -1,9 +1,9 @@
-# Go-live Subscription25 2.78 (GoMeddo Subscription Management 2.78.0.1)
+# Go-live Subscription25 2.79 (GoMeddo Subscription Management 2.79.0.1; was 2.78.0.1)
 
-Status 2026-12-11: package 2.78.0.1 installed in dev + acc; prod is on 2.77.0.1. Steps A-C done in dev + acc, NOT in prod. Prod deploys only on explicit command.
+Status 2026-12-21: GoMeddo delivered 2.79.0.1 (package id 04tWU000000ZECzYAO), installed in dev + acc (checked via InstalledSubscriberPackage); prod is still on 2.77.0.1. Go live with 2.79, not 2.78 (2.78 has the Content-Length bug, see 6b). Earlier status 2026-12-11: 2.78.0.1 in dev + acc. Steps A-C done in dev + acc, NOT in prod. Prod deploys only on explicit command.
 
 ## 1. Package
-- [ ] Install 2.78.0.1 in prod (user, package id 04tWU000000YfyPYAS). Check after: package crons WAITING, admin flags unchanged, no failed jobs (as with 2.77, see `.scratch/20261125 - eInvoicingProd/RUNBOOK.md`).
+- [ ] Install 2.79.0.1 in prod (user, package id 04tWU000000ZECzYAO; the old 2.78 id was 04tWU000000YfyPYAS). Check after: package crons WAITING, admin flags unchanged, no failed jobs (as with 2.77, see `.scratch/20261125 - eInvoicingProd/RUNBOOK.md`).
 - [ ] Watch the first nightly batch (Exact finalize/number path not verified on 2.77/2.78).
 
 ## 2. New package fields in 2.78 (not on any layout before; compared dev vs prod 2.77)
@@ -32,7 +32,7 @@ Command (when told): `sf project deploy start -o prod -x ".scratch/20261211 - su
 After: open a Contract, Contract Product, Invoice, Administration and an Account (DE + NL) in prod and check the sections/dependency; check `00` is selectable for DE only.
 
 ## 5. Open
-- **OPEN GoMeddo issue (2026-12-14): GS via Named Credential fails on the Exact POST ("Content-Length header already present"), see 6b.** Report ready: `GoMeddo_report_ContentLength.md` in this folder (not yet sent to GoMeddo; status: waiting for a package fix/patch for 2.78). Go-live stays on Default authentication for GS until it is fixed and retested in dev (run Job_Synchronisation on a SCHEDULED test invoice, expect InsertInvoices = Success).
+- **GoMeddo issue (2026-12-14), fix delivered in 2.79 but NOT retested: GS via Named Credential fails on the Exact POST ("Content-Length header already present"), see 6b.** Report ready: `GoMeddo_report_ContentLength.md` in this folder (sent to GoMeddo; 2.79.0.1 delivered 2026-12-21, retest pending). Go-live stays on Default authentication for GS until it is fixed and retested in dev (run Job_Synchronisation on a SCHEDULED test invoice, expect InsertInvoices = Success).
 - Existing prod Account values that become invalid under the dependency (e.g. NL accounts with a value not in the allowed set) stay as stored; they only block when edited in the UI.
 - Decide whether to add Contract.On Hold next to the Suspend / Hold section.
 
@@ -49,7 +49,8 @@ Four Exact connections (see memory reference-exact-connections-four): TM = Accou
 ### 6b. BLOCKER: GS via Named Credential fails on the Exact POST (found dev 2026-12-14)
 - Administration Exact Authentication Method = Named Credential: Job_Synchronisation/Job_ExactQueue GETs (LookupByCode, RestCall) succeed, but Int_Exact_Action.InsertInvoices fails with "Content-Length header already present" (the package sets Content-Length itself; Salesforce rejects it on a named credential callout; reproduced in Apex). Not a permission/namespace problem; no named credential setting fixes it.
 - Method = Default (old auth) on the NL Administration: same invoice synced (Alpha test invoice I-2612-00443893 COMPLETE, Exact order number 22369).
-- Status: OPEN at GoMeddo. Report: `GoMeddo_report_ContentLength.md` (includes repro Apex and our own precedent: we fixed the same thing in Util_OAuth by removing the Content-Length header).
+- Status 2026-12-21: GoMeddo released 2.79.0.1, installed in dev + acc. NOT YET RETESTED: set a SCHEDULED test invoice (dev, NL Administration on Named Credential) and run Job_Synchronisation; expect InsertInvoices = Success. Until that passes, GS stays on Default everywhere and prod GS stays untouched. (Was: OPEN at GoMeddo, report sent.)
+- Earlier status: OPEN at GoMeddo. Report: `GoMeddo_report_ContentLength.md` (includes repro Apex and our own precedent: we fixed the same thing in Util_OAuth by removing the Content-Length header).
 - Prod (2026-12-14): FI NL, TM NL and RO NL verified with the new keys (GET /Me = 200). GS in prod stays as it is until a new Sub25 version fixes the Content-Length bug; no GS change in prod before that.
 - Decision: keep GS on Default in dev/acc/prod. Do NOT switch the prod Administration to Named Credential until GoMeddo fixes it (report to GoMeddo with the log line + probe). FI/RO/TM named credentials are unaffected (own Apex).
 - Memory: project-sub25-278-gs-content-length-bug.
