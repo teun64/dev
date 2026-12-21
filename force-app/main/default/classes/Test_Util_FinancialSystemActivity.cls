@@ -113,6 +113,32 @@ private class Test_Util_FinancialSystemActivity {
 	}
 
 	@IsTest
+	static void run_existingPostGetsExecutionDateOnce() {
+		Test.setMock(HttpCalloutMock.class, new NotesMock());
+		Test.startTest();
+		Database.executeBatch(new Batch_FinancialSystemActivitySync(Datetime.newInstanceGmt(2026, 10, 1), false, 40, admin().Id, null), 1);
+		Test.stopTest();
+		FeedItem before = [SELECT Id, Body, CreatedDate FROM FeedItem WHERE Title = 'Gespreksnotitie: Terugbetaald'];
+		System.assert(!before.Body.contains('Execution date: '));
+
+		Map<String, Object> row = note('aaaaaaaa-0000-4000-8000-00000000000a', 'Terugbetaald', 'Notitie A', ACC_GUID, CONTACT_GUID, USER_GUID, CREATED_MS);
+		row.put('Date', '/Date(1797206400000)/');
+		Util_FinancialSystemActivity.Result dry = Util_FinancialSystemActivity.importRows(admin(), new List<Map<String, Object>>{ row }, true);
+		System.assertEquals(1, dry.updated);
+		System.assert(![SELECT Body FROM FeedItem WHERE Id = :before.Id].Body.contains('Execution date: '), 'dry run changes nothing');
+
+		Util_FinancialSystemActivity.Result res = Util_FinancialSystemActivity.importRows(admin(), new List<Map<String, Object>>{ row }, false);
+		System.assertEquals(1, res.updated);
+		System.assertEquals(0, res.posted);
+		FeedItem after = [SELECT Body, CreatedDate FROM FeedItem WHERE Id = :before.Id];
+		System.assert(after.Body.endsWith('Execution date: 14-12-2026'), after.Body);
+		System.assertEquals(before.CreatedDate, after.CreatedDate);
+
+		Util_FinancialSystemActivity.Result again = Util_FinancialSystemActivity.importRows(admin(), new List<Map<String, Object>>{ row }, false);
+		System.assertEquals(0, again.updated, 'only once');
+	}
+
+	@IsTest
 	static void run_dryRun_postsNothing() {
 		Test.setMock(HttpCalloutMock.class, new NotesMock());
 		Test.startTest();

@@ -17,6 +17,7 @@ public with sharing class Util_FinancialSystemActivity {
 	public static final Integer OVERLAP_HOURS = 24;
 	public static final Integer BACKFILL_DAYS = 90;
 	private static final String ENDPOINT = 'api/v1/{0}/activities/CommunicationNotes';
+	@TestVisible private static final String EXECUTION_DATE_LABEL = 'Execution date: ';
 	private static final String SELECT_FIELDS = 'ID,Created,Creator,CreatorFullName,Account,AccountName,Contact,ContactFullName,Subject,Notes,Status,StatusDescription,Date';
 
 	public class Result {
@@ -24,6 +25,7 @@ public with sharing class Util_FinancialSystemActivity {
 		public Integer fetched = 0;
 		public Integer posted = 0;
 		public Integer duplicates = 0;
+		public Integer updated = 0;
 		public Integer noAccount = 0;
 		public Integer noUser = 0;
 		public Integer withContact = 0;
@@ -36,7 +38,7 @@ public with sharing class Util_FinancialSystemActivity {
 		public List<String> saveErrors = new List<String>();
 
 		public override String toString() {
-			return 'pages=' + pages + ' fetched=' + fetched + ' posted=' + posted + ' duplicates=' + duplicates
+			return 'pages=' + pages + ' fetched=' + fetched + ' posted=' + posted + ' duplicates=' + duplicates + ' updated=' + updated
 				+ ' noAccount=' + noAccount + ' noUser=' + noUser + ' withContact=' + withContact + ' noContact=' + noContact
 				+ ' errors=' + errors + ' hasMore=' + hasMore + ' lastCreated=' + lastCreated;
 		}
@@ -169,18 +171,19 @@ public with sharing class Util_FinancialSystemActivity {
 		}
 
 		// duplicates: links of the notes already in the feed of these accounts since the oldest note of the page
-		Set<String> knownLinks = new Set<String>();
+		Map<String, FeedItem> knownPosts = new Map<String, FeedItem>();
 		if (!accountIds.isEmpty() && minCreated != null) {
 			Datetime floor = minCreated.addMinutes(-1);
 			for (FeedItem f : [
-					SELECT LinkUrl FROM FeedItem
+					SELECT Id, LinkUrl, Body FROM FeedItem
 					WHERE ParentId IN :accountIds.values() AND Title LIKE :(TITLE_PREFIX + '%') AND CreatedDate >= :floor
 					WITH SYSTEM_MODE]) {
-				knownLinks.add(f.LinkUrl);
+				knownPosts.put(f.LinkUrl, f);
 			}
 		}
 
 		List<FeedItem> toInsert = new List<FeedItem>();
+		List<FeedItem> toUpdate = new List<FeedItem>();
 		for (Map<String, Object> r : rows) {
 			res.fetched++;
 			String accountGuid = r.get('Account') == null ? null : String.valueOf(r.get('Account')).toLowerCase();
@@ -200,8 +203,15 @@ public with sharing class Util_FinancialSystemActivity {
 				continue;
 			}
 			String link = noteLink(admin, String.valueOf(r.get('ID')));
-			if (knownLinks.contains(link)) {
+			if (knownPosts.containsKey(link)) {
 				res.duplicates++;
+				// posts made before the execution date existed get it added to their text (once)
+				FeedItem known = knownPosts.get(link);
+				String line = executionDateLine(r.get('Date'));
+				if (line != null && known != null && known.Body != null && !known.Body.contains(EXECUTION_DATE_LABEL)) {
+					known.Body = (known.Body + '\n' + line).left(10000);
+					toUpdate.add(known);
+				}
 				continue;
 			}
 			String creatorGuid = r.get('Creator') == null ? null : String.valueOf(r.get('Creator')).toLowerCase();
@@ -227,10 +237,24 @@ public with sharing class Util_FinancialSystemActivity {
 				CreatedById = creatorId == null ? UserInfo.getUserId() : creatorId
 			);
 			toInsert.add(f);
-			knownLinks.add(link);
+			knownPosts.put(link, null);
 		}
 
-		if (dryRun || toInsert.isEmpty()) {
+		if (dryRun) {
+			res.updated += toUpdate.size();
+			return;
+		}
+		if (!toUpdate.isEmpty()) {
+			for (Database.SaveResult sr : Database.update(toUpdate, false, AccessLevel.SYSTEM_MODE)) {
+				if (sr.isSuccess()) {
+					res.updated++;
+				} else {
+					res.errors++;
+					addError(res, sr);
+				}
+			}
+		}
+		if (toInsert.isEmpty()) {
 			return;
 		}
 		List<Database.SaveResult> saved = Database.insert(toInsert, false, AccessLevel.SYSTEM_MODE);
@@ -294,8 +318,8 @@ public with sharing class Util_FinancialSystemActivity {
 		if (contactName != null) lines.add('Contact: ' + contactName);
 		else if (r.get('ContactFullName') != null) lines.add('Contact: ' + r.get('ContactFullName'));
 		if (r.get('StatusDescription') != null) lines.add('Status: ' + r.get('StatusDescription'));
-		Date executionDate = parseExactDate(r.get('Date'));
-		if (executionDate != null) lines.add('Execution date: ' + Datetime.newInstanceGmt(executionDate, Time.newInstance(0, 0, 0, 0)).formatGmt('dd-MM-yyyy'));
+		String dateLine = executionDateLine(r.get('Date'));
+		if (dateLine != null) lines.add(dateLine);
 		return String.join(lines, '\n').left(10000);
 	}
 
@@ -345,5 +369,10 @@ public with sharing class Util_FinancialSystemActivity {
 			return null;
 		}
 		return Datetime.newInstance(Long.valueOf(s.substringBefore('+'))).dateGmt();
+	}
+
+	private static String executionDateLine(Object value) {
+		Date d = parseExactDate(value);
+		return d == null ? null : EXECUTION_DATE_LABEL + Datetime.newInstanceGmt(d, Time.newInstance(0, 0, 0, 0)).formatGmt('dd-MM-yyyy');
 	}
 }
