@@ -44,15 +44,22 @@ public with sharing class Util_FinancialSystemActivity {
 		}
 	}
 
-	/** Start date of a normal run: newest imported note minus the overlap, else the backfill window. */
+	/**
+	 * Start date of a normal run: newest imported note minus the overlap, else the backfill window. The lookup is limited to a
+	 * recent window (widening): FeedItem is huge and a query by Title only scans it (in prod it ran into REQUEST_RUNNING_TOO_LONG).
+	 */
 	public static Datetime startDate() {
-		List<FeedItem> newest = [
-			SELECT CreatedDate FROM FeedItem WHERE Title LIKE :(TITLE_PREFIX + '%') ORDER BY CreatedDate DESC LIMIT 1
-		];
-		if (newest.isEmpty()) {
-			return System.now().addDays(-BACKFILL_DAYS);
+		String prefix = TITLE_PREFIX + '%';
+		for (Integer days : new List<Integer>{ 3, 14, 60 }) {
+			Datetime windowStart = System.now().addDays(-days);
+			List<FeedItem> newest = [
+				SELECT CreatedDate FROM FeedItem WHERE CreatedDate >= :windowStart AND Title LIKE :prefix ORDER BY CreatedDate DESC LIMIT 1
+			];
+			if (!newest.isEmpty()) {
+				return newest[0].CreatedDate.addHours(-OVERLAP_HOURS);
+			}
 		}
-		return newest[0].CreatedDate.addHours(-OVERLAP_HOURS);
+		return System.now().addDays(-BACKFILL_DAYS);
 	}
 
 	/**
