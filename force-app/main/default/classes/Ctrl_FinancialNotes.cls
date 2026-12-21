@@ -17,6 +17,7 @@ public with sharing class Ctrl_FinancialNotes {
 		@AuraEnabled public String createdBy;
 		@AuraEnabled public String contact;
 		@AuraEnabled public String status;
+		@AuraEnabled public String executionDate;
 		@AuraEnabled public String linkUrl;
 	}
 
@@ -75,6 +76,7 @@ public with sharing class Ctrl_FinancialNotes {
 		for (String line : footer.split('\n')) {
 			if (line.startsWith('Contact: ')) n.contact = line.removeStart('Contact: ');
 			else if (line.startsWith('Status: ')) n.status = line.removeStart('Status: ');
+			else if (line.startsWith('Execution date: ')) n.executionDate = line.removeStart('Execution date: ');
 		}
 		return n;
 	}

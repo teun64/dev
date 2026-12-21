@@ -24,7 +24,7 @@ export default class FinancialNotes extends LightningElement {
                 const rows = page.notes.map((n) => ({
                     ...n,
                     paragraphs: (n.text || '').split('\n').map((t, i) => ({ key: n.id + '-' + i, t })),
-                    hasMeta: !!(n.contact || n.status)
+                    hasMeta: !!(n.contact || n.status || n.executionDate)
                 }));
                 this.notes = reset ? rows : this.notes.concat(rows);
                 this.hasMore = page.hasMore;

@@ -24,7 +24,8 @@
                 </div>
                 <template lwc:if={note.hasMeta}>
                     <p class="slds-text-body_small slds-text-color_weak slds-var-m-top_x-small">
-                        <template lwc:if={note.contact}>Contact: {note.contact}</template>
+                        <template lwc:if={note.executionDate}>Execution date: {note.executionDate}</template>
+                        <template lwc:if={note.contact}> &middot; Contact: {note.contact}</template>
                         <template lwc:if={note.status}> &middot; Status: {note.status}</template>
                     </p>
                 </template>

@@ -17,7 +17,7 @@ public with sharing class Util_FinancialSystemActivity {
 	public static final Integer OVERLAP_HOURS = 24;
 	public static final Integer BACKFILL_DAYS = 90;
 	private static final String ENDPOINT = 'api/v1/{0}/activities/CommunicationNotes';
-	private static final String SELECT_FIELDS = 'ID,Created,Creator,CreatorFullName,Account,AccountName,Contact,ContactFullName,Subject,Notes,Status,StatusDescription';
+	private static final String SELECT_FIELDS = 'ID,Created,Creator,CreatorFullName,Account,AccountName,Contact,ContactFullName,Subject,Notes,Status,StatusDescription,Date';
 
 	public class Result {
 		public Integer pages = 0;
@@ -294,6 +294,8 @@ public with sharing class Util_FinancialSystemActivity {
 		if (contactName != null) lines.add('Contact: ' + contactName);
 		else if (r.get('ContactFullName') != null) lines.add('Contact: ' + r.get('ContactFullName'));
 		if (r.get('StatusDescription') != null) lines.add('Status: ' + r.get('StatusDescription'));
+		Date executionDate = parseExactDate(r.get('Date'));
+		if (executionDate != null) lines.add('Execution date: ' + Datetime.newInstanceGmt(executionDate, Time.newInstance(0, 0, 0, 0)).formatGmt('dd-MM-yyyy'));
 		return String.join(lines, '\n').left(10000);
 	}
 
@@ -330,5 +332,18 @@ public with sharing class Util_FinancialSystemActivity {
 			return null;
 		}
 		return fromExactWallClock(Datetime.newInstance(Long.valueOf(s.substringBefore('+'))));
+	}
+
+	/** The "Execution date" of a note: a date without time, sent as "/Date(ms)/" at UTC midnight. No time zone conversion. */
+	@TestVisible
+	private static Date parseExactDate(Object value) {
+		if (value == null) {
+			return null;
+		}
+		String s = String.valueOf(value).substringBetween('/Date(', ')/');
+		if (String.isBlank(s)) {
+			return null;
+		}
+		return Datetime.newInstance(Long.valueOf(s.substringBefore('+'))).dateGmt();
 	}
 }

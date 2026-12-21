@@ -193,9 +193,12 @@ private class Test_Util_FinancialSystemActivity {
 		System.assertEquals(Datetime.newInstanceGmt(2026, 7, 1, 10, 0, 0), Util_FinancialSystemActivity.toExactWallClock(summer));
 		System.assertEquals(summer, Util_FinancialSystemActivity.fromExactWallClock(Util_FinancialSystemActivity.toExactWallClock(summer)));
 		System.assertEquals(null, Util_FinancialSystemActivity.parseDate(null));
-		String body = Util_FinancialSystemActivity.buildBody(new Map<String, Object>{ 'Notes' => 'Tekst', 'CreatorFullName' => 'X', 'StatusDescription' => 'Open' }, null);
+		String body = Util_FinancialSystemActivity.buildBody(new Map<String, Object>{ 'Notes' => 'Tekst', 'CreatorFullName' => 'X', 'StatusDescription' => 'Open', 'Date' => '/Date(1797206400000)/' }, null);
 		System.assert(body.startsWith('Tekst'));
 		System.assert(body.contains('Status: Open'));
+		System.assert(body.contains('Execution date: 14-12-2026'), body);
+		System.assertEquals(Date.newInstance(2026, 12, 14), Util_FinancialSystemActivity.parseExactDate('/Date(1797206400000)/'));
+		System.assertEquals(null, Util_FinancialSystemActivity.parseExactDate(null));
 		System.assert(!body.contains('Contact:'));
 	}
 }

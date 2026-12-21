@@ -9,7 +9,7 @@ private class Test_Ctrl_FinancialNotes {
 		Account a = new Account(Name = 'Notes Test');
 		insert a;
 		String p = Util_FinancialSystemActivity.TITLE_PREFIX;
-		post(a.Id, p + 'First', 'Hello\n\nFinancial System • Gespreksnotitie\nAangemaakt door: Jan\nContact: Piet\nStatus: Open', 'https://x.invalid/1');
+		post(a.Id, p + 'First', 'Hello\n\nFinancial System • Gespreksnotitie\nAangemaakt door: Jan\nContact: Piet\nStatus: Open\nExecution date: 07-12-2026', 'https://x.invalid/1');
 		post(a.Id, p + 'Second', 'World', 'https://x.invalid/2');
 		post(a.Id, 'Normal post', 'Not a note', 'https://x.invalid/3');
 
@@ -26,6 +26,7 @@ private class Test_Ctrl_FinancialNotes {
 		System.assertEquals('Hello', first.text);
 		System.assertEquals('Piet', first.contact);
 		System.assertEquals('Open', first.status);
+		System.assertEquals('07-12-2026', first.executionDate);
 		System.assertEquals('https://x.invalid/1', first.linkUrl);
 	}
 
