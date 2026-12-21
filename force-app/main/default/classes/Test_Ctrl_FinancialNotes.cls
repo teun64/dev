@@ -37,4 +37,21 @@ private class Test_Ctrl_FinancialNotes {
 		System.assertEquals(0, page.notes.size());
 		System.assert(!page.hasMore);
 	}
+
+	/** FeedItem cannot be filtered by ParentId for users without View All Data (implementation restriction): the tab must work for them. */
+	@IsTest
+	static void worksForUserWithoutViewAllData() {
+		Profile p = [SELECT Id FROM Profile WHERE Name = 'Standard User' LIMIT 1];
+		User u = new User(Alias = 'fnote', Email = 'fnote@example.com.invalid', EmailEncodingKey = 'UTF-8', LastName = 'Notes', LanguageLocaleKey = 'en_US',
+			LocaleSidKey = 'en_US', ProfileId = p.Id, TimeZoneSidKey = 'Europe/Amsterdam', UserName = 'fnote' + System.now().getTime() + '@example.com.invalid');
+		insert u;
+		System.runAs(u) {
+			Account a = new Account(Name = 'Notes Standard User');
+			insert a;
+			post(a.Id, Util_FinancialSystemActivity.TITLE_PREFIX + 'Visible', 'Text', 'https://x.invalid/9');
+			Ctrl_FinancialNotes.NotesPage page = Ctrl_FinancialNotes.getNotes(a.Id, 0, 10);
+			System.assertEquals(1, page.notes.size());
+			System.assertEquals('Visible', page.notes[0].subject);
+		}
+	}
 }

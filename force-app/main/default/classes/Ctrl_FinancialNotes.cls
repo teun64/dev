@@ -6,6 +6,7 @@
  */
 public with sharing class Ctrl_FinancialNotes {
 	public static final Integer MAX_PAGE_SIZE = 50;
+	private static final Integer MAX_SCAN = 2000;
 	private static final String FOOTER_MARKER = 'Financial System • ';
 
 	public class Note {
@@ -28,20 +29,25 @@ public with sharing class Ctrl_FinancialNotes {
 	public static NotesPage getNotes(Id accountId, Integer offset, Integer pageSize) {
 		Integer size = Math.min(Math.max(pageSize == null ? 20 : pageSize, 1), MAX_PAGE_SIZE);
 		Integer skip = Math.max(offset == null ? 0 : offset, 0);
-		String prefix = Util_FinancialSystemActivity.TITLE_PREFIX + '%';
 		NotesPage result = new NotesPage();
 		try {
-			List<FeedItem> items = [
+			// AccountFeed, not FeedItem: users without View All Data cannot filter FeedItem by ParentId (implementation
+			// restriction). Title cannot be filtered on AccountFeed, so the prefix and the paging are applied here.
+			Integer seen = 0;
+			for (AccountFeed f : [
 				SELECT Id, Title, Body, LinkUrl, CreatedDate, CreatedBy.Name
-				FROM FeedItem
-				WHERE ParentId = :accountId AND Title LIKE :prefix
-				ORDER BY CreatedDate DESC, Id DESC
-				LIMIT :(size + 1)
-				OFFSET :skip
-			];
-			result.hasMore = items.size() > size;
-			for (Integer i = 0; i < Math.min(items.size(), size); i++) {
-				result.notes.add(toNote(items[i]));
+				FROM AccountFeed
+				WHERE ParentId = :accountId AND Type = 'LinkPost'
+				ORDER BY CreatedDate DESC
+				LIMIT :MAX_SCAN
+			]) {
+				if (f.Title == null || !f.Title.startsWith(Util_FinancialSystemActivity.TITLE_PREFIX)) continue;
+				if (seen++ < skip) continue;
+				if (result.notes.size() == size) {
+					result.hasMore = true;
+					break;
+				}
+				result.notes.add(toNote(f));
 			}
 		} catch (Exception e) {
 			throw new AuraHandledException('Could not read the financial notes: ' + e.getMessage());
@@ -51,7 +57,7 @@ public with sharing class Ctrl_FinancialNotes {
 
 	/** Body layout is written by Util_FinancialSystemActivity.buildBody: note text, blank line, footer lines. */
 	@TestVisible
-	private static Note toNote(FeedItem f) {
+	private static Note toNote(AccountFeed f) {
 		Note n = new Note();
 		n.id = f.Id;
 		n.subject = f.Title == null ? '' : f.Title.removeStart(Util_FinancialSystemActivity.TITLE_PREFIX);
