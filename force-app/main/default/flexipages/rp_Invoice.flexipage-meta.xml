@@ -568,7 +568,7 @@
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.hasPaymentRemark__c</fieldItem>
-                <identifier>RecordhasPaymentRemarkcField</identifier>
+                <identifier>RecordhasBuyerReferenceRemarkcField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
