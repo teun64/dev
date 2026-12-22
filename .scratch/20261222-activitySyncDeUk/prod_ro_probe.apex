@@ -1,4 +1,4 @@
-for (String c : new List<String>{'nc_FinSysRO_DE','nc_FinSysRO_UK'}) {
+for (String c : new List<String>{'nc_FinSysRO_NL','nc_FinSysRO_DE'}) {
   try {
     HttpRequest r = new HttpRequest();
     r.setEndpoint('callout:' + c + '/api/v1/current/Me?$select=CurrentDivision,FullName');
