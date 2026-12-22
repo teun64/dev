@@ -28,8 +28,15 @@ Before prod:
 - [ ] Check `ProductDiscountKey__c` exists in prod (Contract layout references it).
 - [ ] Prod record types: Account B2B/B2C picklist lists must still contain the same other values (deploy only changes the two payment picklists).
 - [ ] Package 2.78 must be installed first (the new fields must exist).
-Command (when told): `sf project deploy start -o prod -x ".scratch/20261211 - sub25_278/package.xml" --test-level NoTestRun` (check the layout/flexipage/object deploy limits of prod; no flows involved).
+Command (when told): `sf project deploy start -o prod -x ".scratch/20261211 - sub25_278/package.xml" --test-level RunSpecifiedTests --tests Test_Logger` (prod refuses NoTestRun; do NOT deploy the repo layouts/pages as they are, see the 2026-12-22 prod deploy note in section 4a).
 After: open a Contract, Contract Product, Invoice, Administration and an Account (DE + NL) in prod and check the sections/dependency; check `00` is selectable for DE only.
+
+### 4a. PROD DEPLOYED 2026-12-22 (after the 2.79.0.1 install, explicit command)
+- 2.79.0.1 installed in prod 2026-12-22 ~15:50 UTC: crons all WAITING, package jobs ran fine, Exact_Authentication_Method empty (old auth).
+- Snapshot of prod vs repo showed the repo layouts/pages are OLDER than prod for: Invoice layout (repo drops excludeButtons GenerateKnowledge + OpenSlackRecordChannel, makes Invoice Number editable), rp_Invoice (identifier change), rp_Administration (repo lacks Business_Entity__c, Country_Code__c, hideSlackAction). So the deploy was built from prod's own copies + ONLY the new field/section: layouts Administration (Exact Authentication Method), Contract Product (Suspend / Hold section), Invoice (Exact Invoice Number); flexipages rp_Administration, rp_Invoice. Contract layout, rp_Contract, GlobalValueSet Payment_Method, Account RTs and Opportunity RTs already matched prod (00 already live): not deployed.
+- Then CustomField Account.Payment_Method_Contracts__c + Payment_Method_Opportunities__c (reseller dependency, source deploy, field level only). Only 3 accounts (reseller 5, value C) fall outside the allowed set; they keep the stored value.
+- Both deploys RunSpecifiedTests Test_Logger 6/6. Live copies re-retrieved and equal to what was deployed; describe shows controller Reseller_Name__c on both fields.
+- TO DO: sync the repo layouts/pages to prod's versions (retrieve) so the repo no longer carries the older ones.
 
 ## 5. Open
 - **GoMeddo issue (2026-12-14), FIXED in 2.79.0.1 and retested OK in dev 2026-12-21: GS via Named Credential now posts to Exact (InsertInvoices = Success), see 6b.** Report ready: `GoMeddo_report_ContentLength.md` in this folder (sent to GoMeddo; 2.79.0.1 delivered 2026-12-21, retest passed in dev). Still to do: repeat in acc; prod GS only on explicit command.
