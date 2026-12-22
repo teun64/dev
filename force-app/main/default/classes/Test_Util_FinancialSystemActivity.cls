@@ -227,4 +227,52 @@ private class Test_Util_FinancialSystemActivity {
 		System.assertEquals(null, Util_FinancialSystemActivity.parseExactDate(null));
 		System.assert(!body.contains('Contact:'));
 	}
+
+	@IsTest
+	static void startDate_isPerAdministration() {
+		Subscription25__Administration__c a = admin();
+		Account acc = [SELECT Id FROM Account LIMIT 1];
+		Datetime nlAt = System.now().addDays(-1);
+		Datetime deAt = System.now().addDays(-2);
+		insert new List<FeedItem>{
+			new FeedItem(ParentId = acc.Id, Type = 'LinkPost', Title = Util_FinancialSystemActivity.TITLE_PREFIX + 'nl', Body = 'x', CreatedDate = nlAt,
+				LinkUrl = 'https://start.exactonline.nl/docs/MenuPortal.aspx?_Division_=' + a.Subscription25__Twinfield_Company_Code__c + '&gopage=x'),
+			new FeedItem(ParentId = acc.Id, Type = 'LinkPost', Title = Util_FinancialSystemActivity.TITLE_PREFIX + 'de', Body = 'x', CreatedDate = deAt,
+				LinkUrl = 'https://start.exactonline.de/docs/MenuPortal.aspx?_Division_=777&gopage=x')
+		};
+		Datetime d1 = Util_FinancialSystemActivity.startDate(a);
+		System.assert(d1 < nlAt && d1 > nlAt.addHours(-25), 'newest post of this administration: ' + d1);
+		a.Subscription25__Twinfield_Company_Code__c = '777';
+		Datetime d2 = Util_FinancialSystemActivity.startDate(a);
+		System.assert(d2 < deAt && d2 > deAt.addHours(-25), 'other administration has its own watermark: ' + d2);
+		a.Subscription25__Twinfield_Company_Code__c = '888';
+		Datetime d3 = Util_FinancialSystemActivity.startDate(a);
+		System.assert(d3 < System.now().addDays(-89), 'administration without posts: backfill window ' + d3);
+	}
+
+	@IsTest
+	static void ukUsesLondonTimeZone_andCountryLinkDomain() {
+		Subscription25__Administration__c uk = admin();
+		uk.Reseller__c = '6';
+		// 2026-07-01 10:00 London wall-clock (BST, UTC+1) = 09:00 UTC; Amsterdam would give 08:00 UTC
+		Datetime wall = Datetime.newInstanceGmt(2026, 7, 1, 10, 0, 0);
+		Datetime real = Util_FinancialSystemActivity.parseDate('/Date(' + wall.getTime() + ')/', Util_FinancialSystemActivity.zone(uk));
+		System.assertEquals(Datetime.newInstanceGmt(2026, 7, 1, 9, 0, 0), real);
+		System.assertEquals(wall, Util_FinancialSystemActivity.toExactWallClock(real, Util_FinancialSystemActivity.zone(uk)));
+		Subscription25__Administration__c de = admin();
+		de.Reseller__c = '5';
+		System.assertEquals(Datetime.newInstanceGmt(2026, 7, 1, 8, 0, 0), Util_FinancialSystemActivity.parseDate('/Date(' + wall.getTime() + ')/', Util_FinancialSystemActivity.zone(de)));
+	}
+
+	@IsTest
+	static void creatorWithoutFinancialId_isMatchedByName() {
+		User u = [SELECT Id FROM User WHERE Id = :UserInfo.getUserId()];
+		String name = [SELECT Name FROM User WHERE Id = :UserInfo.getUserId()].Name;
+		Map<String, Object> row = note('dddddddd-0000-4000-8000-00000000000d', 'Op naam', 'Notitie D', ACC_GUID, null, 'abababab-0000-4000-8000-0000000000ab', CREATED_MS);
+		row.put('CreatorFullName', name);
+		Util_FinancialSystemActivity.Result res = Util_FinancialSystemActivity.importRows(admin(), new List<Map<String, Object>>{ row }, false);
+		System.assertEquals(1, res.posted, res.toString() + res.saveErrors);
+		System.assertEquals(0, res.noUser, 'matched by name');
+		System.assertEquals(u.Id, [SELECT CreatedById FROM FeedItem WHERE Title = 'Gespreksnotitie: Op naam'].CreatedById);
+	}
 }

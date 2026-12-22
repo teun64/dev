@@ -49,14 +49,25 @@ public with sharing class Util_FinancialSystemActivity {
 	 * recent window (widening): FeedItem is huge and a query by Title only scans it (in prod it ran into REQUEST_RUNNING_TOO_LONG).
 	 */
 	public static Datetime startDate() {
+		return startDate(null);
+	}
+
+	/**
+	 * Per administration: the posts of all countries share the title prefix, so the newest post of THIS administration is found
+	 * by its link (division code in the LinkUrl; LinkUrl cannot be filtered in SOQL, so it is matched in memory).
+	 * A country without posts yet starts at the backfill window.
+	 */
+	public static Datetime startDate(Subscription25__Administration__c admin) {
 		String prefix = TITLE_PREFIX + '%';
+		String divisionMarker = admin == null ? null : '_Division_=' + admin.Subscription25__Twinfield_Company_Code__c + '&';
 		for (Integer days : new List<Integer>{ 3, 14, 60 }) {
 			Datetime windowStart = System.now().addDays(-days);
-			List<FeedItem> newest = [
-				SELECT CreatedDate FROM FeedItem WHERE CreatedDate >= :windowStart AND Title LIKE :prefix ORDER BY CreatedDate DESC LIMIT 1
-			];
-			if (!newest.isEmpty()) {
-				return newest[0].CreatedDate.addHours(-OVERLAP_HOURS);
+			for (FeedItem f : [
+					SELECT CreatedDate, LinkUrl FROM FeedItem WHERE CreatedDate >= :windowStart AND Title LIKE :prefix
+					ORDER BY CreatedDate DESC LIMIT 2000]) {
+				if (divisionMarker == null || (f.LinkUrl != null && f.LinkUrl.contains(divisionMarker))) {
+					return f.CreatedDate.addHours(-OVERLAP_HOURS);
+				}
 			}
 		}
 		return System.now().addDays(-BACKFILL_DAYS);
@@ -68,11 +79,11 @@ public with sharing class Util_FinancialSystemActivity {
 	 */
 	public static Result run(Subscription25__Administration__c admin, Datetime since, Boolean dryRun, Integer maxPages, Set<String> onlyAccountGuids, String logGuid) {
 		Result res = new Result();
-		Datetime startAt = since == null ? Util_FinancialSystemActivity.startDate() : since;
+		Datetime startAt = since == null ? Util_FinancialSystemActivity.startDate(admin) : since;
 		String endpoint = String.format(ENDPOINT, new List<String>{ admin.Subscription25__Twinfield_Company_Code__c });
 		Map<String, String> params = new Map<String, String>{
 			'$select' => SELECT_FIELDS,
-			'$filter' => 'Created ge datetime\'' + toExactWallClock(startAt).formatGmt('yyyy-MM-dd\'T\'HH:mm:ss') + '\'',
+			'$filter' => 'Created ge datetime\'' + toExactWallClock(startAt, zone(admin)).formatGmt('yyyy-MM-dd\'T\'HH:mm:ss') + '\'',
 			'$orderby' => 'Created asc'
 		};
 
@@ -157,7 +168,7 @@ public with sharing class Util_FinancialSystemActivity {
 			addGuid(accountGuids, r.get('Account'));
 			addGuid(contactGuids, r.get('Contact'));
 			addGuid(userGuids, r.get('Creator'));
-			Datetime created = parseDate(r.get('Created'));
+			Datetime created = parseDate(r.get('Created'), zone(admin));
 			if (created != null && (minCreated == null || created < minCreated)) {
 				minCreated = created;
 			}
@@ -177,6 +188,28 @@ public with sharing class Util_FinancialSystemActivity {
 			userIds.put(u.FinancialIdUser__c.toLowerCase(), u.Id);
 		}
 
+		// creators without a financial system id on the user: matched on the full name (only when exactly one active user has it)
+		Set<String> creatorNames = new Set<String>();
+		for (Map<String, Object> r : rows) {
+			String g = r.get('Creator') == null ? null : String.valueOf(r.get('Creator')).toLowerCase();
+			if (g != null && !userIds.containsKey(g) && r.get('CreatorFullName') != null) {
+				creatorNames.add(String.valueOf(r.get('CreatorFullName')).trim());
+			}
+		}
+		Map<String, Id> userIdsByName = new Map<String, Id>();
+		Set<String> ambiguousNames = new Set<String>();
+		if (!creatorNames.isEmpty()) {
+			for (User u : [SELECT Id, Name FROM User WHERE Name IN :creatorNames AND IsActive = true AND UserType = 'Standard' WITH SYSTEM_MODE]) {
+				if (userIdsByName.containsKey(u.Name.toLowerCase())) {
+					ambiguousNames.add(u.Name.toLowerCase());
+				}
+				userIdsByName.put(u.Name.toLowerCase(), u.Id);
+			}
+			for (String n : ambiguousNames) {
+				userIdsByName.remove(n);
+			}
+		}
+
 		// duplicates: links of the notes already in the feed of these accounts since the oldest note of the page
 		Map<String, FeedItem> knownPosts = new Map<String, FeedItem>();
 		if (!accountIds.isEmpty() && minCreated != null) {
@@ -194,7 +227,7 @@ public with sharing class Util_FinancialSystemActivity {
 		for (Map<String, Object> r : rows) {
 			res.fetched++;
 			String accountGuid = r.get('Account') == null ? null : String.valueOf(r.get('Account')).toLowerCase();
-			Datetime created = parseDate(r.get('Created'));
+			Datetime created = parseDate(r.get('Created'), zone(admin));
 			if (created != null && (res.lastCreated == null || created > res.lastCreated)) {
 				res.lastCreated = created;
 			}
@@ -223,6 +256,9 @@ public with sharing class Util_FinancialSystemActivity {
 			}
 			String creatorGuid = r.get('Creator') == null ? null : String.valueOf(r.get('Creator')).toLowerCase();
 			Id creatorId = creatorGuid == null ? null : userIds.get(creatorGuid);
+			if (creatorId == null && r.get('CreatorFullName') != null) {
+				creatorId = userIdsByName.get(String.valueOf(r.get('CreatorFullName')).trim().toLowerCase());
+			}
 			if (creatorId == null) {
 				res.noUser++;
 				if (res.unmatchedUsers.size() < 20) {
@@ -301,7 +337,8 @@ public with sharing class Util_FinancialSystemActivity {
 	private static String noteLink(Subscription25__Administration__c admin, String noteId) {
 		if (!adminUrls.containsKey(admin.Id)) {
 			String base = [SELECT Administration_URL__c FROM Subscription25__Administration__c WHERE Id = :admin.Id WITH SYSTEM_MODE].Administration_URL__c;
-			adminUrls.put(admin.Id, String.isBlank(base) ? 'https://start.exactonline.nl' : base.removeEnd('/'));
+			String fallback = admin.Reseller__c == '5' ? 'https://start.exactonline.de' : admin.Reseller__c == '6' ? 'https://start.exactonline.co.uk' : 'https://start.exactonline.nl';
+			adminUrls.put(admin.Id, String.isBlank(base) ? fallback : base.removeEnd('/'));
 		}
 		return adminUrls.get(admin.Id) + '/docs/MenuPortal.aspx?_Division_=' + admin.Subscription25__Twinfield_Company_Code__c
 			+ '&gopage=WflRequest.aspx%3FID%3D%257b' + noteId.toLowerCase() + '%257d';
@@ -344,17 +381,41 @@ public with sharing class Util_FinancialSystemActivity {
 
 	@TestVisible
 	private static Datetime fromExactWallClock(Datetime wall) {
-		return Datetime.newInstance(wall.getTime() - EXACT_TZ.getOffset(wall));
+		return fromExactWallClock(wall, EXACT_TZ);
+	}
+
+	@TestVisible
+	private static Datetime fromExactWallClock(Datetime wall, TimeZone tz) {
+		return Datetime.newInstance(wall.getTime() - tz.getOffset(wall));
 	}
 
 	@TestVisible
 	private static Datetime toExactWallClock(Datetime real) {
-		return Datetime.newInstance(real.getTime() + EXACT_TZ.getOffset(real));
+		return toExactWallClock(real, EXACT_TZ);
+	}
+
+	@TestVisible
+	private static Datetime toExactWallClock(Datetime real, TimeZone tz) {
+		return Datetime.newInstance(real.getTime() + tz.getOffset(real));
+	}
+
+	// UK: London wall-clock (to be verified against real UK notes in the prod dry run); NL and DE: Amsterdam / Berlin (same offset)
+	private static final Map<String, String> ZONE_BY_RESELLER = new Map<String, String>{ '6' => 'Europe/London' };
+
+	@TestVisible
+	private static TimeZone zone(Subscription25__Administration__c admin) {
+		String id = admin == null ? null : ZONE_BY_RESELLER.get(admin.Reseller__c);
+		return id == null ? EXACT_TZ : TimeZone.getTimeZone(id);
 	}
 
 	/** "/Date(1767973744583)/" (Amsterdam wall-clock as UTC) to a real Datetime. */
 	@TestVisible
 	private static Datetime parseDate(Object value) {
+		return parseDate(value, EXACT_TZ);
+	}
+
+	@TestVisible
+	private static Datetime parseDate(Object value, TimeZone tz) {
 		if (value == null) {
 			return null;
 		}
@@ -362,7 +423,7 @@ public with sharing class Util_FinancialSystemActivity {
 		if (String.isBlank(s)) {
 			return null;
 		}
-		return fromExactWallClock(Datetime.newInstance(Long.valueOf(s.substringBefore('+'))));
+		return fromExactWallClock(Datetime.newInstance(Long.valueOf(s.substringBefore('+'))), tz);
 	}
 
 	/** The "Execution date" of a note: a date without time, sent as "/Date(ms)/" at UTC midnight. No time zone conversion. */

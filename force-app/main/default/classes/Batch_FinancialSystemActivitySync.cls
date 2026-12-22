@@ -12,7 +12,8 @@
  */
 global class Batch_FinancialSystemActivitySync extends Subscription25.Job_AbstractBatch2 implements Database.AllowsCallouts, Database.Stateful, Util_JobDispatcher.Step {
 	public static final String CLASS_NAME = 'Batch_FinancialSystemActivitySync';
-	// reseller codes that run in the Day step: Netherlands first, DE and UK follow after the go-live check
+	// reseller codes that run in the Day step: Netherlands only. DE ('5') and UK ('6') are ready for manual runs (adminId); add them
+	// here after the prod dry run, backfill and check of each country.
 	public static final Set<String> RESELLERS = new Set<String>{ '1' };
 
 	private String dispatcher;
