@@ -113,3 +113,6 @@ graphify update . run 2026-12-23 (17,442 nodes).
 - LATER: fleet products (platform 5).
 - Decisions: I.G.T. Holding (-0.72), Uitzendwerk MiWhite (no discount now), owner of the 302 (Guy), Schaften fee done manually by user.
 - Housekeeping: delete 4 dev test discounts on Test Dealer BV (optional).
+
+## Decisions 2026-12-23 (user)
+I.G.T. Holding (-0.72): leave as is. Uitzendwerk MiWhite: no discount. Owner of the 302 stays Guy. Dev test discounts on Test Dealer BV stay. New list price is entered on 2026-12-31: before that, check all FixedPriceUntil=2027-02-01 discounts are Activated/active (approvals done).
