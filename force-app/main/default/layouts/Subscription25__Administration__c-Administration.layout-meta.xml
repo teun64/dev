@@ -191,6 +191,10 @@
                 <behavior>Edit</behavior>
                 <field>Subscription25__BCC_Invoices_To__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Subscription25__Electronic_Invoice_Format__c</field>
+            </layoutItems>
         </layoutColumns>
         <style>TwoColumnsLeftToRight</style>
     </layoutSections>

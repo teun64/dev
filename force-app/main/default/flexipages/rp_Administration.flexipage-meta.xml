@@ -501,6 +501,16 @@
                 <identifier>RecordSubscription25_BCC_Invoices_To_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Subscription25__Electronic_Invoice_Format__c</fieldItem>
+                <identifier>RecordSubscription25_Electronic_Invoice_Format_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-84aa2d9b-b95a-4f97-964a-a28fc4d34925</name>
         <type>Facet</type>
     </flexiPageRegions>
