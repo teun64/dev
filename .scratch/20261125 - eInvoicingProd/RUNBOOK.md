@@ -164,3 +164,24 @@ The XML builder now falls back on Cost Type when Product2.QuantityUnitOfMeasure 
 - Test fix: test_invoicingPeriodFromOrderLines had hard-coded dates that expired 28 Nov; now relative to today (commit 546fcc8).
 - Unit data fix applied in prod: 419 products updated, 0 failed; re-dry-run 0 candidates. The 28 NON_RECURRING products with Month(s) were left as they are (unit present).
 - Open: remove the cost-type fallback in resolveUneceUnitCode; E8 is also on 84 credit notes in 365 days, finance to say which payment means a credit note should carry.
+
+## 2026-12-23: Electronic Invoice Format (Business Entity), UBL switch, Digital role
+**Findings (prod, Sub25 2.79.0.1)**
+- New package field `Subscription25__Administration__c.Subscription25__Electronic_Invoice_Format__c` (restricted picklist Peppol_BIS_3 default / XRechnung_3). It has no "none" value: an empty field does NOT stop the package UBL. Dev test (Foxtrot, switch on, format empty): `UBL_Email_Status__c` = PENDING; Golf (switch off): WILL_NOT_BE_SENT. The only on/off lever per customer is `Account.Subscription25__Include_UBL_In_Email__c` (global `AUTO_CREATE_UBL` = true). The UBL file itself was not seen in dev (needs a finalized invoice with a real Exact debtor).
+- Our own method (`Include_CII_Hybrid_PDF__c`, Germany only) never reads the UBL switch, so a German account with the switch on got package UBL AND our hybrid PDF.
+
+**Decisions (user, 2026-12-23)**
+- Germany delivers Factur-X / ZUGFeRD (our hybrid PDF), no package UBL: Include UBL in Email off for German accounts (the 18 in the section above were switched off in prod, backup `.scratch/20261222-sub25PreDeploy/de_ubl_switch_before_20261223.csv`). The 30 Dutch accounts with it on stay as they are; the user changes them in the coming B2C / B2B / Both switch project.
+- Administration format set to Peppol BIS 3.0 on NL, UK, BE (prod); Germany, Greece, France empty.
+- Business Entity picklist `Business_Entities__c.Electronic_Invoice_Format__c`: None (default) / Peppol BIS 3.0 / Factur-X / ZUGFeRD / XRechnung 3.0. Only Peppol is copied to the Administration (others clear it). Prod values: NL, UK, BE = Peppol; DE = Factur_X.
+- Account default (`Svc_ElectronicInvoiceFormat`, via `Trigger_Account`): on insert and on a record type change, `Include_UBL_In_Email__c` = true only for a B2B account whose entity (`Reseller_Name__c` = `Reseller__c`) is on Peppol, else false. Existing accounts are never mass-changed: switching off is safe (invisible), switching on is customer-facing (needs attendant and valid identifiers), so it stays per customer.
+
+**Built / deployed**
+- Dev, acc, prod (prod 2026-12-23, 16/16 tests, built from prod copies of Trigger_Account, miModifyAllData and the Business Entity layout). Layout and rp_Administration show the Administration field; commits `0f6098b`, `4a2f357`.
+- Prod counts at the time: accounts with the switch on = 30, all reseller 1 (NL); none in DE, UK, BE.
+
+**OPEN: Digital role / UBL Billing Attendant**
+- Today `Svc_AccountContactRelationRoles` (and flow `afl_AccountContactRelation_Roles`) copy the contact with the ACR role **Digital** to `Account.Subscription25__UBL_Billing_Attendant_To__c`, whatever the entity format.
+- User wants this linked to the e-invoicing setting, behaviour not yet specified. Options: (a) fill the attendant only when the entity format is Peppol and clear it otherwise; (b) keep filling it always, but only use it when the switch is on; (c) also require a Digital contact before the account default switches the UBL on. To decide before building. "Für Meric" and "Mo Sportcars" (DE) already have an attendant set with the switch off.
+- Also open: should the account default be reapplied when an account moves to another entity (now only on creation and a record type change)?
+- Also open: B2C / B2B / Both audience on the Business Entity (the switch project).
