@@ -119,3 +119,5 @@ I.G.T. Holding (-0.72): leave as is. Uitzendwerk MiWhite: no discount. Owner of 
 
 ## Pricebook entry editor update (dev, 2026-12-23)
 Confirmation dialog (old->new, %, count of active fixed price agreements via countAffectedPriceAgreements, warning on decrease or >10%), Cancel button (reset input), buttons disabled while saving, error cleared on edit, 50% max change guard in Apex (MAX_CHANGE_PERCENT), change log in Event_Log__c (Action ListPriceChange, JSON with old/new/count/user). Dev only; tests 5/5. NOT in acc/prod: deploy (LWC + 2 classes) before the 12-31 list price if wanted; prod has Event_Log__c with required GUID__c (Util_System.generateGUID must exist there) and the 50% guard would block a larger change.
+
+Pricebook entry editor: guard raised to 80% (dev, tests 5/5), DEPLOYED to acc 2026-12-23 (3 components, tests 5/5); user does the manual test in acc on 2026-12-24. Prod after that if wanted.
