@@ -44,17 +44,26 @@ public without sharing class Svc_ElectronicInvoiceFormat {
 	// account default (before insert / before update)
 	public static void applyAccountDefaults(List<Account> accounts, Map<Id, Account> oldMap) {
 		List<Account> todo = new List<Account>();
+		List<Account> moved = new List<Account>(); // reseller (= entity) changed, record type did not
 		for (Account acc : accounts) {
 			if (oldMap == null || acc.RecordTypeId != oldMap.get(acc.Id).RecordTypeId) {
 				todo.add(acc);
+			} else if (acc.Reseller_Name__c != oldMap.get(acc.Id).Reseller_Name__c && acc.Subscription25__Include_UBL_In_Email__c == true) {
+				moved.add(acc);
 			}
 		}
-		if (todo.isEmpty()) {
+		if (todo.isEmpty() && moved.isEmpty()) {
 			return;
 		}
 		Map<String, String> formatByReseller = new Map<String, String>();
 		for (Business_Entities__c be : [SELECT Reseller__c, Electronic_Invoice_Format__c FROM Business_Entities__c WITH SYSTEM_MODE]) {
 			formatByReseller.put(be.Reseller__c, be.Electronic_Invoice_Format__c);
+		}
+		// safe direction only: moving to an entity that is not on Peppol switches the UBL off; moving to a Peppol entity never switches it on
+		for (Account acc : moved) {
+			if (formatByReseller.get(acc.Reseller_Name__c) != PEPPOL) {
+				acc.Subscription25__Include_UBL_In_Email__c = false;
+			}
 		}
 		Map<Id, Schema.RecordTypeInfo> rtById = Schema.SObjectType.Account.getRecordTypeInfosById();
 		for (Account acc : todo) {

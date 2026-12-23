@@ -83,4 +83,18 @@ private class Test_Svc_ElectronicInvoiceFormat {
 		Database.update(new Account(Id = acc.Id, Subscription25__Include_UBL_In_Email__c = true, Name = 'renamed'), AccessLevel.SYSTEM_MODE);
 		System.assertEquals(true, ubl(acc.Id), 'only creation and a record type change apply the default, a manual choice stays');
 	}
+
+	@IsTest
+	static void entityMoveOnlySwitchesOff() {
+		setFormat('Peppol_BIS_3');
+		String peppolReseller = entity().Reseller__c;
+		String otherReseller = (peppolReseller == '5') ? '6' : '5';
+		Database.insert(new Business_Entities__c(Name = 'Other test', Reseller__c = otherReseller, Electronic_Invoice_Format__c = 'Factur_X'), AccessLevel.SYSTEM_MODE);
+		Account acc = account('B2B');
+		System.assertEquals(true, ubl(acc.Id));
+		Database.update(new Account(Id = acc.Id, Reseller_Name__c = otherReseller), AccessLevel.SYSTEM_MODE);
+		System.assertEquals(false, ubl(acc.Id), 'moving to a non-Peppol entity switches it off');
+		Database.update(new Account(Id = acc.Id, Reseller_Name__c = peppolReseller), AccessLevel.SYSTEM_MODE);
+		System.assertEquals(false, ubl(acc.Id), 'moving to a Peppol entity never switches it on');
+	}
 }
