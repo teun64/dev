@@ -2,7 +2,7 @@ public without sharing class Ctrl_PricebookEntryEditor {
     public static Boolean eventPublished;
 
     // Safety net behind the UI: a single update may not change the price by more than this percentage
-    @TestVisible private static final Decimal MAX_CHANGE_PERCENT = 50;
+    @TestVisible private static final Decimal MAX_CHANGE_PERCENT = 80;
 
     @AuraEnabled
     public static void updateListPrice(
