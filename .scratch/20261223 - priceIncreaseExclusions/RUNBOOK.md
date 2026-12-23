@@ -116,3 +116,6 @@ graphify update . run 2026-12-23 (17,442 nodes).
 
 ## Decisions 2026-12-23 (user)
 I.G.T. Holding (-0.72): leave as is. Uitzendwerk MiWhite: no discount. Owner of the 302 stays Guy. Dev test discounts on Test Dealer BV stay. New list price is entered on 2026-12-31: before that, check all FixedPriceUntil=2027-02-01 discounts are Activated/active (approvals done).
+
+## Pricebook entry editor update (dev, 2026-12-23)
+Confirmation dialog (old->new, %, count of active fixed price agreements via countAffectedPriceAgreements, warning on decrease or >10%), Cancel button (reset input), buttons disabled while saving, error cleared on edit, 50% max change guard in Apex (MAX_CHANGE_PERCENT), change log in Event_Log__c (Action ListPriceChange, JSON with old/new/count/user). Dev only; tests 5/5. NOT in acc/prod: deploy (LWC + 2 classes) before the 12-31 list price if wanted; prod has Event_Log__c with required GUID__c (Util_System.generateGUID must exist there) and the 50% guard would block a larger change.
