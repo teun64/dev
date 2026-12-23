@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Electronic_Invoice_Format__c</fullName>
+    <label>Electronic Invoice Format</label>
+    <type>Picklist</type>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <description>The e-invoice format this entity delivers to B2B customers. Only Peppol BIS 3.0 is copied to the Subscription25 Administration (the package then builds its own UBL); every other value clears the Administration field so the package builds nothing. Factur-X / ZUGFeRD and XRechnung are delivered by our own hybrid PDF (Include CII Hybrid PDF on the Administration). The value also sets the default of Include UBL in Email on new B2B accounts.</description>
+    <inlineHelpText>None = no e-invoice. Peppol BIS 3.0 = package UBL (copied to the Administration). Factur-X / ZUGFeRD and XRechnung = our own hybrid PDF (Administration field stays empty).</inlineHelpText>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>None</fullName>
+                <default>true</default>
+                <label>None</label>
+            </value>
+            <value>
+                <fullName>Peppol_BIS_3</fullName>
+                <default>false</default>
+                <label>Peppol BIS 3.0</label>
+            </value>
+            <value>
+                <fullName>Factur_X</fullName>
+                <default>false</default>
+                <label>Factur-X / ZUGFeRD</label>
+            </value>
+            <value>
+                <fullName>XRechnung_3</fullName>
+                <default>false</default>
+                <label>XRechnung 3.0</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

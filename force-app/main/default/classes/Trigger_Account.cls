@@ -7,7 +7,16 @@ public class Trigger_Account {
 		Trigger_Account.updateVisitingAddressLabels();
 		Trigger_Account.updateInvoiceAddressLabels();
 		Trigger_Account.cascadeOrderCreationSettings();
+		Trigger_Account.setUblDefaults();
 		//Trigger_Account.syncToExact();
+	}
+
+	// default of Include UBL in Email follows the record type (B2B) and the entity's Electronic Invoice Format
+	private static void setUblDefaults(){
+		if(!(Trigger.isBefore && (Trigger.isInsert || Trigger.isUpdate))){
+			return;
+		}
+		Svc_ElectronicInvoiceFormat.applyAccountDefaults(Trigger.new, Trigger.isUpdate ? (Map<Id, Account>)Trigger.oldMap : null);
 	}
 
 	private static void updateVisitingAddressLabels(){

@@ -303,6 +303,10 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
+                <field>Electronic_Invoice_Format__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
                 <field>Invoice_General_Remark__c</field>
             </layoutItems>
             <layoutItems>

@@ -52,6 +52,11 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
+        <field>Business_Entities__c.Electronic_Invoice_Format__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>Business_Entities__c.FinSysStripeFeeGLCode__c</field>
         <readable>true</readable>
     </fieldPermissions>
