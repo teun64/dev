@@ -20,6 +20,29 @@ public class Test_Ctrl_PricebookEntryEditor {
 
         // Verify that the platform event was published
         System.assertEquals(true, eventPublished, 'The platform event should have been published successfully');
+
+        // Verify that the change is logged
+        List<Event_Log__c> logs = [SELECT Message__c FROM Event_Log__c WHERE Action__c = 'ListPriceChange' AND Related_Record_Id__c = :pbe.Id];
+        System.assertEquals(1, logs.size(), 'The list price change should be logged');
+        System.assert(logs[0].Message__c.contains('"newPrice":120'), 'The log should hold the new price');
+    }
+
+    @isTest
+    static void testUpdateListPriceTooLargeChange() {
+        Product2 prd = test_data.createProduct('ProductName05', 'P.Code.05', 'Code05-sv-1', 'Subscription', true);
+        PricebookEntry pbe = test_data.createPricebookEntry(prd.Id, 100, true);
+
+        Test.startTest();
+        try {
+            Ctrl_PricebookEntryEditor.updateListPrice(pbe.Id, 200);
+            System.assert(false, 'A change of more than the maximum should be refused');
+        } catch (AuraHandledException e) {
+            System.assert(true);
+        }
+        Test.stopTest();
+
+        pbe = [SELECT UnitPrice FROM PricebookEntry WHERE Id = :pbe.Id];
+        System.assertEquals(100, pbe.UnitPrice, 'The price should remain unchanged');
     }
 
     @isTest
@@ -53,5 +76,19 @@ public class Test_Ctrl_PricebookEntryEditor {
             System.assertEquals('Script-thrown exception', e.getMessage(), 'The exception message should match, expected Price must be 0 or higher');
         }
         Test.stopTest();
+    }
+
+    @isTest
+    static void testCountAffectedPriceAgreements() {
+        Product2 prd = test_data.createProduct('ProductName04', 'P.Code.04', 'Code04-sv-1', 'Subscription', true);
+        PricebookEntry pbe = test_data.createPricebookEntry(prd.Id, 100, true);
+
+        Test.startTest();
+        Integer count = Ctrl_PricebookEntryEditor.countAffectedPriceAgreements(pbe.Id);
+        Integer countUnknown = Ctrl_PricebookEntryEditor.countAffectedPriceAgreements(prd.Id);
+        Test.stopTest();
+
+        System.assertEquals(0, count, 'No fixed price agreements exist for this product');
+        System.assertEquals(0, countUnknown, 'An unknown pricebook entry id gives 0');
     }
 }

@@ -70,7 +70,7 @@
 
                     <template if:true={showSuccess}>
                         <div class="slds-notify slds-notify_inline slds-theme_success slds-text-align_center slds-m-bottom_small slds-p-vertical_medium align-center">
-                            <h2>List price succesfully updated and update fixed prices on Price Agreements started</h2>
+                            <h2>List price successfully updated, the update of the fixed prices on the Price Agreements has been started</h2>
                         </div>
                     </template>
 
@@ -80,6 +80,12 @@
                         </div>
                     </template>
 
+                    <lightning-button
+                        label="Cancel"
+                        class="slds-m-right_x-small"
+                        onclick={handleCancel}
+                        disabled={isUpdateDisabled}>
+                    </lightning-button>
                     <lightning-button
                         variant="brand"
                         label="Update"
@@ -92,4 +98,48 @@
         </div>
 
     </article>
+
+    <!-- CONFIRMATION -->
+    <template if:true={showConfirm}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="confirm-heading" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="confirm-heading" class="slds-modal__title slds-hyphenate">Confirm list price change</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <p class="slds-m-bottom_small">
+                        <lightning-formatted-number value={oldPrice} format-style="currency" currency-code={currencyIsoCode}></lightning-formatted-number>
+                        &rarr;
+                        <strong><lightning-formatted-number value={newPrice} format-style="currency" currency-code={currencyIsoCode}></lightning-formatted-number></strong>
+                        ({changePercentLabel})
+                    </p>
+
+                    <template if:true={isLoadingImpact}>
+                        <lightning-spinner alternative-text="Checking price agreements" size="small"></lightning-spinner>
+                    </template>
+                    <template if:false={isLoadingImpact}>
+                        <template if:true={hasAffected}>
+                            <p>The fixed prices of <strong>{affectedCount}</strong> active price agreements for this product are recalculated: their discount absorbs the change, so these customers keep their current price.</p>
+                        </template>
+                        <template if:false={hasAffected}>
+                            <p>There are no active fixed price agreements for this product.</p>
+                        </template>
+                    </template>
+
+                    <template if:true={isLargeChange}>
+                        <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-top_small" role="alert">
+                            <span>{largeChangeText} Check the new price before you confirm.</span>
+                        </div>
+                    </template>
+                    <p class="slds-m-top_small slds-text-color_weak">The price agreements are updated by a background process and this cannot be undone with one click.</p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Back" onclick={handleBack} disabled={isSaving} class="slds-m-right_x-small"></lightning-button>
+                    <lightning-button variant="brand" label="Confirm update" onclick={handleConfirm} disabled={isConfirmDisabled}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+
 </template>
