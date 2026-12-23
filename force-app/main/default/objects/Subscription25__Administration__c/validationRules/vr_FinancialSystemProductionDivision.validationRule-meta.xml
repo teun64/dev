@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>vr_FinancialSystemProductionDivision</fullName>
+    <active>true</active>
+    <description>A production division of the financial system (custom metadata FinancialSystemProductionDivision: NL, DE, UK) may only be used in the production org; a sandbox login can reach production.</description>
+    <errorConditionFormula>AND(
+    NOT(BEGINS($Organization.Id, &apos;00D1t000000uTfK&apos;)),
+    NOT(ISBLANK(Subscription25__Twinfield_Company_Code__c)),
+    OR(
+        TRIM(Subscription25__Twinfield_Company_Code__c) = $CustomMetadata.FinancialSystemProductionDivision__mdt.NL.Division__c,
+        TRIM(Subscription25__Twinfield_Company_Code__c) = $CustomMetadata.FinancialSystemProductionDivision__mdt.DE.Division__c,
+        TRIM(Subscription25__Twinfield_Company_Code__c) = $CustomMetadata.FinancialSystemProductionDivision__mdt.UK.Division__c
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Subscription25__Twinfield_Company_Code__c</errorDisplayField>
+    <errorMessage>This is a production division of the financial system. Use the test division in a sandbox (NL 10006632).</errorMessage>
+</ValidationRule>
