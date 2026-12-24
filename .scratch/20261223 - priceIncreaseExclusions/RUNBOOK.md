@@ -129,3 +129,9 @@ Editor: dialog also warns about inactive fixed price agreements (Impact class: a
 Manual (key-user, Claude Docs) for the editor written 2026-12-24 with dev screenshots, see memory reference_list_price_update_manual. Finding: rp_PriceBookEntry is deployed in acc but not activated as PricebookEntry View page (dev and prod have it), so the editor is not visible in acc.
 
 Acc: rp_PriceBookEntry activated as PricebookEntry View page (Large+Small) 2026-12-24 (user go): acc's own retrieved object file + the 2 actionOverrides from dev, deployed; re-retrieved and diffed: 16 added lines, 0 removed. Editor panel verified visible in acc (screenshot). Before copy in scratchpad r/pbeobj_acc_BEFORE.xml.
+
+## 2026-12-24 Fleet dropped
+Fleet accounts are not validated by the fleet team, so they are out of scope. Nothing was created in prod. Files fleet_*.csv are kept for reference only.
+
+## 2026-12-24 MiWhite six
+Created 6 MiWhite (12M) agreements in prod (5 at 0%, Uitzendwerk 18.1818%), fixed until 2027-02-01, owner Guy; approvals started (Sales). Files: miwhite_create.csv, miwhite_approvals.csv. Total waiting for approval now 314.
