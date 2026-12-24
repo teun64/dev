@@ -127,3 +127,5 @@ Editor: dialog also warns about inactive fixed price agreements (Impact class: a
 ## Pricebook entry editor DEPLOYED TO PROD 2026-12-24 (user go): validated 0AfTx0000018nUPKAY (3/3, tests 5/5), quick deployed 0AfTx0000018nW1KAI. Live check: Impact class, 80% guard, log, dialog + Cancel present. Prod copies before deploy matched repo except one lint comment. No prod price changed. Test agreements in acc (Moving Intelligence B.V., MiWhite active / MiGreen Preparation) left for the manual test.
 
 Manual (key-user, Claude Docs) for the editor written 2026-12-24 with dev screenshots, see memory reference_list_price_update_manual. Finding: rp_PriceBookEntry is deployed in acc but not activated as PricebookEntry View page (dev and prod have it), so the editor is not visible in acc.
+
+Acc: rp_PriceBookEntry activated as PricebookEntry View page (Large+Small) 2026-12-24 (user go): acc's own retrieved object file + the 2 actionOverrides from dev, deployed; re-retrieved and diffed: 16 added lines, 0 removed. Editor panel verified visible in acc (screenshot). Before copy in scratchpad r/pbeobj_acc_BEFORE.xml.
