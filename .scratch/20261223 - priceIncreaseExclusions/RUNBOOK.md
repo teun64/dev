@@ -125,3 +125,5 @@ Pricebook entry editor: guard raised to 80% (dev, tests 5/5), DEPLOYED to acc 20
 Editor: dialog also warns about inactive fixed price agreements (Impact class: active/inactive; log has priceAgreementsNotActive). Dev + acc deployed 2026-12-24, tests 5/5. Dev check: MiBlack-R (Preparation agreement) active 0 / inactive 1; MiGreen active 1 / inactive 0.
 
 ## Pricebook entry editor DEPLOYED TO PROD 2026-12-24 (user go): validated 0AfTx0000018nUPKAY (3/3, tests 5/5), quick deployed 0AfTx0000018nW1KAI. Live check: Impact class, 80% guard, log, dialog + Cancel present. Prod copies before deploy matched repo except one lint comment. No prod price changed. Test agreements in acc (Moving Intelligence B.V., MiWhite active / MiGreen Preparation) left for the manual test.
+
+Manual (key-user, Claude Docs) for the editor written 2026-12-24 with dev screenshots, see memory reference_list_price_update_manual. Finding: rp_PriceBookEntry is deployed in acc but not activated as PricebookEntry View page (dev and prod have it), so the editor is not visible in acc.
