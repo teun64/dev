@@ -1010,6 +1010,41 @@ public class Test_Util_FinancialSystemAccount {
 	}
 
 	@IsTest
+	static void retireQueuedContact_forbiddenAndGone_isDropped() {
+		Account acc = account();
+		Database.update(new Account(Id = acc.Id, FinancialIdAccount__c = 'acc-guid-1', FinancialDebtorNumber__c = '12345', FinancialDebtorCheck__c = true,
+			FinancialContactsToRetire__c = '[{"id":"con-gone","firstName":"Old","lastName":"Person"}]'), AccessLevel.SYSTEM_MODE);
+		ExactSim sim = new ExactSim();
+		sim.missingContact = 'con-gone';
+		Test.setMock(HttpCalloutMock.class, sim);
+
+		Test.startTest();
+		Util_FinancialSystemAccount.Result r = Util_FinancialSystemAccount.syncAccounts(new Set<Id>{ acc.Id }, false).get(acc.Id);
+		Test.stopTest();
+
+		System.assert(r.success, String.join(r.messages, ' | ') + ' ' + sim.calls);
+		System.assertEquals(null, [SELECT FinancialContactsToRetire__c FROM Account WHERE Id = :acc.Id WITH SYSTEM_MODE].FinancialContactsToRetire__c, 'Gone in Exact: entry dropped');
+	}
+
+	@IsTest
+	static void retireQueuedContact_forbiddenButOnAccount_staysQueued() {
+		Account acc = account();
+		Database.update(new Account(Id = acc.Id, FinancialIdAccount__c = 'acc-guid-1', FinancialDebtorNumber__c = '12345', FinancialDebtorCheck__c = true,
+			FinancialContactsToRetire__c = '[{"id":"con-locked","firstName":"Old","lastName":"Person"}]'), AccessLevel.SYSTEM_MODE);
+		ExactSim sim = new ExactSim();
+		sim.missingContact = 'con-locked';
+		sim.contactLookup = '{"d":{"results":[{"ID":"con-locked","FirstName":"Old","LastName":"Person","Email":"x@sync.test"}]}}';
+		Test.setMock(HttpCalloutMock.class, sim);
+
+		Test.startTest();
+		Util_FinancialSystemAccount.syncAccounts(new Set<Id>{ acc.Id }, false);
+		Test.stopTest();
+
+		System.assertNotEquals(null, [SELECT FinancialContactsToRetire__c FROM Account WHERE Id = :acc.Id WITH SYSTEM_MODE].FinancialContactsToRetire__c,
+			'Contact exists on the Exact account: a real permission problem, the entry stays');
+	}
+
+	@IsTest
 	static void draftHardwareOrder_withoutDebtorNumber_flagsAccount() {
 		Account acc = account();
 		Subscription25__Administration__c admin = [SELECT Id FROM Subscription25__Administration__c WITH SYSTEM_MODE LIMIT 1];

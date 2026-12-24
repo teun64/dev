@@ -997,6 +997,13 @@ public without sharing class Util_FinancialSystemAccount {
 				ctx.result.calls++;
 				ctx.retiredIds.add(entry.id);
 			} catch (Util_System.FinancialSyncException e) {
+				// 403 / 404: Exact does not know the contact any more (deleted / merged in Exact), so there is nothing left to retire.
+				// A 403 can also be a real permission problem, so it only counts as gone when it is not among the account's Exact contacts.
+				Integer status = Util_FinancialSystem.lastErrorStatus;
+				if ((status == 403 || status == 404) && !Util_FinancialSystemAccount.isExactContactOfAccount(ctx, entry.id, division, guid)) {
+					ctx.retiredIds.add(entry.id);
+					continue;
+				}
 				ctx.warn('Retiring contact ' + entry.id + ': ' + e.getMessage(), e);
 			}
 		}
