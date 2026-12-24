@@ -123,3 +123,5 @@ Confirmation dialog (old->new, %, count of active fixed price agreements via cou
 Pricebook entry editor: guard raised to 80% (dev, tests 5/5), DEPLOYED to acc 2026-12-23 (3 components, tests 5/5); user does the manual test in acc on 2026-12-24. Prod after that if wanted.
 
 Editor: dialog also warns about inactive fixed price agreements (Impact class: active/inactive; log has priceAgreementsNotActive). Dev + acc deployed 2026-12-24, tests 5/5. Dev check: MiBlack-R (Preparation agreement) active 0 / inactive 1; MiGreen active 1 / inactive 0.
+
+## Pricebook entry editor DEPLOYED TO PROD 2026-12-24 (user go): validated 0AfTx0000018nUPKAY (3/3, tests 5/5), quick deployed 0AfTx0000018nW1KAI. Live check: Impact class, 80% guard, log, dialog + Cancel present. Prod copies before deploy matched repo except one lint comment. No prod price changed. Test agreements in acc (Moving Intelligence B.V., MiWhite active / MiGreen Preparation) left for the manual test.
