@@ -51,10 +51,17 @@ public without sharing class Ctrl_PricebookEntryEditor {
         logPriceChange(pbe, oldPrice, newPrice);
     }
 
-    // Number of price agreements the price change will recalculate: same filter as
-    // afl_PricebookEntry_PriceAgreements (fixed price, active, same product, reseller and type)
+    public class Impact {
+        @AuraEnabled public Integer active = 0;   // recalculated by this price change
+        @AuraEnabled public Integer inactive = 0; // fixed price but not active (draft/approval): NOT protected
+    }
+
+    // Price agreements the price change will recalculate (active) and the ones it will miss (fixed price, not active):
+    // same filter as afl_PricebookEntry_PriceAgreements (fixed price, same product, reseller and type)
     @AuraEnabled
-    public static Integer countAffectedPriceAgreements(Id pricebookEntryId) {
+    public static Impact countAffectedPriceAgreements(Id pricebookEntryId) {
+        Impact result = new Impact();
+
         List<PricebookEntry> pbes = [
             SELECT Product2Id, Pricebook2.Reseller__c, Pricebook2.Type__c
             FROM PricebookEntry
@@ -63,20 +70,28 @@ public without sharing class Ctrl_PricebookEntryEditor {
         ];
 
         if (pbes.isEmpty()) {
-            return 0;
+            return result;
         }
 
         PricebookEntry pbe = pbes[0];
 
-        return [
-            SELECT COUNT()
+        for (AggregateResult ar : [
+            SELECT IsActive__c active, COUNT(Id) cnt
             FROM Product_Discount__c
             WHERE Product__c = :pbe.Product2Id
             AND isFixedPrice__c = true
-            AND IsActive__c = true
             AND FinancialEntity__c = :pbe.Pricebook2.Reseller__c
             AND PriceAgreementType__c = :pbe.Pricebook2.Type__c
-        ];
+            GROUP BY IsActive__c
+        ]) {
+            if ((Boolean) ar.get('active')) {
+                result.active = (Integer) ar.get('cnt');
+            } else {
+                result.inactive = (Integer) ar.get('cnt');
+            }
+        }
+
+        return result;
     }
 
     // --------------------------------------------------------------------------------------------
@@ -111,7 +126,8 @@ public without sharing class Ctrl_PricebookEntryEditor {
                     'oldPrice' => oldPrice,
                     'newPrice' => newPrice,
                     'changedBy' => UserInfo.getUserId(),
-                    'priceAgreementsAffected' => countAffectedPriceAgreements(pbe.Id)
+                    'priceAgreementsAffected' => countAffectedPriceAgreements(pbe.Id).active,
+                    'priceAgreementsNotActive' => countAffectedPriceAgreements(pbe.Id).inactive
                 })
             );
         } catch (Exception e) {

@@ -126,6 +126,14 @@
                         </template>
                     </template>
 
+                    <template if:false={isLoadingImpact}>
+                        <template if:true={hasInactive}>
+                            <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-top_small" role="alert">
+                                <span><strong>{inactiveCount}</strong> fixed price agreements for this product are not active (in preparation or approval). They are <strong>not</strong> recalculated and are not protected until they are active and a next price change is made.</span>
+                            </div>
+                        </template>
+                    </template>
+
                     <template if:true={isLargeChange}>
                         <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-top_small" role="alert">
                             <span>{largeChangeText} Check the new price before you confirm.</span>

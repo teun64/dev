@@ -24,6 +24,7 @@ export default class PricebookEntryEditor extends LightningElement {
     @track isSaving = false;
     @track isLoadingImpact = false;
     affectedCount;
+    inactiveCount;
 
     @wire(getRecord, { recordId: '$recordId', fields: FIELDS })
     wiredPbe({ data, error }) {
@@ -99,6 +100,10 @@ export default class PricebookEntryEditor extends LightningElement {
             : `This is an increase of more than ${LARGE_CHANGE_PCT}%.`;
     }
 
+    get hasInactive() {
+        return this.inactiveCount > 0;
+    }
+
     get hasAffected() {
         return this.affectedCount > 0;
     }
@@ -111,12 +116,14 @@ export default class PricebookEntryEditor extends LightningElement {
     handleUpdate() {
         this.errorMessage = null;
         this.affectedCount = undefined;
+        this.inactiveCount = undefined;
         this.showConfirm = true;
         this.isLoadingImpact = true;
 
         countAffectedPriceAgreements({ pricebookEntryId: this.recordId })
-            .then(count => {
-                this.affectedCount = count;
+            .then(impact => {
+                this.affectedCount = impact.active;
+                this.inactiveCount = impact.inactive;
             })
             .catch(error => {
                 this.errorMessage = this.extractErrorMessage(error);

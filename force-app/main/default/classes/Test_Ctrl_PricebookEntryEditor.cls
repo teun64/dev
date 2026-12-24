@@ -84,11 +84,13 @@ public class Test_Ctrl_PricebookEntryEditor {
         PricebookEntry pbe = test_data.createPricebookEntry(prd.Id, 100, true);
 
         Test.startTest();
-        Integer count = Ctrl_PricebookEntryEditor.countAffectedPriceAgreements(pbe.Id);
-        Integer countUnknown = Ctrl_PricebookEntryEditor.countAffectedPriceAgreements(prd.Id);
+        Ctrl_PricebookEntryEditor.Impact count = Ctrl_PricebookEntryEditor.countAffectedPriceAgreements(pbe.Id);
+        Ctrl_PricebookEntryEditor.Impact countUnknown = Ctrl_PricebookEntryEditor.countAffectedPriceAgreements(prd.Id);
         Test.stopTest();
 
-        System.assertEquals(0, count, 'No fixed price agreements exist for this product');
-        System.assertEquals(0, countUnknown, 'An unknown pricebook entry id gives 0');
+        System.assertEquals(0, count.active, 'No active fixed price agreements exist for this product');
+        System.assertEquals(0, count.inactive, 'No inactive fixed price agreements exist for this product');
+        System.assertEquals(0, countUnknown.active, 'An unknown pricebook entry id gives 0');
+        System.assertEquals(0, countUnknown.inactive, 'An unknown pricebook entry id gives 0');
     }
 }
