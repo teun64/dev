@@ -75,3 +75,8 @@ Four Exact connections (see memory reference-exact-connections-four): TM = Accou
 
 ### 6d. Test customers (dev only)
 Masked NL Black.12 customers Alpha/Charlie/Echo (extId_1__c 91001/91003/91005) built with `.scratch/20261214 - testCustomers/create.apex` (memory project-sub25-test-customers-dev-2026-12-14). Findings: contract Current_End_Date__c rolls forward at insert and cannot be edited; deleting test accounts needs the Account contact lookups + Digital_Invoicing nulled first; the 68 Jan Elbertsen invoices (copied from prod) stay SCHEDULED (cannot be deleted: 275 orders + 1 payment; the Sync_State update NPE-s in bulk, a single invoice can be set to RESCHEDULE).
+
+### 2026-12-24: 2.79.0.1 in prod, status check
+- Prod Administrations NL/DE/UK on Exact_Authentication_Method = Named_Credential (nc_FinSysGS_<CC>) since 12-22. Check 12-24: all 418 invoices created since 12-22 are FINALIZED / COMPLETE; package log InsertInvoices Success 418, Error 1 (one debtor not yet in Exact, synced on retry); no Content-Length errors. The two debtors from 12-22 (12115183, 12119681) are in Exact now and their invoices COMPLETE.
+- Daily noise unrelated to 2.79: GetOpenAmounts / GetPage HTTP 429 and "more open items than can be loaded in one run" at ~05:18 UTC (open-items card for DE/UK still has no RO principal); sync2Exact VAT errors (see financial runbook, VAT repair); finalize2Exact "automatische incasso without mandate"; RestUpsertContract "After the contract is signed, the product cannot be updated" (validation rule, ~407/day).
+- Package UBL file format confirmed Peppol BIS 3.0 (see eInvoicing runbook). Acc stays on Default until ec_FinSysGS_NL is re-authorised against the test division (guard: vr_FinancialSystemProductionDivision).
